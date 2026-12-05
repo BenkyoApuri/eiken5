@@ -4,13 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="theme-color" content="#2f6fde">
-<title>英検5級 単語</title>
+<meta name="theme-color" content="#5f8f6b">
+<title>英検5級 えいごのお話</title>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-192.png">
 <style>
-:root{--bg:#f7f6f2;--card:#fff;--ink:#1f2328;--sub:#5d6670;--line:#e3e0d8;--accent:#2f6fde;--good:#1f8a4c;--bad:#c8463d;--warm:#e08a1e;--chip:#eef3fd}
+:root{--bg:#f7f6f2;--card:#fff;--ink:#1f2328;--sub:#5d6670;--line:#e3e0d8;--accent:#5f8f6b;--good:#1f8a4c;--bad:#c8463d;--warm:#e08a1e;--chip:#eef3fd}
 *{box-sizing:border-box;min-width:0}
 html,body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Hiragino Sans","Yu Gothic UI","Meiryo",sans-serif;line-height:1.6;-webkit-text-size-adjust:100%}
 .wrap{max-width:560px;margin:0 auto;padding:calc(12px + env(safe-area-inset-top)) 14px calc(40px + env(safe-area-inset-bottom))}
@@ -101,7 +101,42 @@ button:disabled{opacity:.45}
 textarea{width:100%;min-height:110px;font:13px ui-monospace,Menlo,monospace;border-radius:10px;border:1px solid var(--line);padding:8px}
 .list li{margin:4px 0}
 .links{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
-.stg{border-top:1px solid var(--line);padding:8px 0}.stg:first-of-type{border-top:none}.stg.now{font-weight:700}.stg .muted{font-weight:400}
+:root{--accent:#5f8f6b;--chip:#eef4ec}
+body,html{background:#f7f3ec}
+button.primary{background:#5f8f6b;border-color:#5f8f6b}
+.letter{font-size:96px;font-weight:800;color:#c2453a;line-height:1.1;font-family:"Comic Sans MS","Chalkboard SE",sans-serif}
+.phw{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:12px 0}
+.phbtn{display:flex;flex-direction:column;align-items:center;gap:4px;padding:10px 4px}
+.phbtn .pe{font-size:40px;line-height:1}.phbtn b{font-size:18px}.fl{color:#c2453a;font-size:22px}
+.pics{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:8px}
+.pic{font-size:52px;padding:14px 4px;min-height:96px;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.1}
+.pic small{font-size:15px;color:var(--sub)}
+.pic.ok{border-color:var(--good);background:#e9f6ee}.pic.ng{border-color:var(--bad);background:#fbeceb}
+.qword{display:flex;align-items:center;gap:10px;font-size:30px;font-weight:800;justify-content:center;margin:4px 0}
+.ctx{display:flex;align-items:center;gap:8px;background:#f3f2ee;border-radius:10px;padding:8px 10px;font-size:16px;margin:6px 0}
+.unk{width:100%;margin-top:10px;color:var(--sub);border-style:dashed}
+.book{background:#fffdf8;border:2px solid #e8dcc4}
+.scene{font-size:84px;text-align:center;line-height:1.2;min-height:120px;display:flex;align-items:center;justify-content:center;letter-spacing:4px}
+.scene.sm{font-size:22px;min-height:0;display:inline;letter-spacing:0}
+.line{font-size:26px;line-height:1.6;text-align:center;font-weight:600;margin:10px 4px;font-family:"Comic Sans MS","Chalkboard SE","Hiragino Sans",sans-serif}
+.tok{cursor:pointer;border-radius:6px;padding:0 2px}.tok:active{background:#ffe7a8}
+.bigemo{font-size:38px}
+.shelf{display:flex;gap:10px;align-items:center;width:100%;text-align:left;margin-top:6px;padding:8px 12px}
+.shelf.done{background:#eef6ec}.shelf.now{border-color:var(--accent);border-width:2px}
+.lvh{font-weight:700;color:#6b5a4e;margin-top:12px;font-size:14px}
+.minis{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}.minis span{background:var(--chip);border-radius:999px;padding:4px 10px}
+.namein{width:100%;font-size:18px;padding:12px;border-radius:12px;border:1px solid var(--line);margin-top:12px}
+.hh{display:inline-block;vertical-align:bottom;margin:0 .04em}.fit{display:inline-flex;align-items:flex-end;justify-content:center;flex-wrap:nowrap;line-height:1.1}
+.pcol{display:flex;flex-direction:column;align-items:center;gap:6px}.pcol .pic{width:100%}
+.pic small b{font-size:18px;color:var(--ink)}
+.letters{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:12px}
+.lt{font-size:44px;font-weight:800;padding:10px 0;font-family:"Comic Sans MS","Chalkboard SE",sans-serif}
+.lt.ok{border-color:var(--good);background:#e9f6ee}.lt.ng{border-color:var(--bad);background:#fbeceb}
+.steps{display:flex;gap:6px;justify-content:center;flex-wrap:wrap;margin:6px 0}
+.steps span{font-size:12px;border-radius:999px;padding:3px 10px;background:#eee;color:#999}
+.steps span.on{background:var(--accent);color:#fff;font-weight:700}.steps span.ok{background:#dcebd9;color:#3d6b45}
+.rec{text-align:center;margin-top:8px}
+.recing{background:#fbeceb;border-color:var(--bad);color:var(--bad);font-weight:700;width:100%}
 </style>
 </head>
 <body>
@@ -109,37 +144,199 @@ textarea{width:100%;min-height:110px;font:13px ui-monospace,Menlo,monospace;bord
 <div class="toast" id="toast"></div>
 <script>
 {
-const WORDS = [{"w": "I", "p": "代", "m": "わたしは", "s": "[I] am eleven years old.", "sj": "わたしは11歳です。", "c": "代名詞", "k": "A", "st": "（my わたしの／me わたしを／mine わたしのもの）"}, {"w": "you", "p": "代", "m": "あなたは、あなたを", "s": "Are [you] a student?", "sj": "あなたは学生ですか。", "c": "代名詞", "k": "A", "st": "（your あなたの／yours あなたのもの）"}, {"w": "it", "p": "代", "m": "それは", "s": "This is my dog. [It] is very cute.", "sj": "これはわたしのイヌです。それはとてもかわいいです。", "c": "代名詞", "k": "A", "st": "（its その）"}, {"w": "have", "p": "動", "m": "持っている、食べる", "s": "I [have] breakfast at seven.", "sj": "わたしは7時に朝ごはんを食べます。", "c": "動詞", "k": "A", "ph": {"t": "have breakfast", "m": "朝ごはんを食べる", "k": "have breakfast", "x": "「have breakfast」はセットで覚えよう。"}, "st": "have breakfast＝朝ごはんを食べる"}, {"w": "go", "p": "動", "m": "行く", "s": "We [go] to the park on Sundays.", "sj": "わたしたちは日曜日に公園へ行きます。", "c": "動詞", "k": "A", "ph": {"t": "go to", "m": "～へ行く", "k": "go to ～", "x": "「go to ～」はセットで覚えよう。"}, "st": "go to ～＝～へ行く"}, {"w": "Good morning.", "p": "熟語", "m": "おはよう", "s": "[Good morning], Ms. Green.", "sj": "おはようございます、グリーン先生。", "c": "熟語・言い方", "k": "A"}, {"w": "at", "p": "前", "m": "（時刻・場所の点）に", "s": "I get up [at] seven.", "sj": "わたしは7時に起きます。", "c": "前置詞", "k": "A", "ph": {"t": "at seven", "m": "7時に", "k": "at seven", "x": "「at seven」はセットで覚えよう。"}, "st": "at seven＝7時に／at school＝学校で／at home＝家で"}, {"w": "on", "p": "前", "m": "（曜日・日付）に、～の上に", "s": "I play tennis [on] Sunday.", "sj": "わたしは日曜日にテニスをします。", "c": "前置詞", "k": "A", "ph": {"t": "on Sunday", "m": "日曜日に", "k": "on Sunday", "x": "「on Sunday」はセットで覚えよう。"}, "st": "on Sunday＝日曜日に／on May 5＝5月5日に／on the desk＝机の上に"}, {"w": "morning", "p": "名", "m": "朝、午前", "s": "I read a book in the [morning].", "sj": "わたしは朝に本を読みます。", "c": "時・曜日・月", "k": "A", "ph": {"t": "in the morning", "m": "朝に", "k": "in the morning", "x": "「in the morning」はセットで覚えよう。"}, "st": "in the morning＝朝に"}, {"w": "Don't ～.", "p": "熟語", "m": "～してはいけない", "s": "[Don't] run in the classroom.", "sj": "教室で走ってはいけません。", "c": "熟語・言い方", "k": "A"}, {"w": "what", "p": "疑問", "m": "何", "s": "[What] is this? It's a cake.", "sj": "これは何？ ケーキだよ。", "c": "疑問詞", "k": "A", "st": "What's this?＝これは何？"}, {"w": "How are you?", "p": "熟語", "m": "元気ですか", "s": "Hi, Ken. [How are you?]", "sj": "こんにちは、ケン。元気？", "c": "熟語・言い方", "k": "A"}, {"w": "how many", "p": "疑問", "m": "いくつ（数）", "s": "[How many] pencils do you have?", "sj": "えんぴつを何本持っているの？", "c": "疑問詞", "k": "A", "st": "How many ～ do you have?＝～をいくつ持っている？"}, {"w": "how much", "p": "疑問", "m": "いくら（値段）", "s": "[How much] is this cap?", "sj": "このぼうしはいくらですか。", "c": "疑問詞", "k": "A", "st": "How much is ～?＝～はいくら？"}, {"w": "yes", "p": "副", "m": "はい", "s": "Do you like cats? [Yes], I do.", "sj": "ネコは好き？ うん、好きだよ。", "c": "その他", "k": "A"}, {"w": "he", "p": "代", "m": "彼は", "s": "This is Tom. [He] is my friend.", "sj": "こちらはトムです。彼はわたしの友だちです。", "c": "代名詞", "k": "A", "st": "（his 彼の・彼のもの／him 彼を）"}, {"w": "my", "p": "代", "m": "わたしの", "s": "This is [my] bag.", "sj": "これはわたしのかばんです。", "c": "代名詞", "k": "A"}, {"w": "your", "p": "代", "m": "あなたの", "s": "Is this [your] pen?", "sj": "これはあなたのペンですか。", "c": "代名詞", "k": "A"}, {"w": "me", "p": "代", "m": "わたしを、わたしに", "s": "Please help [me].", "sj": "わたしを手伝ってください。", "c": "代名詞", "k": "A"}, {"w": "in", "p": "前", "m": "（月・季節・年・場所の中）に", "s": "My birthday is [in] May.", "sj": "わたしの誕生日は5月です。", "c": "前置詞", "k": "A", "ph": {"t": "in May", "m": "5月に", "k": "in May", "x": "「in May」はセットで覚えよう。"}, "st": "in May＝5月に／in summer＝夏に／in the box＝箱の中に"}, {"w": "to", "p": "前", "m": "～へ、～まで", "s": "I walk [to] the park.", "sj": "わたしは公園へ歩いて行きます。", "c": "前置詞", "k": "A", "ph": {"t": "to the park", "m": "公園へ", "k": "to the park", "x": "「to ＋場所」で「～へ」。go to the park＝公園へ行く。"}, "st": "go to the park＝公園へ行く"}, {"w": "school", "p": "名", "m": "学校", "s": "I go to [school] by bus.", "sj": "わたしはバスで学校へ行きます。", "c": "学校", "k": "A", "ph": {"t": "go to school", "m": "学校へ行く", "k": "go to school", "x": "「go to school」はセットで覚えよう。"}, "st": "go to school＝学校へ行く"}, {"w": "good", "p": "形", "m": "よい", "s": "This is a [good] book.", "sj": "これはよい本です。", "c": "色・ようす", "k": "A"}, {"w": "Excuse me.", "p": "熟語", "m": "すみません", "s": "[Excuse me]. Where is the station?", "sj": "すみません。駅はどこですか。", "c": "熟語・言い方", "k": "A"}, {"w": "Me, too.", "p": "熟語", "m": "わたしも", "s": "I like music. [Me, too].", "sj": "わたしは音楽が好き。わたしも。", "c": "熟語・言い方", "k": "A"}, {"w": "I don't know.", "p": "熟語", "m": "わからない", "s": "Where is Ken? [I don't know].", "sj": "ケンはどこ？ わからない。", "c": "熟語・言い方", "k": "A"}, {"w": "every", "p": "副", "m": "毎～", "s": "I study English [every] day.", "sj": "わたしは毎日英語を勉強します。", "c": "その他", "k": "A", "ph": {"t": "every day", "m": "毎日", "k": "every day", "x": "「every day」はセットで覚えよう。"}, "st": "every day＝毎日／every morning＝毎朝"}, {"w": "cook", "p": "動", "m": "料理人／料理する", "s": "My father can [cook] well.", "sj": "父はじょうずに料理ができます。", "c": "仕事", "k": "A"}, {"w": "be", "p": "動", "m": "～である、いる、ある（am / is / are）", "s": "Please [be] quiet in the library.", "sj": "図書館では静かにしてください。", "c": "動詞", "k": "A"}, {"w": "want", "p": "動", "m": "ほしい", "s": "I [want] to go to the zoo.", "sj": "わたしは動物園に行きたいです。", "c": "動詞", "k": "A", "ph": {"t": "want to", "m": "～したい", "k": "want to ～", "x": "「want to ～」はセットで覚えよう。"}, "st": "want to ～＝～したい"}, {"w": "do", "p": "動", "m": "する", "s": "I [do] my homework after dinner.", "sj": "わたしは夕ごはんのあとに宿題をします。", "c": "動詞", "k": "A", "ph": {"t": "do my homework", "m": "宿題をする", "k": "do my homework", "x": "「do my homework」はセットで覚えよう。"}, "st": "do my homework＝宿題をする"}, {"w": "book", "p": "名", "m": "本", "s": "I read a [book] every night.", "sj": "わたしは毎晩本を読みます。", "c": "学校", "k": "A"}, {"w": "where", "p": "疑問", "m": "どこ", "s": "[Where] is my cap?", "sj": "わたしのぼうしはどこ？", "c": "疑問詞", "k": "A"}, {"w": "what time", "p": "疑問", "m": "何時", "s": "[What time] is it now?", "sj": "今、何時ですか。", "c": "疑問詞", "k": "A"}, {"w": "not", "p": "副", "m": "～ない", "s": "I am [not] hungry.", "sj": "わたしはおなかがすいていません。", "c": "その他", "k": "A"}, {"w": "they", "p": "代", "m": "彼らは、それらは", "s": "Ken and Aki are friends. [They] play soccer together.", "sj": "ケンとアキは友だちです。彼らはいっしょにサッカーをします。", "c": "代名詞", "k": "A", "st": "（their 彼らの／them 彼らを）"}, {"w": "this", "p": "代", "m": "これ、この", "s": "[This] is my sister, Emi.", "sj": "こちらはわたしの妹のエミです。", "c": "代名詞", "k": "A"}, {"w": "eat", "p": "動", "m": "食べる", "s": "I [eat] an apple every morning.", "sj": "わたしは毎朝リンゴを食べます。", "c": "動詞", "k": "A"}, {"w": "know", "p": "動", "m": "知っている", "s": "Do you [know] that girl?", "sj": "あの女の子を知っていますか。", "c": "動詞", "k": "A", "st": "I don't know.＝わからない"}, {"w": "Please ～.", "p": "熟語", "m": "～してください", "s": "[Please] open the window.", "sj": "窓を開けてください。", "c": "熟語・言い方", "k": "A"}, {"w": "dinner", "p": "名", "m": "夕ごはん", "s": "I watch TV after [dinner].", "sj": "わたしは夕ごはんのあとにテレビを見ます。", "c": "食べ物", "k": "A", "ph": {"t": "after dinner", "m": "夕ごはんのあと", "k": "after dinner", "x": "「after dinner」はセットで覚えよう。"}, "st": "after dinner＝夕ごはんのあと"}, {"w": "English", "p": "名", "m": "英語", "s": "I like [English] very much.", "sj": "わたしは英語がとても好きです。", "c": "学校", "k": "A"}, {"w": "sit down", "p": "熟語", "m": "すわる", "s": "[Sit down], please.", "sj": "すわってください。", "c": "熟語・言い方", "k": "A"}, {"w": "come in", "p": "熟語", "m": "中に入る", "s": "[Come in], Mike.", "sj": "入って、マイク。", "c": "熟語・言い方", "k": "A"}, {"w": "every day", "p": "熟語", "m": "毎日", "s": "I practice the piano [every day].", "sj": "わたしは毎日ピアノを練習します。", "c": "熟語・言い方", "k": "A"}, {"w": "Thank you.", "p": "熟語", "m": "ありがとう", "s": "Here's a present for you. [Thank you].", "sj": "これ、あなたにプレゼントよ。ありがとう。", "c": "熟語・言い方", "k": "A"}, {"w": "See you.", "p": "熟語", "m": "またね", "s": "Goodbye, Ken. [See you].", "sj": "さようなら、ケン。またね。", "c": "熟語・言い方", "k": "A"}, {"w": "That's right.", "p": "熟語", "m": "そのとおり", "s": "Is this your bike? [That's right].", "sj": "これはあなたの自転車？ そのとおり。", "c": "熟語・言い方", "k": "A"}, {"w": "Can I ～?", "p": "熟語", "m": "～してもいい？", "s": "[Can I] use your pen?", "sj": "あなたのペンを使ってもいい？", "c": "熟語・言い方", "k": "A"}, {"w": "Can you ～?", "p": "熟語", "m": "～できる？、～してくれる？", "s": "[Can you] swim?", "sj": "あなたは泳げる？", "c": "熟語・言い方", "k": "A"}, {"w": "Yes, please.", "p": "熟語", "m": "はい、お願いします", "s": "Do you want some tea? [Yes, please].", "sj": "お茶はいかが？ はい、お願いします。", "c": "熟語・言い方", "k": "A"}, {"w": "No, thank you.", "p": "熟語", "m": "いいえ、けっこうです", "s": "Do you want some cake? [No, thank you].", "sj": "ケーキはいる？ いいえ、けっこうです。", "c": "熟語・言い方", "k": "A"}, {"w": "too", "p": "副", "m": "～も、～すぎる", "s": "I like dogs. I like cats, [too].", "sj": "わたしはイヌが好き。ネコも好き。", "c": "その他", "k": "A", "st": "Me, too.＝わたしも"}, {"w": "from", "p": "前", "m": "～から、～出身の", "s": "I'm [from] Japan.", "sj": "わたしは日本出身です。", "c": "前置詞", "k": "A", "ph": {"t": "I'm from Japan", "m": "日本出身です", "k": "I'm from Japan.", "x": "「I'm from Japan.」はセットで覚えよう。"}, "st": "I'm from Japan.＝日本出身です／from Monday to Friday＝月曜から金曜まで"}, {"w": "like", "p": "動", "m": "好きである", "s": "I [like] soccer.", "sj": "わたしはサッカーが好きです。", "c": "動詞", "k": "A", "st": "like ～ing＝～するのが好き"}, {"w": "come", "p": "動", "m": "来る", "s": "Please [come] to my house.", "sj": "わたしの家に来てください。", "c": "動詞", "k": "A", "ph": {"t": "come to", "m": "～に来る", "k": "come to ～", "x": "「come to ～」はセットで覚えよう。"}, "st": "come to ～＝～に来る／come home＝帰宅する"}, {"w": "play", "p": "動", "m": "（スポーツを）する、（楽器を）ひく、遊ぶ", "s": "I [play] the piano every day.", "sj": "わたしは毎日ピアノをひきます。", "c": "動詞", "k": "A", "ph": {"t": "play the piano", "m": "ピアノをひく", "k": "play the piano", "x": "「play the piano」はセットで覚えよう。"}, "st": "play the piano＝ピアノをひく"}, {"w": "study", "p": "動", "m": "勉強する", "s": "I [study] math after school.", "sj": "わたしは放課後に数学を勉強します。", "c": "動詞", "k": "A"}, {"w": "see", "p": "動", "m": "見える、会う", "s": "I can [see] a bird in the tree.", "sj": "木の中に鳥が見えます。", "c": "動詞", "k": "A", "st": "See you.＝またね"}, {"w": "use", "p": "動", "m": "使う", "s": "Can I [use] your computer?", "sj": "あなたのコンピューターを使ってもいい？", "c": "動詞", "k": "A"}, {"w": "library", "p": "名", "m": "図書館", "s": "I read books in the [library].", "sj": "わたしは図書館で本を読みます。", "c": "学校", "k": "A"}, {"w": "a.m.", "p": "副", "m": "午前", "s": "I get up at 6 [a.m].", "sj": "わたしは午前6時に起きます。", "c": "時・曜日・月", "k": "A"}, {"w": "who", "p": "疑問", "m": "だれ", "s": "[Who] is that boy?", "sj": "あの男の子はだれ？", "c": "疑問詞", "k": "A"}, {"w": "when", "p": "疑問", "m": "いつ", "s": "[When] is your birthday?", "sj": "あなたの誕生日はいつ？", "c": "疑問詞", "k": "A"}, {"w": "how", "p": "疑問", "m": "どう、どうやって", "s": "[How] do you go to school?", "sj": "どうやって学校へ行くの？", "c": "疑問詞", "k": "A"}, {"w": "How about ～?", "p": "熟語", "m": "～はどう？", "s": "I like tennis. [How about] you?", "sj": "わたしはテニスが好き。あなたはどう？", "c": "熟語・言い方", "k": "A"}, {"w": "no", "p": "副", "m": "いいえ", "s": "Is this your bag? [No], it isn't.", "sj": "これはあなたのかばん？ いいえ、ちがいます。", "c": "その他", "k": "A"}, {"w": "soccer", "p": "名", "m": "サッカー", "s": "We play [soccer] after school.", "sj": "わたしたちは放課後にサッカーをします。", "c": "スポーツ・趣味", "k": "A", "ph": {"t": "play soccer", "m": "サッカーをする", "k": "play soccer", "x": "「play soccer」はセットで覚えよう。"}, "st": "play soccer＝サッカーをする"}, {"w": "basketball", "p": "名", "m": "バスケットボール", "s": "My brother plays [basketball].", "sj": "兄はバスケットボールをします。", "c": "スポーツ・趣味", "k": "A"}, {"w": "mom", "p": "名", "m": "お母さん（呼びかけ）", "s": "[Mom], where is my bag?", "sj": "お母さん、ぼくのかばんはどこ？", "c": "人・家族", "k": "A"}, {"w": "we", "p": "代", "m": "わたしたちは", "s": "[We] are in the same class.", "sj": "わたしたちは同じクラスです。", "c": "代名詞", "k": "A", "st": "（our わたしたちの／us わたしたちを）"}, {"w": "that", "p": "代", "m": "あれ、あの", "s": "[That] is my school.", "sj": "あれはわたしの学校です。", "c": "代名詞", "k": "A"}, {"w": "with", "p": "前", "m": "～といっしょに", "s": "I play [with] my friends.", "sj": "わたしは友だちといっしょに遊びます。", "c": "前置詞", "k": "A", "ph": {"t": "with my friends", "m": "友だちといっしょに", "k": "with my friends", "x": "「with my friends」はセットで覚えよう。"}, "st": "with my friends＝友だちといっしょに"}, {"w": "read", "p": "動", "m": "読む", "s": "My sister likes to [read] books.", "sj": "姉は本を読むのが好きです。", "c": "動詞", "k": "A"}, {"w": "sit", "p": "動", "m": "すわる", "s": "Please [sit] down.", "sj": "すわってください。", "c": "動詞", "k": "A", "ph": {"t": "sit down", "m": "すわる", "k": "sit down", "x": "「sit down」はセットで覚えよう。"}, "st": "sit down＝すわる"}, {"w": "stand", "p": "動", "m": "立つ", "s": "Please [stand] up.", "sj": "立ってください。", "c": "動詞", "k": "A", "ph": {"t": "stand up", "m": "立つ", "k": "stand up", "x": "「stand up」はセットで覚えよう。"}, "st": "stand up＝立つ"}, {"w": "park", "p": "名", "m": "公園", "s": "We play baseball in the [park].", "sj": "わたしたちは公園で野球をします。", "c": "場所・町", "k": "A", "ph": {"t": "in the park", "m": "公園で", "k": "in the park", "x": "「in the park」はセットで覚えよう。"}, "st": "in the park＝公園で"}, {"w": "class", "p": "名", "m": "授業、クラス", "s": "We have an English [class] today.", "sj": "今日は英語の授業があります。", "c": "学校", "k": "A"}, {"w": "pencil", "p": "名", "m": "えんぴつ", "s": "I have three [pencils].", "sj": "わたしはえんぴつを3本持っています。", "c": "学校", "k": "A"}, {"w": "one", "p": "数", "m": "1", "s": "I have [one] brother.", "sj": "わたしには兄弟が1人います。", "c": "数", "k": "A"}, {"w": "day", "p": "名", "m": "日", "s": "I read books every [day].", "sj": "わたしは毎日本を読みます。", "c": "時・曜日・月", "k": "A", "ph": {"t": "every day", "m": "毎日", "k": "every day", "x": "「every day」はセットで覚えよう。"}, "st": "every day＝毎日"}, {"w": "today", "p": "名", "m": "今日", "s": "It's sunny [today].", "sj": "今日は晴れています。", "c": "時・曜日・月", "k": "A"}, {"w": "Let's ～.", "p": "熟語", "m": "～しよう", "s": "[Let's] play soccer.", "sj": "サッカーをしよう。", "c": "熟語・言い方", "k": "A"}, {"w": "All right.", "p": "熟語", "m": "わかった、いいよ", "s": "Clean your room, Ken. [All right].", "sj": "部屋をそうじしなさい、ケン。わかった。", "c": "熟語・言い方", "k": "A"}, {"w": "look at ～", "p": "熟語", "m": "～を見る", "s": "[Look at] this picture.", "sj": "この写真を見て。", "c": "熟語・言い方", "k": "A"}, {"w": "after school", "p": "熟語", "m": "放課後", "s": "I play tennis [after school].", "sj": "わたしは放課後にテニスをします。", "c": "熟語・言い方", "k": "A"}, {"w": "over there", "p": "熟語", "m": "向こうに", "s": "My house is [over there].", "sj": "わたしの家は向こうです。", "c": "熟語・言い方", "k": "A"}, {"w": "You're welcome.", "p": "熟語", "m": "どういたしまして", "s": "Thank you. [You're welcome].", "sj": "ありがとう。どういたしまして。", "c": "熟語・言い方", "k": "A"}, {"w": "That's all right.", "p": "熟語", "m": "だいじょうぶだよ", "s": "I'm sorry. [That's all right].", "sj": "ごめんなさい。だいじょうぶだよ。", "c": "熟語・言い方", "k": "A"}, {"w": "That's a good idea.", "p": "熟語", "m": "いい考えだね", "s": "Let's go to the zoo. [That's a good idea].", "sj": "動物園に行こう。いい考えだね。", "c": "熟語・言い方", "k": "A"}, {"w": "Have a good day.", "p": "熟語", "m": "よい1日を", "s": "Goodbye, Mom. [Have a good day].", "sj": "行ってきます、お母さん。よい1日を。", "c": "熟語・言い方", "k": "A"}, {"w": "there", "p": "副", "m": "そこに、そこで", "s": "Your bag is over [there].", "sj": "あなたのかばんは向こうにあります。", "c": "その他", "k": "A", "ph": {"t": "over there", "m": "向こうに", "k": "over there", "x": "「over there」はセットで覚えよう。"}, "st": "over there＝向こうに"}, {"w": "guitar", "p": "名", "m": "ギター", "s": "My brother can play the [guitar].", "sj": "兄はギターをひけます。", "c": "スポーツ・趣味", "k": "A", "ph": {"t": "play the guitar", "m": "ギターをひく", "k": "play the guitar", "x": "「play the guitar」はセットで覚えよう。"}, "st": "play the guitar＝ギターをひく"}, {"w": "mother", "p": "名", "m": "母、お母さん", "s": "My [mother] is a teacher.", "sj": "わたしの母は先生です。", "c": "人・家族", "k": "A"}, {"w": "teacher", "p": "名", "m": "先生", "s": "Mr. Brown is our English [teacher].", "sj": "ブラウン先生はわたしたちの英語の先生です。", "c": "仕事", "k": "A"}, {"w": "student", "p": "名", "m": "生徒、学生", "s": "I am a [student].", "sj": "わたしは学生です。", "c": "仕事", "k": "A"}, {"w": "dog", "p": "名", "m": "イヌ", "s": "I have a [dog].", "sj": "わたしはイヌを飼っています。", "c": "動物・自然", "k": "A"}, {"w": "take", "p": "動", "m": "持っていく、（乗り物に）乗る", "s": "I [take] a bath every night.", "sj": "わたしは毎晩おふろに入ります。", "c": "動詞", "k": "A", "ph": {"t": "take a bath", "m": "おふろに入る", "k": "take a bath", "x": "「take a bath」はセットで覚えよう。"}, "st": "take a bath＝おふろに入る／take a picture＝写真をとる"}, {"w": "train", "p": "名", "m": "電車", "s": "I go to the zoo by [train].", "sj": "わたしは電車で動物園に行きます。", "c": "場所・町", "k": "A", "ph": {"t": "by train", "m": "電車で", "k": "by train", "x": "「by train」はセットで覚えよう。"}, "st": "by train＝電車で"}, {"w": "cloudy", "p": "名", "m": "くもった", "s": "It's [cloudy] today.", "sj": "今日はくもっています。", "c": "天気・季節", "k": "A"}, {"w": "music", "p": "名", "m": "音楽", "s": "I listen to [music] every night.", "sj": "わたしは毎晩音楽を聞きます。", "c": "学校", "k": "A"}, {"w": "chair", "p": "名", "m": "いす", "s": "The cat is on the [chair].", "sj": "ネコはいすの上にいます。", "c": "学校", "k": "A"}, {"w": "bag", "p": "名", "m": "かばん", "s": "My [bag] is blue.", "sj": "わたしのかばんは青いです。", "c": "家・もの", "k": "A"}, {"w": "lunch", "p": "名", "m": "昼ごはん", "s": "We eat [lunch] at school.", "sj": "わたしたちは学校で昼ごはんを食べます。", "c": "食べ物", "k": "A", "ph": {"t": "eat lunch", "m": "昼ごはんを食べる", "k": "eat lunch", "x": "「eat lunch」はセットで覚えよう。"}, "st": "eat lunch＝昼ごはんを食べる"}, {"w": "drink", "p": "動", "m": "飲み物／飲む", "s": "I [drink] milk every morning.", "sj": "わたしは毎朝牛乳を飲みます。", "c": "食べ物", "k": "A"}, {"w": "very", "p": "副", "m": "とても", "s": "This cake is [very] good.", "sj": "このケーキはとてもおいしいです。", "c": "その他", "k": "A", "st": "very much＝とても"}, {"w": "much", "p": "副", "m": "たくさん", "s": "Thank you very [much].", "sj": "どうもありがとう。", "c": "その他", "k": "A", "ph": {"t": "Thank you very much", "m": "どうもありがとう", "k": "Thank you very much.", "x": "「Thank you very much.」はセットで覚えよう。"}, "st": "Thank you very much.＝どうもありがとう"}, {"w": "now", "p": "副", "m": "今", "s": "It's raining [now].", "sj": "今、雨がふっています。", "c": "その他", "k": "A", "st": "right now＝今すぐ"}, {"w": "many", "p": "形", "m": "たくさんの（数）", "s": "I have [many] books.", "sj": "わたしはたくさんの本を持っています。", "c": "その他", "k": "A"}, {"w": "tennis", "p": "名", "m": "テニス", "s": "Let's play [tennis].", "sj": "テニスをしよう。", "c": "スポーツ・趣味", "k": "A", "ph": {"t": "play tennis", "m": "テニスをする", "k": "play tennis", "x": "「play tennis」はセットで覚えよう。"}, "st": "play tennis＝テニスをする"}, {"w": "brother", "p": "名", "m": "兄、弟", "s": "My [brother] is ten years old.", "sj": "わたしの弟は10歳です。", "c": "人・家族", "k": "A"}, {"w": "sister", "p": "名", "m": "姉、妹", "s": "My [sister] likes music.", "sj": "わたしの姉は音楽が好きです。", "c": "人・家族", "k": "A"}, {"w": "friend", "p": "名", "m": "友だち", "s": "Ken is my [friend].", "sj": "ケンはわたしの友だちです。", "c": "人・家族", "k": "A", "st": "good friends＝仲よし"}, {"w": "she", "p": "代", "m": "彼女は", "s": "This is Emi. [She] is my sister.", "sj": "こちらはエミです。彼女はわたしの妹です。", "c": "代名詞", "k": "A", "st": "（her 彼女の・彼女を／hers 彼女のもの）"}, {"w": "his", "p": "代", "m": "彼の、彼のもの", "s": "Ken likes [his] new bike.", "sj": "ケンは彼の新しい自転車が気に入っています。", "c": "代名詞", "k": "A"}, {"w": "her", "p": "代", "m": "彼女の、彼女を", "s": "I know [her] name.", "sj": "わたしは彼女の名前を知っています。", "c": "代名詞", "k": "A"}, {"w": "us", "p": "代", "m": "わたしたちを", "s": "Please play with [us].", "sj": "わたしたちといっしょに遊んで。", "c": "代名詞", "k": "A"}, {"w": "by", "p": "前", "m": "～のそばに、（乗り物）で", "s": "I go to school [by] bus.", "sj": "わたしはバスで学校に行きます。", "c": "前置詞", "k": "A", "ph": {"t": "by bus", "m": "バスで", "k": "by bus", "x": "「by bus」はセットで覚えよう。"}, "st": "by the door＝ドアのそばに／by bus＝バスで"}, {"w": "of", "p": "前", "m": "～の", "s": "Ken is a member [of] the soccer team.", "sj": "ケンはサッカーチームの一員です。", "c": "前置詞", "k": "A", "ph": {"t": "a member of", "m": "～の一員", "k": "a member of ～", "x": "「a member of ～」はセットで覚えよう。"}, "st": "a member of ～＝～の一員"}, {"w": "look", "p": "動", "m": "見る", "s": "[Look] at the bird!", "sj": "鳥を見て！", "c": "動詞", "k": "A", "ph": {"t": "Look at", "m": "～を見る", "k": "look at ～", "x": "「look at ～」はセットで覚えよう。"}, "st": "look at ～＝～を見る"}, {"w": "house", "p": "名", "m": "家", "s": "My [house] is near the station.", "sj": "わたしの家は駅の近くです。", "c": "家・もの", "k": "A"}, {"w": "dollar", "p": "数", "m": "ドル", "s": "This book is ten [dollars].", "sj": "この本は10ドルです。", "c": "数", "k": "A"}, {"w": "time", "p": "名", "m": "時間、時刻", "s": "What [time] is it? It's three.", "sj": "何時？ 3時だよ。", "c": "時・曜日・月", "k": "A", "ph": {"t": "What time is it", "m": "何時？", "k": "What time is it?", "x": "「What time is it?」はセットで覚えよう。"}, "st": "What time is it?＝何時？"}, {"w": "month", "p": "名", "m": "月（1か月）", "s": "We have a test next [month].", "sj": "来月テストがあります。", "c": "時・曜日・月", "k": "A", "ph": {"t": "next month", "m": "来月", "k": "next month", "x": "「next month」はセットで覚えよう。"}, "st": "next month＝来月"}, {"w": "Sunday", "p": "名", "m": "日曜日", "s": "I go shopping on [Sunday].", "sj": "わたしは日曜日に買い物に行きます。", "c": "時・曜日・月", "k": "A", "ph": {"t": "on Sunday", "m": "日曜日に", "k": "on Sunday", "x": "「on Sunday」はセットで覚えよう。"}, "st": "on Sunday＝日曜日に"}, {"w": "September", "p": "名", "m": "9月", "s": "School starts in [September] in America.", "sj": "アメリカでは学校は9月に始まります。", "c": "時・曜日・月", "k": "A"}, {"w": "Good night.", "p": "熟語", "m": "おやすみ", "s": "[Good night], Mom.", "sj": "おやすみ、お母さん。", "c": "熟語・言い方", "k": "A"}, {"w": "nice", "p": "形", "m": "すてきな", "s": "That's a [nice] cap.", "sj": "それはすてきなぼうしだね。", "c": "色・ようす", "k": "A"}, {"w": "stand up", "p": "熟語", "m": "立つ", "s": "[Stand up], everyone.", "sj": "みなさん、立ってください。", "c": "熟語・言い方", "k": "A"}, {"w": "go home", "p": "熟語", "m": "家に帰る", "s": "I [go home] at four.", "sj": "わたしは4時に家に帰ります。", "c": "熟語・言い方", "k": "A"}, {"w": "have a cold", "p": "熟語", "m": "かぜをひいている", "s": "I [have a cold] today.", "sj": "今日はかぜをひいています。", "c": "熟語・言い方", "k": "A"}, {"w": "a lot of ～", "p": "熟語", "m": "たくさんの～", "s": "I have [a lot of] comic books.", "sj": "わたしはマンガをたくさん持っています。", "c": "熟語・言い方", "k": "A"}, {"w": "right now", "p": "熟語", "m": "今すぐ", "s": "Come here [right now].", "sj": "今すぐここに来なさい。", "c": "熟語・言い方", "k": "A"}, {"w": "free time", "p": "熟語", "m": "ひまな時間", "s": "I read books in my [free time].", "sj": "わたしはひまな時間に本を読みます。", "c": "熟語・言い方", "k": "A"}, {"w": "of course", "p": "熟語", "m": "もちろん", "s": "Can I use your pen? [Of course].", "sj": "ペンを使ってもいい？ もちろん。", "c": "熟語・言い方", "k": "A"}, {"w": "I'm fine, thank you.", "p": "熟語", "m": "元気です、ありがとう", "s": "How are you? [I'm fine, thank you].", "sj": "元気？ 元気だよ、ありがとう。", "c": "熟語・言い方", "k": "A"}, {"w": "Here you are.", "p": "熟語", "m": "はい、どうぞ", "s": "Can I have the salt? [Here you are].", "sj": "塩を取ってくれる？ はい、どうぞ。", "c": "熟語・言い方", "k": "A"}, {"w": "what day", "p": "疑問", "m": "何曜日", "s": "[What day] is it today? It's Monday.", "sj": "今日は何曜日？ 月曜日だよ。", "c": "疑問詞", "k": "A", "ph": {"t": "What day is it today", "m": "今日は何曜日？", "k": "What day is it today?", "x": "「What day is it today?」はセットで覚えよう。"}, "st": "What day is it today?＝今日は何曜日？"}, {"w": "mine", "p": "代", "m": "わたしのもの", "s": "This pencil is [mine].", "sj": "このえんぴつはわたしのものです。", "c": "代名詞", "k": "A"}, {"w": "for", "p": "前", "m": "～のために、～の間", "s": "This present is [for] you.", "sj": "このプレゼントはあなたにです。", "c": "前置詞", "k": "A", "ph": {"t": "for you", "m": "あなたに", "k": "for you", "x": "「for you」はセットで覚えよう。"}, "st": "for you＝あなたに／for one hour＝1時間"}, {"w": "after", "p": "前", "m": "～のあとで", "s": "I watch TV [after] dinner.", "sj": "わたしは夕ごはんのあとにテレビを見ます。", "c": "前置詞", "k": "A", "st": "after school＝放課後"}, {"w": "make", "p": "動", "m": "作る", "s": "Let's [make] a cake.", "sj": "ケーキを作ろう。", "c": "動詞", "k": "A", "ph": {"t": "make a cake", "m": "ケーキを作る", "k": "make a cake", "x": "「make a cake」はセットで覚えよう。"}, "st": "make a cake＝ケーキを作る"}, {"w": "room", "p": "名", "m": "部屋", "s": "My [room] is small.", "sj": "わたしの部屋は小さいです。", "c": "家・もの", "k": "A"}, {"w": "week", "p": "名", "m": "週", "s": "We have a soccer game next [week].", "sj": "来週サッカーの試合があります。", "c": "時・曜日・月", "k": "A", "ph": {"t": "next week", "m": "来週", "k": "next week", "x": "「next week」はセットで覚えよう。"}, "st": "next week＝来週"}, {"w": "night", "p": "名", "m": "夜", "s": "I take a bath at [night].", "sj": "わたしは夜におふろに入ります。", "c": "時・曜日・月", "k": "A", "ph": {"t": "at night", "m": "夜に", "k": "at night", "x": "「at night」はセットで覚えよう。"}, "st": "at night＝夜に"}, {"w": "which", "p": "疑問", "m": "どちら、どれ", "s": "[Which] do you like, apples or bananas?", "sj": "リンゴとバナナ、どちらが好き？", "c": "疑問詞", "k": "A"}, {"w": "big", "p": "形", "m": "大きい", "s": "That is a [big] dog.", "sj": "あれは大きなイヌです。", "c": "色・ようす", "k": "A"}, {"w": "new", "p": "形", "m": "新しい", "s": "I have a [new] bike.", "sj": "わたしは新しい自転車を持っています。", "c": "色・ようす", "k": "A"}, {"w": "old", "p": "形", "m": "古い、年をとった", "s": "How [old] are you? I'm eleven.", "sj": "何歳？ 11歳だよ。", "c": "色・ようす", "k": "A", "ph": {"t": "How old are you", "m": "何歳？", "k": "How old～?", "x": "「How old～?」はセットで覚えよう。"}, "st": "How old～?＝何歳？"}, {"w": "right", "p": "形", "m": "正しい、右の", "s": "That's [right].", "sj": "そのとおりです。", "c": "色・ようす", "k": "A", "ph": {"t": "That's right", "m": "そのとおり", "k": "That's right.", "x": "「That's right.」はセットで覚えよう。"}, "st": "That's right.＝そのとおり"}, {"w": "how old", "p": "疑問", "m": "何歳", "s": "[How old] is your sister?", "sj": "お姉さんは何歳？", "c": "疑問詞", "k": "A"}, {"w": "how tall", "p": "疑問", "m": "どれくらいの高さ（身長）", "s": "[How tall] is your father?", "sj": "お父さんの身長はどれくらい？", "c": "疑問詞", "k": "A"}, {"w": "often", "p": "副", "m": "よく、しばしば", "s": "I [often] go to the library.", "sj": "わたしはよく図書館に行きます。", "c": "その他", "k": "A"}, {"w": "baseball", "p": "名", "m": "野球", "s": "We play [baseball] on Saturdays.", "sj": "わたしたちは土曜日に野球をします。", "c": "スポーツ・趣味", "k": "A", "ph": {"t": "play baseball", "m": "野球をする", "k": "play baseball", "x": "「play baseball」はセットで覚えよう。"}, "st": "play baseball＝野球をする"}, {"w": "volleyball", "p": "名", "m": "バレーボール", "s": "My sister is on the [volleyball] team.", "sj": "姉はバレーボールのチームに入っています。", "c": "スポーツ・趣味", "k": "A"}, {"w": "under", "p": "前", "m": "～の下に", "s": "The ball is [under] the table.", "sj": "ボールはテーブルの下にあります。", "c": "前置詞", "k": "A", "ph": {"t": "under the table", "m": "テーブルの下に", "k": "under the table", "x": "「under the table」はセットで覚えよう。"}, "st": "under the table＝テーブルの下に"}, {"w": "cat", "p": "名", "m": "ネコ", "s": "My [cat] is white.", "sj": "わたしのネコは白いです。", "c": "動物・自然", "k": "A"}, {"w": "help", "p": "動", "m": "手伝う、助ける", "s": "Can you [help] me with my homework?", "sj": "宿題を手伝ってくれる？", "c": "動詞", "k": "A", "ph": {"t": "help me with", "m": "～を手伝う", "k": "help me with ～", "x": "「help me with ～」はセットで覚えよう。"}, "st": "help me with ～＝～を手伝う"}, {"w": "run", "p": "動", "m": "走る", "s": "Ken can [run] fast.", "sj": "ケンは速く走れます。", "c": "動詞", "k": "A"}, {"w": "swim", "p": "動", "m": "泳ぐ", "s": "I can [swim] well.", "sj": "わたしはじょうずに泳げます。", "c": "動詞", "k": "A"}, {"w": "hospital", "p": "名", "m": "病院", "s": "My mother works at a [hospital].", "sj": "わたしの母は病院で働いています。", "c": "場所・町", "k": "A"}, {"w": "cold", "p": "形", "m": "寒い、冷たい／かぜ", "s": "It's [cold] today.", "sj": "今日は寒いです。", "c": "天気・季節", "k": "A", "st": "have a cold＝かぜをひいている"}, {"w": "lesson", "p": "名", "m": "レッスン、授業", "s": "I have a piano [lesson] on Friday.", "sj": "金曜日にピアノのレッスンがあります。", "c": "学校", "k": "A", "ph": {"t": "piano lesson", "m": "ピアノのレッスン", "k": "piano lesson", "x": "「piano lesson」はセットで覚えよう。"}, "st": "piano lesson＝ピアノのレッスン"}, {"w": "math", "p": "名", "m": "算数、数学", "s": "I like [math] very much.", "sj": "わたしは算数がとても好きです。", "c": "学校", "k": "A"}, {"w": "pen", "p": "名", "m": "ペン", "s": "Can I use your [pen]?", "sj": "あなたのペンを使ってもいい？", "c": "学校", "k": "A"}, {"w": "computer", "p": "名", "m": "コンピューター", "s": "My father uses a [computer] at work.", "sj": "父は仕事でコンピューターを使います。", "c": "家・もの", "k": "A"}, {"w": "watch", "p": "名・動", "m": "うで時計／見る", "s": "I [watch] TV after dinner.", "sj": "わたしは夕ごはんのあとにテレビを見ます。", "c": "家・もの", "k": "A", "ph": {"t": "watch TV", "m": "テレビを見る", "k": "watch TV", "x": "「watch TV」はセットで覚えよう。"}, "st": "watch TV＝テレビを見る"}, {"w": "year", "p": "名", "m": "年、～歳", "s": "My brother is ten [years] old.", "sj": "わたしの弟は10歳です。", "c": "時・曜日・月", "k": "A", "ph": {"t": "ten years old", "m": "10歳", "k": "ten years old", "x": "「ten years old」はセットで覚えよう。"}, "st": "ten years old＝10歳"}, {"w": "April", "p": "名", "m": "4月", "s": "School starts in [April] in Japan.", "sj": "日本では学校は4月に始まります。", "c": "時・曜日・月", "k": "A"}, {"w": "October", "p": "名", "m": "10月", "s": "My birthday is in [October].", "sj": "わたしの誕生日は10月です。", "c": "時・曜日・月", "k": "A"}, {"w": "November", "p": "名", "m": "11月", "s": "It's cold in [November].", "sj": "11月は寒いです。", "c": "時・曜日・月", "k": "A"}, {"w": "Good afternoon.", "p": "熟語", "m": "こんにちは（午後）", "s": "[Good afternoon], Mr. Brown.", "sj": "こんにちは、ブラウン先生。", "c": "熟語・言い方", "k": "A"}, {"w": "Sure.", "p": "熟語", "m": "いいよ、もちろん", "s": "Can you help me? [Sure].", "sj": "手伝ってくれる？ いいよ。", "c": "熟語・言い方", "k": "A"}, {"w": "tall", "p": "形", "m": "背が高い", "s": "My brother is very [tall].", "sj": "兄はとても背が高いです。", "c": "色・ようす", "k": "A"}, {"w": "breakfast", "p": "名", "m": "朝ごはん", "s": "I have [breakfast] at seven.", "sj": "わたしは7時に朝ごはんを食べます。", "c": "食べ物", "k": "A", "ph": {"t": "have breakfast", "m": "朝ごはんを食べる", "k": "have breakfast", "x": "「have breakfast」はセットで覚えよう。"}, "st": "have breakfast＝朝ごはんを食べる"}, {"w": "wake up", "p": "熟語", "m": "目をさます", "s": "I [wake up] at six every day.", "sj": "わたしは毎日6時に目をさまします。", "c": "熟語・言い方", "k": "A"}, {"w": "wait for ～", "p": "熟語", "m": "～を待つ", "s": "Please [wait for] me.", "sj": "わたしを待っていてください。", "c": "熟語・言い方", "k": "A"}, {"w": "come back", "p": "熟語", "m": "もどってくる", "s": "Please [come back] soon.", "sj": "すぐにもどってきてね。", "c": "熟語・言い方", "k": "A"}, {"w": "go shopping", "p": "熟語", "m": "買い物に行く", "s": "Let's [go shopping] on Sunday.", "sj": "日曜日に買い物に行こう。", "c": "熟語・言い方", "k": "A"}, {"w": "I'm sorry.", "p": "熟語", "m": "ごめんなさい", "s": "[I'm sorry]. I'm late.", "sj": "ごめんなさい。おくれました。", "c": "熟語・言い方", "k": "A"}, {"w": "Nice to meet you.", "p": "熟語", "m": "はじめまして", "s": "I'm Kate. [Nice to meet you].", "sj": "わたしはケイトです。はじめまして。", "c": "熟語・言い方", "k": "A"}, {"w": "here", "p": "副", "m": "ここに、ここで", "s": "Come [here], Ken.", "sj": "ここに来て、ケン。", "c": "その他", "k": "A", "st": "Here you are.＝はい、どうぞ"}, {"w": "all", "p": "代", "m": "すべて", "s": "That's [all].", "sj": "それで全部です。", "c": "その他", "k": "A", "ph": {"t": "That's all", "m": "それで全部です", "k": "That's all.", "x": "「That's all.」はセットで覚えよう。"}, "st": "That's all.＝それで全部です"}, {"w": "about", "p": "前", "m": "～について、約", "s": "This is a book [about] animals.", "sj": "これは動物についての本です。", "c": "その他", "k": "A", "st": "How about ～?＝～はどう？"}, {"w": "game", "p": "名", "m": "試合、ゲーム", "s": "We have a soccer [game] today.", "sj": "今日はサッカーの試合があります。", "c": "スポーツ・趣味", "k": "A", "st": "video game＝テレビゲーム"}, {"w": "father", "p": "名", "m": "父、お父さん", "s": "My [father] likes fishing.", "sj": "わたしの父はつりが好きです。", "c": "人・家族", "k": "A"}, {"w": "boy", "p": "名", "m": "男の子", "s": "That [boy] is my brother.", "sj": "あの男の子はわたしの弟です。", "c": "人・家族", "k": "A"}, {"w": "yours", "p": "代", "m": "あなたのもの", "s": "Is this pen [yours]?", "sj": "このペンはあなたのもの？", "c": "代名詞", "k": "A"}, {"w": "bird", "p": "名", "m": "鳥", "s": "A [bird] is in the tree.", "sj": "木に鳥がいます。", "c": "動物・自然", "k": "A"}, {"w": "tree", "p": "名", "m": "木", "s": "My dog is by the [tree].", "sj": "わたしのイヌは木のそばにいます。", "c": "動物・自然", "k": "A", "ph": {"t": "by the tree", "m": "木のそばに", "k": "by the tree", "x": "「by the tree」はセットで覚えよう。"}, "st": "by the tree＝木のそばに"}, {"w": "teach", "p": "動", "m": "教える", "s": "Ms. Green [teaches] English.", "sj": "グリーン先生は英語を教えています。", "c": "動詞", "k": "A"}, {"w": "speak", "p": "動", "m": "話す（言語を）", "s": "Can you [speak] English?", "sj": "あなたは英語を話せますか。", "c": "動詞", "k": "A", "ph": {"t": "speak English", "m": "英語を話す", "k": "speak English", "x": "「speak English」はセットで覚えよう。"}, "st": "speak English＝英語を話す"}, {"w": "talk", "p": "動", "m": "話す、しゃべる", "s": "I [talk] with my friends at lunch.", "sj": "わたしは昼ごはんのときに友だちと話します。", "c": "動詞", "k": "A", "ph": {"t": "talk with", "m": "～と話す", "k": "talk with ～", "x": "「talk with ～」はセットで覚えよう。"}, "st": "talk with ～＝～と話す"}, {"w": "need", "p": "動", "m": "必要とする", "s": "I [need] a new pencil.", "sj": "わたしは新しいえんぴつが必要です。", "c": "動詞", "k": "A"}, {"w": "live", "p": "動", "m": "住んでいる", "s": "I [live] in Osaka.", "sj": "わたしは大阪に住んでいます。", "c": "動詞", "k": "A", "ph": {"t": "live in", "m": "～に住む", "k": "live in ～", "x": "「live in ～」はセットで覚えよう。"}, "st": "live in ～＝～に住む"}, {"w": "work", "p": "動", "m": "働く", "s": "My mother [works] at a bank.", "sj": "わたしの母は銀行で働いています。", "c": "動詞", "k": "A"}, {"w": "sleep", "p": "動", "m": "眠る", "s": "The cat [sleeps] on my bed.", "sj": "ネコはわたしのベッドの上で眠ります。", "c": "動詞", "k": "A"}, {"w": "open", "p": "動", "m": "開ける", "s": "Please [open] the door.", "sj": "ドアを開けてください。", "c": "動詞", "k": "A"}, {"w": "close", "p": "動", "m": "閉める", "s": "Please [close] the window.", "sj": "窓を閉めてください。", "c": "動詞", "k": "A"}, {"w": "practice", "p": "動", "m": "練習する", "s": "I [practice] the piano every day.", "sj": "わたしは毎日ピアノを練習します。", "c": "動詞", "k": "A"}, {"w": "restaurant", "p": "名", "m": "レストラン", "s": "We eat dinner at a [restaurant].", "sj": "わたしたちはレストランで夕ごはんを食べます。", "c": "場所・町", "k": "A"}, {"w": "sunny", "p": "名", "m": "晴れた", "s": "It's [sunny] today.", "sj": "今日は晴れています。", "c": "天気・季節", "k": "A"}, {"w": "hot", "p": "名", "m": "暑い、熱い", "s": "It's very [hot] today.", "sj": "今日はとても暑いです。", "c": "天気・季節", "k": "A"}, {"w": "homework", "p": "名", "m": "宿題", "s": "I do my [homework] after dinner.", "sj": "わたしは夕ごはんのあとに宿題をします。", "c": "学校", "k": "A", "ph": {"t": "do my homework", "m": "宿題をする", "k": "do my homework", "x": "「do my homework」はセットで覚えよう。"}, "st": "do my homework＝宿題をする"}, {"w": "test", "p": "名", "m": "テスト", "s": "We have a math [test] today.", "sj": "今日は算数のテストがあります。", "c": "学校", "k": "A"}, {"w": "dictionary", "p": "名", "m": "辞書", "s": "Can I use your [dictionary]?", "sj": "あなたの辞書を使ってもいい？", "c": "学校", "k": "A"}, {"w": "kitchen", "p": "名", "m": "台所", "s": "My mother is in the [kitchen].", "sj": "母は台所にいます。", "c": "家・もの", "k": "A"}, {"w": "o'clock", "p": "名", "m": "～時（ちょうど）", "s": "I get up at seven [o'clock].", "sj": "わたしは7時に起きます。", "c": "時・曜日・月", "k": "A", "ph": {"t": "at seven o'clock", "m": "7時に", "k": "at seven o'clock", "x": "「at seven o'clock」はセットで覚えよう。"}, "st": "at seven o'clock＝7時に"}, {"w": "birthday", "p": "名", "m": "誕生日", "s": "Happy [birthday], Emi!", "sj": "誕生日おめでとう、エミ！", "c": "時・曜日・月", "k": "A", "ph": {"t": "Happy birthday", "m": "誕生日おめでとう", "k": "Happy birthday!", "x": "「Happy birthday!」はセットで覚えよう。"}, "st": "Happy birthday!＝誕生日おめでとう"}, {"w": "Friday", "p": "名", "m": "金曜日", "s": "We have a test on [Friday].", "sj": "金曜日にテストがあります。", "c": "時・曜日・月", "k": "A"}, {"w": "Saturday", "p": "名", "m": "土曜日", "s": "I play baseball on [Saturday].", "sj": "わたしは土曜日に野球をします。", "c": "時・曜日・月", "k": "A"}, {"w": "whose", "p": "疑問", "m": "だれの", "s": "[Whose] bag is this?", "sj": "これはだれのかばん？", "c": "疑問詞", "k": "A"}, {"w": "blue", "p": "形", "m": "青い", "s": "My bag is [blue].", "sj": "わたしのかばんは青いです。", "c": "色・ようす", "k": "A"}, {"w": "apple", "p": "名", "m": "リンゴ", "s": "I eat an [apple] every morning.", "sj": "わたしは毎朝リンゴを食べます。", "c": "食べ物", "k": "A"}, {"w": "post office", "p": "名", "m": "郵便局", "s": "The [post office] is near the station.", "sj": "郵便局は駅の近くにあります。", "c": "場所・町", "k": "A"}, {"w": "well", "p": "副", "m": "じょうずに", "s": "Ken can swim very [well].", "sj": "ケンはとてもじょうずに泳げます。", "c": "その他", "k": "A", "ph": {"t": "very well", "m": "とてもじょうずに", "k": "very well", "x": "「very well」はセットで覚えよう。"}, "st": "very well＝とてもじょうずに"}, {"w": "some", "p": "形", "m": "いくつかの", "s": "I want [some] water.", "sj": "わたしは水が少しほしいです。", "c": "その他", "k": "A"}, {"w": "or", "p": "接", "m": "または", "s": "Do you like dogs [or] cats?", "sj": "イヌとネコ、どちらが好き？", "c": "その他", "k": "A", "st": "A or B＝AかB"}, {"w": "woman", "p": "名", "m": "女の人（複数形 women）", "s": "That [woman] is my teacher.", "sj": "あの女の人はわたしの先生です。", "c": "人・家族", "k": "A"}, {"w": "our", "p": "代", "m": "わたしたちの", "s": "This is [our] school.", "sj": "これはわたしたちの学校です。", "c": "代名詞", "k": "A"}, {"w": "listen", "p": "動", "m": "聞く", "s": "I [listen] to music every day.", "sj": "わたしは毎日音楽を聞きます。", "c": "動詞", "k": "A", "ph": {"t": "listen to", "m": "～を聞く", "k": "listen to ～", "x": "「listen to ～」はセットで覚えよう。"}, "st": "listen to ～＝～を聞く"}, {"w": "walk", "p": "動", "m": "歩く", "s": "I [walk] to school every day.", "sj": "わたしは毎日歩いて学校へ行きます。", "c": "動詞", "k": "A", "ph": {"t": "walk to school", "m": "歩いて学校へ行く", "k": "walk to school", "x": "「walk to school」はセットで覚えよう。"}, "st": "walk to school＝歩いて学校へ行く"}, {"w": "shop", "p": "名", "m": "店／買い物をする", "s": "That [shop] sells cakes.", "sj": "あの店はケーキを売っています。", "c": "場所・町", "k": "A"}, {"w": "science", "p": "名", "m": "理科", "s": "I like [science].", "sj": "わたしは理科が好きです。", "c": "学校", "k": "A"}, {"w": "home", "p": "名", "m": "家、家庭", "s": "I go [home] at five.", "sj": "わたしは5時に家に帰ります。", "c": "家・もの", "k": "A", "ph": {"t": "go home", "m": "家に帰る", "k": "go home", "x": "「go home」はセットで覚えよう。"}, "st": "go home＝家に帰る／at home＝家で"}, {"w": "window", "p": "名", "m": "窓", "s": "Please open the [window].", "sj": "窓を開けてください。", "c": "家・もの", "k": "A", "ph": {"t": "open the window", "m": "窓を開ける", "k": "open the window", "x": "「open the window」はセットで覚えよう。"}, "st": "open the window＝窓を開ける"}, {"w": "table", "p": "名", "m": "テーブル", "s": "We eat dinner at the [table].", "sj": "わたしたちはテーブルで夕ごはんを食べます。", "c": "家・もの", "k": "A", "ph": {"t": "at the table", "m": "テーブルで", "k": "at the table", "x": "「at the table」はセットで覚えよう。"}, "st": "at the table＝テーブルで"}, {"w": "two", "p": "数", "m": "2", "s": "I have [two] cats.", "sj": "わたしはネコを2ひき飼っています。", "c": "数", "k": "A"}, {"w": "five", "p": "数", "m": "5", "s": "I get up at [five].", "sj": "わたしは5時に起きます。", "c": "数", "k": "A"}, {"w": "seven", "p": "数", "m": "7", "s": "There are [seven] days in a week.", "sj": "1週間は7日あります。", "c": "数", "k": "A"}, {"w": "hour", "p": "名", "m": "1時間", "s": "I study English for one [hour].", "sj": "わたしは1時間英語を勉強します。", "c": "時・曜日・月", "k": "A", "ph": {"t": "for one hour", "m": "1時間", "k": "for one hour", "x": "「for one hour」はセットで覚えよう。"}, "st": "for one hour＝1時間"}, {"w": "tomorrow", "p": "名", "m": "明日", "s": "Let's play tennis [tomorrow].", "sj": "明日テニスをしよう。", "c": "時・曜日・月", "k": "A"}, {"w": "January", "p": "名", "m": "1月", "s": "It's cold in [January].", "sj": "1月は寒いです。", "c": "時・曜日・月", "k": "A", "st": "in January＝1月に"}, {"w": "February", "p": "名", "m": "2月", "s": "My birthday is in [February].", "sj": "わたしの誕生日は2月です。", "c": "時・曜日・月", "k": "A"}, {"w": "March", "p": "名", "m": "3月", "s": "School ends in [March] in Japan.", "sj": "日本では3月に学年が終わります。", "c": "時・曜日・月", "k": "A"}, {"w": "December", "p": "名", "m": "12月", "s": "Christmas is in [December].", "sj": "クリスマスは12月です。", "c": "時・曜日・月", "k": "A"}, {"w": "young", "p": "形", "m": "若い", "s": "My teacher is [young].", "sj": "わたしの先生は若いです。", "c": "色・ようす", "k": "A"}, {"w": "sorry", "p": "形", "m": "すまなく思って", "s": "I'm [sorry]. I'm late.", "sj": "ごめんなさい。おくれました。", "c": "色・ようす", "k": "A", "ph": {"t": "I'm sorry", "m": "ごめんなさい", "k": "I'm sorry.", "x": "「I'm sorry.」はセットで覚えよう。"}, "st": "I'm sorry.＝ごめんなさい"}, {"w": "fruit", "p": "名", "m": "くだもの", "s": "I like [fruit] very much.", "sj": "わたしはくだものがとても好きです。", "c": "食べ物", "k": "A"}, {"w": "orange", "p": "名", "m": "オレンジ", "s": "I eat an [orange] every day.", "sj": "わたしは毎日オレンジを食べます。", "c": "食べ物", "k": "A"}, {"w": "next", "p": "形", "m": "次の", "s": "See you [next] Sunday.", "sj": "次の日曜日に会おうね。", "c": "その他", "k": "A", "ph": {"t": "next Sunday", "m": "次の日曜日", "k": "next Sunday", "x": "「next Sunday」はセットで覚えよう。"}, "st": "next Sunday＝次の日曜日"}, {"w": "junior high school", "p": "名", "m": "中学校", "s": "My brother is a [junior high school] student.", "sj": "兄は中学生です。", "c": "学校", "k": "A"}, {"w": "high school", "p": "名", "m": "高校", "s": "My sister goes to [high school].", "sj": "姉は高校に通っています。", "c": "学校", "k": "A"}, {"w": "plate", "p": "名", "m": "皿", "s": "Please put the cake on the [plate].", "sj": "ケーキをお皿にのせてください。", "c": "家・もの", "k": "A"}, {"w": "come home", "p": "熟語", "m": "帰宅する", "s": "My father [comes home] at seven.", "sj": "父は7時に帰宅します。", "c": "熟語・言い方", "k": "A"}, {"w": "take a picture", "p": "熟語", "m": "写真をとる", "s": "Let's [take a picture] here.", "sj": "ここで写真をとろう。", "c": "熟語・言い方", "k": "A"}, {"w": "go swimming", "p": "熟語", "m": "泳ぎに行く", "s": "Let's [go swimming] in the sea.", "sj": "海に泳ぎに行こう。", "c": "熟語・言い方", "k": "A"}, {"w": "at home", "p": "熟語", "m": "家で", "s": "I study [at home] on Sundays.", "sj": "わたしは日曜日は家で勉強します。", "c": "熟語・言い方", "k": "A"}, {"w": "See you later.", "p": "熟語", "m": "またあとでね", "s": "Bye, Ken. [See you later].", "sj": "じゃあね、ケン。またあとでね。", "c": "熟語・言い方", "k": "A"}, {"w": "swimming", "p": "名", "m": "水泳", "s": "I like [swimming].", "sj": "わたしは水泳が好きです。", "c": "スポーツ・趣味", "k": "A"}, {"w": "animal", "p": "名", "m": "動物", "s": "I like [animals].", "sj": "わたしは動物が好きです。", "c": "動物・自然", "k": "A"}, {"w": "station", "p": "名", "m": "駅", "s": "The [station] is near my house.", "sj": "駅はわたしの家の近くです。", "c": "場所・町", "k": "A"}, {"w": "afternoon", "p": "名", "m": "午後", "s": "I play soccer in the [afternoon].", "sj": "わたしは午後にサッカーをします。", "c": "時・曜日・月", "k": "A", "ph": {"t": "in the afternoon", "m": "午後に", "k": "in the afternoon", "x": "「in the afternoon」はセットで覚えよう。"}, "st": "in the afternoon＝午後に"}, {"w": "Monday", "p": "名", "m": "月曜日", "s": "I have piano lessons on [Monday].", "sj": "月曜日にピアノのレッスンがあります。", "c": "時・曜日・月", "k": "A"}, {"w": "Wednesday", "p": "名", "m": "水曜日", "s": "We have P.E. on [Wednesday].", "sj": "水曜日に体育があります。", "c": "時・曜日・月", "k": "A"}, {"w": "Thursday", "p": "名", "m": "木曜日", "s": "I go to the library on [Thursday].", "sj": "わたしは木曜日に図書館に行きます。", "c": "時・曜日・月", "k": "A"}, {"w": "red", "p": "形", "m": "赤い", "s": "I have a [red] bike.", "sj": "わたしは赤い自転車を持っています。", "c": "色・ようす", "k": "A"}, {"w": "happy", "p": "形", "m": "うれしい、幸せな", "s": "I'm very [happy] today.", "sj": "わたしは今日とてもうれしいです。", "c": "色・ようす", "k": "A"}, {"w": "and", "p": "接", "m": "そして、～と", "s": "I like dogs [and] cats.", "sj": "わたしはイヌとネコが好きです。", "c": "その他", "k": "A"}, {"w": "three", "p": "数", "m": "3", "s": "I have [three] pencils.", "sj": "わたしはえんぴつを3本持っています。", "c": "数", "k": "A"}, {"w": "six", "p": "数", "m": "6", "s": "I get up at [six].", "sj": "わたしは6時に起きます。", "c": "数", "k": "A"}, {"w": "eight", "p": "数", "m": "8", "s": "School starts at [eight].", "sj": "学校は8時に始まります。", "c": "数", "k": "A"}, {"w": "nine", "p": "数", "m": "9", "s": "I go to bed at [nine].", "sj": "わたしは9時に寝ます。", "c": "数", "k": "A"}, {"w": "ten", "p": "数", "m": "10", "s": "This book is [ten] dollars.", "sj": "この本は10ドルです。", "c": "数", "k": "A"}, {"w": "May", "p": "名", "m": "5月", "s": "My birthday is in [May].", "sj": "わたしの誕生日は5月です。", "c": "時・曜日・月", "k": "A"}, {"w": "June", "p": "名", "m": "6月", "s": "It's rainy in [June].", "sj": "6月は雨が多いです。", "c": "時・曜日・月", "k": "A"}, {"w": "July", "p": "名", "m": "7月", "s": "It's hot in [July].", "sj": "7月は暑いです。", "c": "時・曜日・月", "k": "A"}, {"w": "August", "p": "名", "m": "8月", "s": "We go to the sea in [August].", "sj": "わたしたちは8月に海に行きます。", "c": "時・曜日・月", "k": "A"}, {"w": "go to bed", "p": "熟語", "m": "寝る", "s": "I [go to bed] at nine.", "sj": "わたしは9時に寝ます。", "c": "熟語・言い方", "k": "A"}, {"w": "listen to ～", "p": "熟語", "m": "～を聞く", "s": "I [listen to] music after dinner.", "sj": "わたしは夕ごはんのあとに音楽を聞きます。", "c": "熟語・言い方", "k": "A"}, {"w": "family", "p": "名", "m": "家族", "s": "I love my [family].", "sj": "わたしは家族が大好きです。", "c": "人・家族", "k": "A"}, {"w": "Tuesday", "p": "名", "m": "火曜日", "s": "We have music on [Tuesday].", "sj": "火曜日に音楽の授業があります。", "c": "時・曜日・月", "k": "A"}, {"w": "four", "p": "数", "m": "4", "s": "I have [four] cats.", "sj": "わたしはネコを4ひき飼っています。", "c": "数", "k": "A"}, {"w": "get up", "p": "熟語", "m": "起きる", "s": "I [get up] at six.", "sj": "わたしは6時に起きます。", "c": "熟語・言い方", "k": "A"}];
-const WMAP = Object.fromEntries(WORDS.map(x=>[x.w,x]));
-const KEY = 'eiken5_words_v1';
-const PH_N = 3;
-const APP_VER = '2026-12-05b（単語アプリ：第1ステージ A 274語。英単語アプリと同じ形式）';
-const DAILY = 10, REVIEW_N = 10;
-const STAGES = [
-  {n:1, rank:'A', name:'第1ステージ　よく出る単語（A）', total:274},
-  {n:2, rank:'B', name:'第2ステージ　つぎによく出る単語（B）', total:256},
-  {n:3, rank:'C', name:'第3ステージ　余裕があれば覚える単語（C）', total:130},
-  {n:4, rank:'T', name:'第4ステージ　問題トレーニング（文法・会話・並べかえ・リスニング）', total:0}
+// お話（Oxford Reading Tree の進め方を参考にしたオリジナル。登場人物：ハリネズミのピップ一家と森の友だち）
+// pages: [絵（絵文字）, 英文, 和訳]  words: [英語（読み上げ）, 絵, 意味, 表示（省略時は英語）]
+// ph: フォニックス [文字, 音の説明, [[語,絵],[語,絵],[語,絵]], まちがい[語,絵]]
+const CAST = [
+ ['Pip','{pip}','ピップ（主人公のハリネズミ）'],['Mom','{mom}','ピップのお母さん'],['Dad','{dad}','ピップのお父さん'],
+ ['Lily','{lily}','ピップの妹'],['Rosie','🐰','ウサギのロージー（ピップの友だち）'],['Ben','🐻','クマのベン（ピップの友だち）'],['Rex','🐶','ピップの家のイヌ']
 ];
-const GOAL_TOTAL = WORDS.length;
+const STORIES = [
+{id:'s01',lv:'1',title:"Pip's Family",jp:'ピップの家族',
+ ph:['d','「ドゥッ」と短く言う音',[['dog','🐶'],['dad','{dad}'],['duck','🦆']],['cat','🐱'],['door','🚪']],
+ pages:[
+  ['{pip}','This is Pip.','これはピップです。'],
+  ['{mom}','This is Mom. Mom is Pip\'s mother.','これはお母さん。お母さんはピップの母です。'],
+  ['{dad}','This is Dad. Dad is Pip\'s father.','これはお父さん。お父さんはピップの父です。'],
+  ['{lily}','This is Lily. Lily is Pip\'s sister.','これはリリー。リリーはピップの妹です。'],
+  ['{pip}{lily}','Pip is Lily\'s brother.','ピップはリリーの兄です。'],
+  ['🐶','This is Rex. Rex is a dog.','これはレックス。レックスはイヌです。'],
+  ['{mom}{dad}{lily}{pip}','This is Pip\'s family.','これがピップの家族です。'],
+  ['🐶💤','And this is ... Rex again! Zzz.','そしてこれは…またレックス！グーグー。']],
+ words:[['mother','{mom}','お母さん'],['father','{dad}','お父さん'],['sister','{lily}','姉、妹'],['brother','{pip}','兄、弟'],['dog','🐶','イヌ'],['family','{dad}{mom}{pip}{lily}','家族']]},
+{id:'s02',lv:'1',title:'In My Bag',jp:'かばんの中',
+ ph:['b','くちびるを閉じてから「ブッ」',[['bag','👜'],['book','📕'],['banana','🍌']],['pen','🖊️'],['bus','🚌']],
+ pages:[
+  ['👜','This is my bag.','これはわたしのかばんです。'],
+  ['📕','A book.','本。'],
+  ['✏️','A pencil.','えんぴつ。'],
+  ['🖊️','A pen.','ペン。'],
+  ['📖','A dictionary.','辞書。'],
+  ['🍎','An apple.','リンゴ。'],
+  ['👜🐱','And ... a cat! Meow!','そして…ネコ！ニャー！']],
+ words:[['bag','👜','かばん'],['book','📕','本'],['pencil','✏️','えんぴつ'],['pen','🖊️','ペン'],['dictionary','📖','辞書'],['apple','🍎','リンゴ'],['cat','🐱','ネコ']]},
+{id:'s03',lv:'1',title:'My School',jp:'わたしの学校',
+ ph:['s','歯のすきまから「スー」',[['school','🏫'],['sun','☀️'],['six','6️⃣']],['map','🗺️'],['sock','🧦']],
+ pages:[
+  ['🏫','This is my school.','これはわたしの学校です。'],
+  ['🧑‍🏫','This is my teacher, Ms. Owl.','これはわたしの先生、フクロウ先生です。'],
+  ['{pip}🐰🐻','We are students.','わたしたちは生徒です。'],
+  ['🐰','This is my friend, Rosie.','これはわたしの友だちのロージーです。'],
+  ['📚','This is the library.','これは図書館です。'],
+  ['🎵','We like music class.','わたしたちは音楽の授業が好きです。'],
+  ['🪑🐻💤','Look! Ben is sleeping on his chair. Ben, this is not your bed!','見て！ベンがいすで寝ているよ。ベン、ここはベッドじゃないよ！']],
+ words:[['school','🏫','学校'],['teacher','🧑‍🏫','先生'],['student','🧒','生徒'],['friend','🧑‍🤝‍🧑','友だち'],['library','📚','図書館'],['music','🎵','音楽'],['chair','🪑','いす']]},
+{id:'s04',lv:'1+',title:'I Like Food',jp:'食べるのが大好き',
+ ph:['f','上の歯を下くちびるにあてて「フッ」',[['fruit','🍇'],['fish','🐟'],['five','5️⃣']],['pig','🐷'],['fox','🦊']],
+ pages:[
+  ['{pip}🍎','I like apples.','ぼくはリンゴが好き。'],
+  ['{pip}🍊','I like oranges.','ぼくはオレンジが好き。'],
+  ['{pip}🍇','I like fruit.','ぼくはくだものが好き。'],
+  ['{pip}🍞','I like breakfast.','ぼくは朝ごはんが好き。'],
+  ['{pip}🍱','I like lunch.','ぼくは昼ごはんが好き。'],
+  ['{pip}🍛','I like dinner.','ぼくは夕ごはんが好き。'],
+  ['{mom}😄','Mom says, "Pip, you like food!"','お母さんが言いました。「ピップ、あなたは食べるのが好きね！」']],
+ words:[['apple','🍎','リンゴ'],['orange','🍊','オレンジ'],['fruit','🍇','くだもの'],['breakfast','🍞','朝ごはん'],['lunch','🍱','昼ごはん'],['dinner','🍛','夕ごはん'],['like','💗','好きである']]},
+{id:'s05',lv:'1+',title:"Let's Play!",jp:'遊ぼう！',
+ ph:['p','くちびるを閉じてから息で「プッ」',[['play','⚽'],['park','🌳'],['piano','🎹']],['ball','🏀'],['pig','🐷']],
+ pages:[
+  ['⚽','"Let\'s play soccer," says Pip.','「サッカーをしよう」とピップが言いました。'],
+  ['🎾','"Let\'s play tennis," says Rosie.','「テニスをしよう」とロージーが言いました。'],
+  ['⚾','"Let\'s play baseball," says Ben.','「野球をしよう」とベンが言いました。'],
+  ['🏀','"Let\'s play basketball," says Lily.','「バスケットボールをしよう」とリリーが言いました。'],
+  ['🌧️','Oh no! It\'s raining.','あれれ！雨がふってきました。'],
+  ['🏠','They go home.','みんなは家に帰ります。'],
+  ['🎹😄','"Let\'s play the piano!"','「ピアノをひこう！」']],
+ words:[['play soccer','⚽','サッカーをする'],['play tennis','🎾','テニスをする'],['play baseball','⚾','野球をする'],['play basketball','🏀','バスケットボールをする'],['play the piano','🎹','ピアノをひく'],['go home','🏠','家に帰る']]},
+{id:'s06',lv:'1+',title:"Pip's Day",jp:'ピップの1日',
+ ph:['g','のどのおくで「グッ」',[['go','🚶'],['get up','⏰'],['guitar','🎸']],['bed','🛏️'],['goat','🐐']],
+ pages:[
+  ['⏰{pip}','I get up.','ぼくは起きます。'],
+  ['🍞','I have breakfast.','ぼくは朝ごはんを食べます。'],
+  ['🏫','I go to school.','ぼくは学校へ行きます。'],
+  ['✏️','I study.','ぼくは勉強します。'],
+  ['🏠','I go home.','ぼくは家に帰ります。'],
+  ['📺','I watch TV.','ぼくはテレビを見ます。'],
+  ['🛁','I take a bath.','ぼくはおふろに入ります。'],
+  ['🛏️{pip}🐶','I go to bed. Good night! ... Rex, this is MY bed!','ぼくは寝ます。おやすみ！…レックス、これはぼくのベッドだよ！']],
+ words:[['get up','⏰','起きる'],['have breakfast','🍞','朝ごはんを食べる'],['go to school','🏫','学校へ行く'],['study','✏️','勉強する'],['watch TV','📺','テレビを見る'],['take a bath','🛁','おふろに入る'],['go to bed','🛏️','寝る']]},
+{id:'s07',lv:'1+',title:'Look!',jp:'見て！',
+ ph:['l','舌の先を上の歯の裏につけて「ル」',[['look','👀'],['lunch','🍱'],['library','📚']],['rain','🌧️'],['lemon','🍋']],
+ pages:[
+  ['🌳🌳','Pip and Lily go to the park.','ピップとリリーは公園へ行きます。'],
+  ['🌳','"Look at the tree!"','「木を見て！」'],
+  ['🐦','"Look at the bird!"','「鳥を見て！」'],
+  ['🐶','"Look at the dog!"','「イヌを見て！」'],
+  ['🐱','"Look at the cat!"','「ネコを見て！」'],
+  ['{dad}💤','"Look at Dad!"','「お父さんを見て！」'],
+  ['{dad}😴','Dad is sleeping. Shhh!','お父さんは寝ています。シーッ！']],
+ words:[['look at','👀','～を見る'],['park','🌳','公園'],['tree','🌲','木'],['bird','🐦','鳥'],['sleep','😴','眠る'],['dog','🐶','イヌ']]},
+{id:'s08',lv:'1+',title:'What Time Is It?',jp:'いま何時？',
+ ph:['t','舌の先を上の歯ぐきにつけて「トゥッ」',[['time','⏰'],['ten','🔟'],['TV','📺']],['dog','🐶'],['tiger','🐯']],
+ pages:[
+  ['⏰7️⃣','It\'s seven o\'clock. Get up, Pip!','7時よ。起きなさい、ピップ！'],
+  ['⏰8️⃣','It\'s eight o\'clock. Go to school!','8時よ。学校へ行きなさい！'],
+  ['⏰🍱','It\'s twelve o\'clock. It\'s lunch time!','12時。お昼ごはんの時間！'],
+  ['⏰⚽','It\'s three o\'clock. Let\'s play soccer!','3時。サッカーをしよう！'],
+  ['⏰🍛','It\'s six o\'clock. It\'s dinner time!','6時。夕ごはんの時間！'],
+  ['⏰🛏️','It\'s nine o\'clock. Go to bed, Pip!','9時よ。寝なさい、ピップ！'],
+  ['{pip}🎮','"Just five minutes, Mom!"','「あと5分だけ、お母さん！」']],
+ words:[['time','⏰','時間、時刻'],['seven','7️⃣','7'],['eight','8️⃣','8'],['nine','9️⃣','9'],['three','3️⃣','3'],['six','6️⃣','6']]},
+{id:'s09',lv:'1+',title:"Rosie's Birthday",jp:'ロージーの誕生日',
+ ph:['k','のどのおくで息を出して「クッ」',[['cake','🎂'],['cat','🐱'],['kitchen','🍳']],['gift','🎁'],['kite','🪁']],
+ pages:[
+  ['🐰🎂','It\'s Rosie\'s birthday.','今日はロージーの誕生日です。'],
+  ['🍳{pip}','Pip and Mom are in the kitchen.','ピップとお母さんは台所にいます。'],
+  ['🎂','They make a cake.','2人はケーキを作ります。'],
+  ['🐻🎁','Ben has a present.','ベンはプレゼントを持っています。'],
+  ['🚪🐰','"Come in, Rosie!"','「入って、ロージー！」'],
+  ['🎉','"Happy birthday!"','「誕生日おめでとう！」'],
+  ['🎂🐶','Oh no! Where is the cake? ... Rex!','あれれ！ケーキはどこ？…レックス！']],
+ words:[['birthday','🎂','誕生日'],['kitchen','🍳','台所'],['make a cake','🧁','ケーキを作る'],['come in','🚪','中に入る'],['Happy birthday!','🎉','誕生日おめでとう']]},
+{id:'s10',lv:'1+',title:'A Rainy Sunday',jp:'雨の日曜日',
+ ph:['r','くちびるを丸めて舌をどこにもつけずに「ゥル」',[['rain','🌧️'],['read','📖'],['red','🔴']],['lion','🦁'],['rabbit','🐰']],
+ pages:[
+  ['📅','It\'s Sunday.','日曜日です。'],
+  ['☁️','It\'s cloudy.','くもっています。'],
+  ['🌧️','It\'s raining.','雨がふっています。'],
+  ['📖{pip}','Pip reads a book.','ピップは本を読みます。'],
+  ['🎧{lily}','Lily listens to music.','リリーは音楽を聞きます。'],
+  ['🎸{dad}','Dad plays the guitar.','お父さんはギターをひきます。'],
+  ['☀️🌈','It\'s sunny now! "Let\'s go to the park!"','晴れてきた！「公園へ行こう！」']],
+ words:[['Sunday','📅','日曜日'],['cloudy','☁️','くもった'],['sunny','☀️','晴れた'],['read','📖','読む'],['listen to','🎧','～を聞く'],['play the guitar','🎸','ギターをひく']]}
+];
 
-/* ===== 記録 ===== */
-function blank(){ return {known:{}, learned:{}, days:{}, pts:0, today:null, log:[], mon:{stage:1,name:''}, phr:{}, phAsk:{}} }
-function load(){ try{ return Object.assign(blank(), JSON.parse(localStorage.getItem(KEY))||{}) }catch(e){ return blank() } }
-let S = load();
-function save(){ try{ localStorage.setItem(KEY, JSON.stringify(S)) }catch(e){} }
-function ymd(d){ return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0') }
-const today=()=>ymd(new Date());
-function addDays(s,n){ const d=new Date(s+'T00:00:00'); d.setDate(d.getDate()+n); return ymd(d) }
+// ハリネズミ一家の絵（それぞれ見分けられるように）
+// Pip：男の子（青いぼうし・青いしましまTシャツ・半ズボン）
+// Lily：女の子・妹（いちばん小さい・赤いリボン・ピンクの水玉ワンピース）
+// Mom：大人の女性（背が高い・黄色の花の髪かざり・緑のワンピースと白いエプロン）
+// Dad：大人の男性（いちばん大きい・まるいめがね・口ひげ・茶色のベストと赤い蝶ネクタイ）
+const HH={
+  pip:{h:1.0, body:'#8fb7d9', stripe:'#fbf3e4', kind:'boy'},
+  lily:{h:0.82, body:'#f2b8c6', kind:'girl'},
+  mom:{h:1.32, body:'#9db89a', kind:'mom'},
+  dad:{h:1.42, body:'#a8794f', kind:'dad'}
+};
+function hhSvg(who){
+  const c=HH[who]; const INK='#3b3330', CREAM='#fbf3e4', SPK='#a98a6d', SPK2='#8c6f55', SKIN='#c9a98a', PINK='#e9a5a0';
+  const W=200, H=240; let g='';
+  const adult=(c.kind==='mom'||c.kind==='dad');
+  const hx=100, hy=adult?78:92, hr=adult?50:58;       // 頭（子どもは頭が大きめ）
+  const by=adult?170:178, bw=adult?52:46, bh=adult?62:48; // 体
+  // 足
+  g+=`<ellipse cx="${hx-20}" cy="${H-14}" rx="15" ry="9" fill="${SKIN}" stroke="${INK}" stroke-width="4"/><ellipse cx="${hx+20}" cy="${H-14}" rx="15" ry="9" fill="${SKIN}" stroke="${INK}" stroke-width="4"/>`;
+  // 体（服）
+  if(c.kind==='girl'){ // ワンピース（すそが広い）
+    g+=`<path d="M${hx-30} ${by-40} L${hx+30} ${by-40} L${hx+48} ${H-22} L${hx-48} ${H-22}Z" fill="${c.body}" stroke="${INK}" stroke-width="5" stroke-linejoin="round"/>`;
+    for(const [dx,dy] of [[-20,-10],[8,-18],[22,8],[-8,14],[-30,22],[30,26]]) g+=`<circle cx="${hx+dx}" cy="${by+dy}" r="4" fill="#fff"/>`;
+  } else if(c.kind==='mom'){
+    g+=`<path d="M${hx-34} ${by-58} L${hx+34} ${by-58} L${hx+46} ${H-22} L${hx-46} ${H-22}Z" fill="${c.body}" stroke="${INK}" stroke-width="5" stroke-linejoin="round"/>
+    <path d="M${hx-22} ${by-36} L${hx+22} ${by-36} L${hx+28} ${H-34} L${hx-28} ${H-34}Z" fill="#fff" stroke="${INK}" stroke-width="4" stroke-linejoin="round"/>
+    <path d="M${hx-20} ${by-6} q20 10 40 0" stroke="${PINK}" stroke-width="5" fill="none"/>`;
+  } else if(c.kind==='dad'){
+    g+=`<rect x="${hx-bw}" y="${by-58}" width="${bw*2}" height="${bh+30}" rx="26" fill="#e9e2d2" stroke="${INK}" stroke-width="5"/>
+    <path d="M${hx-bw+6} ${by-50} L${hx-10} ${by-50} L${hx} ${by-20} L${hx+10} ${by-50} L${hx+bw-6} ${by-50} L${hx+bw-4} ${by+bh-24} L${hx-bw+4} ${by+bh-24}Z" fill="${c.body}" stroke="${INK}" stroke-width="5" stroke-linejoin="round"/>
+    <path d="M${hx-14} ${by-56} L${hx} ${by-48} L${hx-14} ${by-40}Z M${hx+14} ${by-56} L${hx} ${by-48} L${hx+14} ${by-40}Z" fill="#d9534f" stroke="${INK}" stroke-width="3" stroke-linejoin="round"/>
+    <circle cx="${hx}" cy="${by-14}" r="3.5" fill="${INK}"/><circle cx="${hx}" cy="${by+4}" r="3.5" fill="${INK}"/>`;
+  } else { // boy：Tシャツ＋半ズボン
+    g+=`<rect x="${hx-30}" y="${H-58}" width="60" height="30" rx="8" fill="#5b6f8f" stroke="${INK}" stroke-width="5"/><path d="M${hx} ${H-56} v26" stroke="${INK}" stroke-width="3"/>
+    <rect x="${hx-bw}" y="${by-46}" width="${bw*2}" height="${bh+4}" rx="20" fill="${c.body}" stroke="${INK}" stroke-width="5"/>`;
+    for(const y of [by-28,by-10]) g+=`<path d="M${hx-bw+4} ${y} h${bw*2-8}" stroke="${c.stripe}" stroke-width="7"/>`;
+  }
+  // 腕
+  const ay=adult?by-30:by-24;
+  g+=`<ellipse cx="${hx-(adult?54:50)}" cy="${ay}" rx="11" ry="20" fill="${SKIN}" stroke="${INK}" stroke-width="4" transform="rotate(20 ${hx-(adult?54:50)} ${ay})"/><ellipse cx="${hx+(adult?54:50)}" cy="${ay}" rx="11" ry="20" fill="${SKIN}" stroke="${INK}" stroke-width="4" transform="rotate(-20 ${hx+(adult?54:50)} ${ay})"/>`;
+  // トゲ（頭のまわり）
+  let p=''; const n=11, len=adult?20:16;
+  for(let i=0;i<=n;i++){ const a=Math.PI*0.95+i*Math.PI*1.1/n; const ox=hx+Math.cos(a)*hr*1.02, oy=hy+Math.sin(a)*hr*0.95; const m=a+Math.PI*1.1/n/2; const mx=hx+Math.cos(m)*(hr+len), my=hy+Math.sin(m)*(hr*0.95+len); p+=(i?'L':'M')+ox.toFixed(1)+' '+oy.toFixed(1)+(i<n?' L'+mx.toFixed(1)+' '+my.toFixed(1):'') }
+  g+=`<path d="${p} Q${hx} ${hy+hr*0.7} ${hx+Math.cos(Math.PI*0.95)*hr} ${hy+Math.sin(Math.PI*0.95)*hr*0.95}Z" fill="${c.kind==='dad'?SPK2:SPK}" stroke="${INK}" stroke-width="5" stroke-linejoin="round"/>`;
+  // 耳
+  for(const sx of [-1,1]) g+=`<ellipse cx="${hx+sx*hr*0.62}" cy="${hy-hr*0.6}" rx="10" ry="9" fill="${SKIN}" stroke="${INK}" stroke-width="4"/>`;
+  // 顔
+  g+=`<ellipse cx="${hx}" cy="${hy+6}" rx="${hr*0.78}" ry="${hr*0.7}" fill="${CREAM}" stroke="${INK}" stroke-width="5"/>`;
+  const ey=hy+2, ex=hr*0.3;
+  for(const sx of [-1,1]){ const x=hx+sx*ex;
+    g+=`<ellipse cx="${x}" cy="${ey}" rx="5.5" ry="7" fill="${INK}"/><circle cx="${x-2}" cy="${ey-3}" r="2" fill="#fff"/>`;
+    if(c.kind==='girl'||c.kind==='mom') g+=`<path d="M${x+sx*4} ${ey-6} l${sx*6} -4 M${x+sx*1} ${ey-8} l${sx*3} -6" stroke="${INK}" stroke-width="2.5" stroke-linecap="round"/>`;
+    g+=`<ellipse cx="${hx+sx*hr*0.5}" cy="${ey+15}" rx="9" ry="5" fill="${PINK}" opacity=".8"/>`; }
+  g+=`<ellipse cx="${hx}" cy="${ey+13}" rx="6" ry="5" fill="${INK}"/>`;
+  if(c.kind==='dad') g+=`<path d="M${hx-16} ${ey+22} q8 -6 16 -2 q8 -4 16 2" stroke="${INK}" stroke-width="5" fill="none" stroke-linecap="round"/><path d="M${hx-8} ${ey+30} q8 7 16 0" stroke="${INK}" stroke-width="3.5" fill="none" stroke-linecap="round"/>
+    <circle cx="${hx-ex}" cy="${ey}" r="13" fill="none" stroke="${INK}" stroke-width="3.5"/><circle cx="${hx+ex}" cy="${ey}" r="13" fill="none" stroke="${INK}" stroke-width="3.5"/><path d="M${hx-ex+13} ${ey} h${ex*2-26}" stroke="${INK}" stroke-width="3.5"/>`;
+  else g+=`<path d="M${hx-9} ${ey+21} q4.5 7 9 0 q4.5 7 9 0" stroke="${INK}" stroke-width="3.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>`;
+  // かざり
+  if(c.kind==='boy') g+=`<path d="M${hx-hr*0.72} ${hy-hr*0.35} Q${hx} ${hy-hr*1.35} ${hx+hr*0.72} ${hy-hr*0.35}Z" fill="#4f7fbf" stroke="${INK}" stroke-width="5" stroke-linejoin="round"/><path d="M${hx+hr*0.5} ${hy-hr*0.42} q${hr*0.5} -2 ${hr*0.62} 10 l-${hr*0.5} 2z" fill="#4f7fbf" stroke="${INK}" stroke-width="4" stroke-linejoin="round"/><circle cx="${hx}" cy="${hy-hr*0.98}" r="5" fill="#fff" stroke="${INK}" stroke-width="3"/>`;
+  if(c.kind==='girl') g+=`<path d="M${hx+hr*0.28} ${hy-hr*0.78} l-24 -14 l2 28z M${hx+hr*0.28} ${hy-hr*0.78} l24 -14 l-2 28z" fill="#e0505a" stroke="${INK}" stroke-width="4" stroke-linejoin="round"/><circle cx="${hx+hr*0.28}" cy="${hy-hr*0.78}" r="7" fill="#e0505a" stroke="${INK}" stroke-width="3"/>`;
+  if(c.kind==='mom'){ const fx=hx-hr*0.55, fy=hy-hr*0.72; for(let k=0;k<5;k++){ const b=k*Math.PI*2/5; g+=`<circle cx="${fx+9*Math.cos(b)}" cy="${fy+9*Math.sin(b)}" r="7" fill="#f4d06f" stroke="${INK}" stroke-width="2.5"/>` } g+=`<circle cx="${fx}" cy="${fy}" r="5" fill="#e98a5f"/>`;
+    g+=`<circle cx="${hx-hr*0.74}" cy="${ey+12}" r="4" fill="#fff" stroke="${INK}" stroke-width="2"/><circle cx="${hx+hr*0.74}" cy="${ey+12}" r="4" fill="#fff" stroke="${INK}" stroke-width="2"/>`; }
+  return `<svg class="hh" style="height:${(c.h*1.2).toFixed(2)}em" viewBox="0 -14 ${W} ${H+14}" xmlns="http://www.w3.org/2000/svg">${g}</svg>`;
+}
+// 絵の文字列の中の {pip} {lily} {mom} {dad} を絵にする（ほかの絵文字はそのまま）
+function sceneHtml(s){ return String(s).replace(/\{(pip|lily|mom|dad)\}|([^{]+)/g,(m,w,t)=> w?hhSvg(w):esc(t)) }
 
-/* つづけるポイント（化学ゴール10と同じルール） */
-function streakBefore(day){ let n=0, d=addDays(day,-1); while(S.days[d] && S.days[d].cleared){ n++; d=addDays(d,-1) } return n }
-function streakNow(){ const t=today(); return (S.days[t]&&S.days[t].cleared) ? streakBefore(t)+1 : streakBefore(t) }
-function ptsFor(n){ if(n%7===0) return 4+n/7; return n<=2?1:2 }  // 7日目5pt,14日目6pt…
-function days7(){ let n=0; for(let i=0;i<7;i++){ const d=S.days[addDays(today(),-i)]; if(d&&(d.cleared||d.answered)) n++ } return n }
+// 横幅に合わせて大きさを決める（base：最大の文字サイズpx、avail：使える横幅px）
+function sceneFit(s,base,avail){ let w=0; String(s).replace(/\{(pip|lily|mom|dad)\}|(\p{Extended_Pictographic}(\u200d\p{Extended_Pictographic}|\ufe0f|\u20e3)*|[0-9]\ufe0f?\u20e3)/gu,(m,k)=>{ w+= k?HH[k].h*1.2*0.82+0.1:1.15; return m });
+  const f=Math.max(14,Math.min(base, w?avail/w:base)); return `<span class="fit" style="font-size:${f.toFixed(0)}px">${sceneHtml(s)}</span>` }
 
-window.APP={};
-/* ===== 相棒（覚えた単語で進化） ===== */
 function mon(stage){
   const S=stage, cx=256;
   const INK='#3b3330', CREAM='#fbf3e4', SPK='#a98a6d', SPK2='#8c6f55', PINK='#e9a5a0', SAGE='#9db89a', MUS='#e3b85a', SKY='#9cc0d6', RED='#d9776b';
@@ -215,75 +412,6 @@ function mon(stage){
 
 function wrap(inner){ return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">${inner}</svg>` }
 
-
-const EVO=[0,20,50,100,160,230,320,420];
-const EVO_NAME=['たまご','生まれたて','子ども','成長期','一人前','おしゃれ','かがやく','最終進化'];
-function learnedCount(){ return Object.keys(S.learned).length }
-function stageOf(n){ let s=1; for(let i=0;i<EVO.length;i++) if(n>=EVO[i]) s=i+1; return s }
-function monName(){ return (S.mon&&S.mon.name)||'' }
-function partnerHtml(){
-  const n=learnedCount(), s=stageOf(n), nx=EVO[s]; const prev=EVO[s-1];
-  const pct=nx?Math.round((n-prev)/(nx-prev)*100):100;
-  const nm=monName();
-  const title = s===1 ? 'たまご' : esc(nm||'相棒')+`<span class="muted">（${EVO_NAME[s-1]}）</span>`;
-  const next = nx ? (s===1?`あと <b>${nx-n}</b> 語で生まれるよ`:`次の進化まで あと <b>${nx-n}</b> 語`) : 'さいごまで進化した！';
-  return `<div class="card partner"><div class="pm">${mon(s)}</div><div class="pi"><div class="pt">${title}</div><div>${next}</div><div class="bar"><i style="width:${pct}%"></i></div><div class="muted">覚えた単語 ${n} 語</div></div></div>`;
-}
-function checkEvolution(){
-  const s=stageOf(learnedCount());
-  S.mon=S.mon||{stage:1,name:''};
-  if(s>S.mon.stage){ const from=S.mon.stage; S.mon.stage=s; save(); return {from,to:s} }
-  return null;
-}
-function hatchView(after){
-  render(`<header><h1>たまごがかえった！</h1></header>
-  <div class="card clear"><div class="evo">${mon(2)}</div>
-  <div class="hello">生まれたよ！</div><div>覚えた単語が ${EVO[1]} 語になって、たまごがかえりました。名前をつけてあげてね。</div>
-  <input id="mname" maxlength="10" placeholder="名前（10文字まで）" style="width:100%;font-size:18px;padding:12px;border-radius:12px;border:1px solid var(--line);margin-top:12px">
-  <button class="primary big" onclick="APP.setName()">この名前にする</button></div>`);
-  APP._after=after;
-}
-APP.setName=function(){ const v=($('#mname').value||'').trim(); if(!v){ toast('名前を入れてね'); return } S.mon.name=v.slice(0,10); save(); toast(v+' がなかまになった！'); (APP._after||home)() };
-function evolveView(ev,after){
-  if(ev.from===1 && !monName()) return hatchView(after);
-  render(`<header><h1>進化した！</h1></header>
-  <div class="card clear"><div class="evo row" style="justify-content:center"><div style="width:35%;opacity:.6">${mon(ev.from)}</div><div style="font-size:30px">→</div><div style="width:55%">${mon(ev.to)}</div></div>
-  <div class="hello">${esc(monName())} が「${EVO_NAME[ev.to-1]}」に進化した！</div>
-  <div>覚えた単語が ${EVO[ev.to-1]} 語をこえたよ。${EVO[ev.to]?`次は ${EVO[ev.to]} 語で進化！`:'さいごの姿だ！'}</div>
-  <button class="primary big" onclick="APP._afterGo()">やったね！</button></div>`);
-  APP._after=after;
-}
-APP._afterGo=()=>(APP._after||home)();
-
-/* ===== 単語の状態 ===== */
-const isKnown=w=>!!S.known[w], isLearned=w=>!!S.learned[w];
-function doneCount(){ return WORDS.filter(x=>isKnown(x.w)||isLearned(x.w)).length }
-function nextNew(n, skip){ const out=[]; for(const x of WORDS){ if(out.length>=n) break; if(isKnown(x.w)||isLearned(x.w)||(skip&&skip.has(x.w))) continue; out.push(x.w) } return out }
-function reviewPool(){ const t=today(); return WORDS.filter(x=>isLearned(x.w)&&S.learned[x.w].d<t) }
-function pickReview(n){
-  const pool=reviewPool(); if(!pool.length) return [];
-  const w=pool.map(x=>{ const l=S.learned[x.w]; return {x, k:Math.random()*(1+ (l.miss||0)*1.5) } });
-  return w.sort((a,b)=>b.k-a.k).slice(0,n).map(o=>o.x.w);
-}
-
-/* ===== 選択肢：周回ごとに似たことばの意味へ ===== */
-function core(m){ return m.split(/[、，,／]/)[0].replace(/[（）()〜～]/g,'').trim() }
-function clash(a,b){ const A=core(a),B=core(b); if(!A||!B) return true; return A===B || A.includes(B) || B.includes(A) }
-function shuffle(a){ a=a.slice(); for(let i=a.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); [a[i],a[j]]=[a[j],a[i]] } return a }
-const isPh=x=>x.p==='熟語';
-function distractors(x, round, used){
-  // 1周目：ちがう分類のやさしい選択肢 / 2周目：同じ品詞 / 3周目〜：同じ分類（にたもの）
-  let cand;
-  if(round<=1) cand=shuffle(WORDS.filter(y=>y.w!==x.w && y.c!==x.c && isPh(y)===isPh(x)));
-  else if(round===2) cand=shuffle(WORDS.filter(y=>y.w!==x.w && y.p===x.p));
-  else cand=shuffle(WORDS.filter(y=>y.w!==x.w && y.c===x.c)).concat(shuffle(WORDS.filter(y=>y.w!==x.w && y.p===x.p)));
-  cand=cand.map(y=>y.m);
-  const out=[]; const seen=new Set([x.m]);
-  for(const c of cand){ if(out.length>=3) break; if(seen.has(c)||clash(c,x.m)) continue; if(used&&used.has(c)&&round>1) continue; if(out.some(o=>clash(o,c))) continue; out.push(c); seen.add(c) }
-  for(const c of shuffle(WORDS.map(y=>y.m))){ if(out.length>=3) break; if(!seen.has(c)&&!clash(c,x.m)&&!out.some(o=>clash(o,c))){ out.push(c); seen.add(c) } }
-  return out;
-}
-
 /* ===== 読み上げ（アメリカ英語） ===== */
 let TTS=null;
 try{ if(window.claude && window.claude.use){ window.claude.use('tts').then(t=>{ TTS=t }).catch(()=>{}) } }catch(e){}
@@ -296,10 +424,11 @@ function pickVoice(){
   return vs.find(v=>/en[-_]US/i.test(v.lang)) || vs.find(v=>/^en/i.test(v.lang)) || null;
 }
 if('speechSynthesis' in window){ try{ speechSynthesis.onvoiceschanged=()=>{ VOICE=pickVoice() }; VOICE=pickVoice() }catch(e){} }
-let UTT=null; // 読み上げ中の発話を保持（Chromeで途中で消えて無音になるのを防ぐ）
+let UTTS=[]; // 読み上げ中の発話を保持（Chromeで途中で消えて無音になるのを防ぐ）
 let OFF_T=0;
 function offlineNote(){ if(navigator.onLine!==false) return false; const n=Date.now(); if(n-OFF_T>60000){ OFF_T=n; toast('オフラインのときは読み上げできません') } return true }
-function speakDevice(text,slow,opt){
+// items: [{t:文, p:声の高さ}] を順番に読む
+function speakSeqDevice(items,slow,opt){
   opt=opt||{};
   if(!('speechSynthesis' in window)){ toast('この端末では読み上げが使えません'); return }
   const ss=window.speechSynthesis;
@@ -307,429 +436,356 @@ function speakDevice(text,slow,opt){
   if(!VOICE && ss.getVoices().length && !opt.noVoice){ if(offlineNote()) return; toast('英語の音声が見つかりません。端末の設定で「英語（アメリカ）」の音声を追加してください'); return }
   const go=()=>{
     try{
-      UTT=new SpeechSynthesisUtterance(text); UTT.lang='en-US';
-      if(VOICE && !opt.noVoice) UTT.voice=VOICE;
-      UTT.rate=slow?0.8:0.95; UTT.volume=1;
-      UTT.onerror=ev=>{ const e=ev&&ev.error; if(e&&e!=='interrupted'&&e!=='canceled'&&!offlineNote()) toast('読み上げできませんでした（'+e+'）。設定→「テキスト読み上げ」を確認してね') };
+      UTTS=items.map(it=>{ const u=new SpeechSynthesisUtterance(it.t); u.lang='en-US'; if(VOICE&&!opt.noVoice) u.voice=VOICE; u.rate=slow?0.75:0.9; u.pitch=it.p||1; u.volume=1;
+        u.onerror=ev=>{ const e=ev&&ev.error; if(e&&e!=='interrupted'&&e!=='canceled'&&!offlineNote()) toast('読み上げできませんでした（'+e+'）。設定→「テキスト読み上げ」を確認してね') }; return u });
       try{ ss.resume() }catch(e){}
-      ss.speak(UTT);
+      for(const u of UTTS) ss.speak(u);
     }catch(e){ if(!offlineNote()) toast('読み上げできませんでした') }
   };
   // Androidでは cancel() の直後に speak() すると無音になることがあるので、少し待つ
   if(ss.speaking||ss.pending){ ss.cancel(); setTimeout(go,150) } else go();
 }
-function speak(text,slow){
-  if(TTS){ TTS.speak(text,{language:'en',rate:slow?0.8:0.95}).catch(err=>{ const c=err&&err.code; if(c==='not_granted'){ TTS=null; speakDevice(text,slow) } else if(c==='rate_limited'){ toast('少し待ってからもう一度押してください') } else if(c!=='viewer_stopped'&&c!=='interrupted'){ speakDevice(text,slow) } }); return }
-  speakDevice(text,slow);
+function speakSeq(items,slow){
+  if(TTS){ const text=items.map(i=>i.t).join(' … '); TTS.speak(text,{language:'en',rate:slow?0.75:0.9}).catch(err=>{ const c=err&&err.code; if(c==='not_granted'){ TTS=null; speakSeqDevice(items,slow) } else if(c==='rate_limited'){ toast('少し待ってからもう一度押してください') } else if(c!=='viewer_stopped'&&c!=='interrupted'){ speakSeqDevice(items,slow) } }); return }
+  speakSeqDevice(items,slow);
 }
+function speak(text,slow){ speakSeq([{t:text}],slow) }
 document.addEventListener('click',e=>{ const b=e.target.closest('[data-say]'); if(b){ e.stopPropagation(); speak(b.dataset.say, b.classList.contains('sm')) } });
 
-/* ===== 共通 ===== */
+
+const KEY='eiken5_story_v1';
+const APP_VER='2026-12-05i（自分で読む→お手本→まねして音読・録音はやりたいときだけ）／2026-12-05f（お話で覚える形：Oxford Reading Tree の進め方を参考に。レベル1〜1+の10話、音のれんしゅう、絵を選ぶことばクイズ）';
+const REVIEW_N=6;
+const LV_NAME={'1':'レベル1　はじめのことば','1+':'レベル1+　はじめての文','2':'レベル2　短いお話'};
+
+/* ===== ことばの一覧（お話から） ===== */
+const WORDS=[]; const WMAP={};
+for(const st of STORIES) for(const w of st.words){ if(WMAP[w[0]]) continue; const o={w:w[0],e:w[1],m:w[2],sid:st.id}; WORDS.push(o); WMAP[w[0]]=o }
+const SMAP=Object.fromEntries(STORIES.map(s=>[s.id,s]));
+function sentenceOf(w){ // そのことばが出てくるお話の文
+  const re=new RegExp('\\b'+w.replace(/[.*+?^${}()|[\]\\]/g,'\\$&').replace(/ /g,'\\s+')+'(s|es|ing)?\\b','i');
+  const own=SMAP[WMAP[w].sid];
+  for(const s of [own,...STORIES]) for(const p of s.pages) if(re.test(p[1])) return {s,p};
+  return null;
+}
+
+/* ===== 記録 ===== */
+function blank(){ return {learned:{}, done:{}, days:{}, pts:0, today:null, log:[], mon:{stage:1,name:''}, used:[]} }
+function load(){ try{ return Object.assign(blank(), JSON.parse(localStorage.getItem(KEY))||{}) }catch(e){ return blank() } }
+let S=load();
+function save(){ try{ localStorage.setItem(KEY, JSON.stringify(S)) }catch(e){} }
+function ymd(d){ return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0') }
+const today=()=>ymd(new Date());
+function addDays(s,n){ const d=new Date(s+'T00:00:00'); d.setDate(d.getDate()+n); return ymd(d) }
+function streakBefore(day){ let n=0, d=addDays(day,-1); while(S.days[d] && S.days[d].cleared){ n++; d=addDays(d,-1) } return n }
+function streakNow(){ const t=today(); return (S.days[t]&&S.days[t].cleared) ? streakBefore(t)+1 : streakBefore(t) }
+function ptsFor(n){ if(n%7===0) return 4+n/7; return n<=2?1:2 }
+function days7(){ let n=0; for(let i=0;i<7;i++){ const d=S.days[addDays(today(),-i)]; if(d&&(d.cleared||d.answered)) n++ } return n }
+function earned(){ return S.pts+(S.used||[]).reduce((a,u)=>a+u.n,0) }
+
+window.APP={};
 const $=s=>document.querySelector(s);
 function esc(s){ return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])) }
 function toast(m){ const t=$('#toast'); t.textContent=m; t.classList.add('show'); clearTimeout(toast.h); toast.h=setTimeout(()=>t.classList.remove('show'),2600) }
-const plain=s=>s.replace(/[\[\]]/g,'');
-const marked=s=>esc(s).replace(/\[(.+?)\]/,'<u>$1</u>');
-function phFrags(t){ return t.split(/～|\.\.\./).map(f=>f.replace(/^[\s,]+|[\s,]+$/g,'')).filter(Boolean) }
-function markedPh(s,ph,under){
-  const p=plain(s), a=s.indexOf('['), b=s.indexOf(']')-1, U=new Array(p.length).fill(0), H=new Array(p.length).fill(0);
-  if(under&&a>=0) for(let i=a;i<b;i++) U[i]=1;
-  if(ph){ let pos=0; for(const f of phFrags(ph.t)){ const i=p.indexOf(f,pos); if(i<0) break; for(let j=i;j<i+f.length;j++) H[j]=1; pos=i+f.length } }
-  let h='',cu=0,ch=0;
-  for(let i=0;i<=p.length;i++){ const u=i<p.length?U[i]:0, g=i<p.length?H[i]:0;
-    if(u!==cu||g!==ch){ if(cu) h+='</u>'; if(ch) h+='</span>'; if(g) h+='<span class="ph">'; if(u) h+='<u>'; cu=u; ch=g }
-    if(i<p.length) h+=esc(p[i]) }
-  return h }
-function phMeaning(x){ const ph=x.ph; return `<div class="phans"><div><b>${esc(ph.t.replace(/\s*\.\.\.\s*/g,' … '))}</b> ＝ ${esc(ph.m)}</div><div style="margin-top:4px">形：<span class="pk">${esc(ph.k)}</span></div><div style="margin-top:4px">${esc(ph.x)}</div></div>` }
-function phBox(x){
-  if(!x.ph) return '';
-  S.phAsk=S.phAsk||{};
-  if(S.phAsk[x.w]) return `<div class="phbox"><h3>この文の熟語・構文</h3>${phMeaning(x)}</div>`;
-  return `<div class="phbox" id="phb"><h3>この文の熟語・構文</h3><div class="phq">色の部分 <b>${esc(x.ph.t.replace(/\s*\.\.\.\s*/g,' … '))}</b> の意味、知ってた？</div>
-  <div class="links"><button onclick="APP.phk('${esc(x.w)}',1)">知ってた</button><button onclick="APP.phk('${esc(x.w)}',0)">知らなかった</button></div><div id="pha"></div></div>` }
-APP.phk=function(w,known){
-  const x=WMAP[w]; S.phAsk=S.phAsk||{}; S.phr=S.phr||{};
-  S.phAsk[w]=known?1:2;
-  if(!known) S.phr[w]={d:today(),ok:0,miss:((S.phr[w]||{}).miss||0)+1};
-  save();
-  const b=document.getElementById('phb'); if(b){ b.querySelector('.links').remove(); b.querySelector('.phq').innerHTML=known?'○ 知ってた。確認しておこう：':'解説を読んで覚えよう。次の日以降の復習にも出ます。'; b.querySelector('#pha').innerHTML=phMeaning(x) }
-};
-function phPool(){ const t=today(); return Object.entries(S.phr||{}).filter(([w,p])=>WMAP[w]&&p.d<t&&!p.done).map(([w])=>w) }
-function pickPh(n){ return shuffle(phPool()).slice(0,n) }
-function hl(word,part){ const i=word.toLowerCase().indexOf(part.toLowerCase()); if(i<0) return esc(word); return esc(word.slice(0,i))+'<mark>'+esc(word.slice(i,i+part.length))+'</mark>'+esc(word.slice(i+part.length)) }
-const spk=(t,c)=>`<button class="spk ${c||''}" data-say="${esc(t)}" aria-label="読み上げ">🔊</button>`;
+function shuffle(a){ a=a.slice(); for(let i=a.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); [a[i],a[j]]=[a[j],a[i]] } return a }
+const rnd=a=>a[Math.floor(Math.random()*a.length)];
 const app=$('#app');
 function render(h){ app.innerHTML=h; window.scrollTo(0,0) }
+const spk=(t,c)=>`<button class="spk ${c||''}" data-say="${esc(t)}" aria-label="読み上げ">🔊</button>`;
 
+/* ===== 相棒 ===== */
+const EVO=[0,10,25,45,70,100,140,190];
+const EVO_NAME=['たまご','生まれたて','子ども','成長期','一人前','おしゃれ','かがやく','最終進化'];
+function learnedCount(){ return Object.keys(S.learned).filter(w=>WMAP[w]).length }
+function stageOf(n){ let s=1; for(let i=0;i<EVO.length;i++) if(n>=EVO[i]) s=i+1; return s }
+function monName(){ return (S.mon&&S.mon.name)||'' }
+function partnerHtml(){
+  const n=learnedCount(), s=stageOf(n), nx=EVO[s], prev=EVO[s-1];
+  const pct=nx?Math.round((n-prev)/(nx-prev)*100):100;
+  const title=s===1?'たまご':esc(monName()||'相棒')+`<span class="muted">（${EVO_NAME[s-1]}）</span>`;
+  const next=nx?(s===1?`あと <b>${nx-n}</b> 語で生まれるよ`:`次の進化まで あと <b>${nx-n}</b> 語`):'さいごまで進化した！';
+  return `<div class="card partner"><div class="pm">${mon(s)}</div><div class="pi"><div class="pt">${title}</div><div>${next}</div><div class="bar"><i style="width:${pct}%"></i></div><div class="muted">覚えたことば ${n} 語</div></div></div>`;
+}
+function checkEvolution(){ const s=stageOf(learnedCount()); S.mon=S.mon||{stage:1,name:''}; if(s>S.mon.stage){ const from=S.mon.stage; S.mon.stage=s; save(); return {from,to:s} } return null }
+function evolveView(ev,after){
+  APP._after=after;
+  if(ev.from===1 && !monName()){
+    return render(`<header><h1>たまごがかえった！</h1></header><div class="card clear"><div class="evo">${mon(2)}</div>
+    <div class="hello">生まれたよ！</div><div>覚えたことばが ${EVO[1]} 語になって、たまごがかえりました。名前をつけてあげてね。</div>
+    <input id="mname" maxlength="10" placeholder="名前（10文字まで）" class="namein"><button class="primary big" onclick="APP.setName()">この名前にする</button></div>`) }
+  render(`<header><h1>進化した！</h1></header><div class="card clear"><div class="evo row" style="justify-content:center"><div style="width:35%;opacity:.6">${mon(ev.from)}</div><div style="font-size:30px">→</div><div style="width:55%">${mon(ev.to)}</div></div>
+  <div class="hello">${esc(monName())} が「${EVO_NAME[ev.to-1]}」に進化した！</div><div>覚えたことばが ${EVO[ev.to-1]} 語をこえたよ。</div>
+  <button class="primary big" onclick="APP._afterGo()">やったね！</button></div>`);
+}
+APP.setName=function(){ const v=($('#mname').value||'').trim(); if(!v){ toast('名前を入れてね'); return } S.mon.name=v.slice(0,10); save(); toast(v+' がなかまになった！'); (APP._after||home)() };
+APP._afterGo=()=>(APP._after||home)();
 
-const CHEERS=[
- 'いい調子！今日の10語で、また一歩合格に近づくよ。',
- '元気な日は伸びる日。まずは復習でウォーミングアップしよう。',
- '昨日の自分より1語でも多く。今日もいこう！',
- '10語は10分くらい。終わったらスッキリするよ。',
- '🔊を押して、声に出してまねすると覚えやすいよ。',
- '勘で選んでも大丈夫。まちがえたことばほど記憶に残るよ。',
- 'セットの言い方（listen to など）は、まとめて覚えよう。',
- '相棒が進化を待ってるよ！',
- 'やる気がある今がチャンス。一気にクリアしよう！'
-];
-const REST=[
- '疲れてるのに開いただけでえらい。少しだけやろう。',
- '今日は軽めでOK。続けることがいちばん大事。',
- '5語だけでも、0語よりずっと前進。'
-];
-const rnd=a=>a[Math.floor(Math.random()*a.length)];
+/* ===== 今日のお話 ===== */
+function nextStory(){ return STORIES.find(s=>!S.done[s.id]) }
+function reviewPool(){ const t=today(); return WORDS.filter(x=>S.learned[x.w] && S.learned[x.w].d<t) }
+function pickReview(n){ return reviewPool().map(x=>({x,k:Math.random()*(1+(S.learned[x.w].miss||0)*1.5)})).sort((a,b)=>b.k-a.k).slice(0,n).map(o=>o.x.w) }
+const CHEERS=['今日はどんなお話かな？','声に出してまねして読むと、英語が耳に残るよ。','わからないことばは、絵と音でつかもう。','毎日1話。少しずつ、英語の本が読めるようになるよ。','相棒が進化を待ってるよ！','ことばを押すと、そのことばだけ聞けるよ。'];
 
-/* ===== ホーム：今日の調子を聞く ===== */
 function home(){
   const t=today(), d=S.days[t];
   if(S.today && S.today.date===t && S.today.phase!=='done') return resumeView();
-  if(d && d.cleared) return doneView();
-  const rev=reviewPool().length>0;
-  render(`<header><h1>英検5級 単語</h1><button class="ghost" onclick="APP.menu()">記録</button></header>
+  if(d && d.cleared) return doneView(0);
+  const st=nextStory(); const rev=reviewPool().length>0;
+  render(`<header><h1>英検5級 えいごのお話</h1><button class="ghost" onclick="APP.menu()">記録</button></header>
   <div class="cheer">${esc(rnd(CHEERS))}</div>
-  <div class="card"><div class="hello">今日のメニュー</div><div>${paceMsg()}</div>
-  <div class="plan"><span class="pill ${rev?'':'off'}">① 復習 ${REVIEW_N} 問</span><span class="pill">② 新しいことば ${DAILY} 語</span></div>
-  ${rev?'':'<div class="muted" style="margin-top:6px">今日は初日なので、復習はありません。</div>'}
-  <button class="primary big" onclick="APP.begin('genki',${DAILY},${rev})">はじめる</button></div>
-  ${partnerHtml()}
-  ${statsHtml()}`)
-}
-function stageNow(){ return WORDS.every(x=>isKnown(x.w)||isLearned(x.w)) ? 2 : 1 }
-function stageHtml(){
-  const cur=stageNow(); const done=doneCount();
-  return `<div class="card"><div style="font-weight:700">ステージ</div>${STAGES.map(st=>{
-    let state, bar='';
-    if(st.n<cur) state='✅ クリア';
-    else if(st.n===cur && st.n===1){ state=`${done} / ${GOAL_TOTAL} 語`; bar=`<div class="bar"><i style="width:${Math.min(100,done/GOAL_TOTAL*100)}%"></i></div>` }
-    else if(st.n===cur) state='準備中（もうすぐ追加）';
-    else state='🔒 まえのステージをクリアすると開く';
-    return `<div class="stg ${st.n===cur?'now':''}"><div>${esc(st.name)}</div><div class="muted">${state}</div>${bar}</div>` }).join('')}</div>`
+  ${st?`<div class="card"><div class="muted">${esc(LV_NAME[st.lv])}</div><div class="hello">今日のお話：${esc(st.title)}</div><div class="muted">${esc(st.jp)}</div>
+  <div class="plan">${rev?`<span class="pill">① ふくしゅう ${Math.min(REVIEW_N,reviewPool().length)} 語</span>`:''}<span class="pill">${rev?'②':'①'} 音のれんしゅう「${esc(st.ph[0])}」</span><span class="pill">${rev?'③':'②'} お話を読む</span><span class="pill">${rev?'④':'③'} ことばクイズ ${st.words.length} 語</span></div>
+  <div class="muted" style="margin-top:6px">🎧 音が出るようにしておいてね。</div>
+  <button class="primary big" onclick="APP.begin()">はじめる</button></div>`:`<div class="card"><div class="hello">いまあるお話は全部読んだよ！</div><div>つぎのお話は準備中。前のお話を読み返そう。</div></div>`}
+  ${partnerHtml()}${statsHtml()}${shelfHtml()}`)
 }
 function statsHtml(){
-  const done=doneCount();
-  return `<div class="stats">
-    <div class="stat"><span class="muted">覚えた単語</span><b>${done} 語</b><div class="bar"><i style="width:${Math.min(100,done/GOAL_TOTAL*100)}%"></i></div><span class="muted">第1ステージ ${GOAL_TOTAL} 語</span></div>
-    <div class="stat"><span class="muted">つづけて</span><b>${streakNow()} 日</b><span class="muted" style="display:block">いま つかえる <b style="display:inline;font-size:15px">${S.pts}</b> pt</span><button class="usepts" ${S.pts>0?'':'disabled'} onclick="APP.usePts()">ポイントをつかう</button><span class="muted" style="display:block">これまでにためた ${S.pts+(S.used||[]).reduce((a,u)=>a+u.n,0)} pt</span></div>
-  </div>
-  ${stageHtml()}`
+  return `<div class="stats"><div class="stat"><span class="muted">読んだお話</span><b>${Object.keys(S.done).length} 話</b><span class="muted">覚えたことば ${learnedCount()} 語</span></div>
+  <div class="stat"><span class="muted">つづけて</span><b>${streakNow()} 日</b><span class="muted" style="display:block">いま つかえる <b style="display:inline;font-size:15px">${S.pts}</b> pt</span><button class="usepts" ${S.pts>0?'':'disabled'} onclick="APP.usePts()">ポイントをつかう</button><span class="muted" style="display:block">これまでにためた ${earned()} pt</span></div></div>`
 }
-function paceMsg(){ const left=Math.max(0,GOAL_TOTAL-doneCount()); return `1日${DAILY}語ずつやれば、あと <b>${Math.ceil(left/DAILY)}</b> 日で第1ステージ（${GOAL_TOTAL}語）クリア！` }
-
-APP.genki=function(){
-  const rev=reviewPool().length>0;
-  render(`<header><button class="ghost" onclick="APP.home()">← もどる</button><h1>今日のメニュー</h1></header>
-  <div class="cheer">${esc(rnd(CHEERS))}</div>
-  <div class="card"><div>${paceMsg()}</div>
-  <div class="plan"><span class="pill ${rev?'':'off'}">① 復習 ${REVIEW_N} 問</span><span class="pill">② 新しい単語 ${DAILY} 語</span></div>
-  ${rev?'':'<div class="muted" style="margin-top:6px">今日は初日なので、復習はありません。</div>'}
-  <button class="primary big" onclick="APP.begin('genki',${DAILY},${rev})">はじめる</button></div>`)
-};
-APP.tired=function(){ tiredView(DAILY, reviewPool().length>0) };
-function tiredView(n,rev){
-  const hasRev=reviewPool().length>0;
-  render(`<header><button class="ghost" onclick="APP.home()">← もどる</button><h1>今日のメニュー</h1></header>
-  <div class="cheer">${esc(rnd(REST))}</div>
-  <div class="card"><div style="font-weight:700">今日は単語いくつやる？</div><div style="margin-top:4px">${paceMsg()}</div>
-  <div class="plan"><span class="pill ${rev&&hasRev?'':'off'}">① 復習 ${REVIEW_N} 問</span><span class="pill">② 新しい単語 ${n} 語</span></div>
-  <div class="row" style="gap:8px;margin-top:12px;flex-wrap:wrap">
-    ${hasRev?`<button onclick="APP.tv(${n},${!rev})">${rev?'復習を省略':'復習もやる'}</button>`:''}
-    <button onclick="APP.reduce(${n},${rev})">単語を減らす</button>
-  </div>
-  <div id="red"></div>
-  <button class="primary big" onclick="APP.begin('tired',${n},${rev&&hasRev})">この量ではじめる</button></div>`)
+function shelfHtml(){
+  const nx=nextStory();
+  let h='<div class="card"><div style="font-weight:700">お話の本だな</div><div class="muted">読んだお話は、押すともう一度読めるよ。</div>'; let lv='';
+  for(const s of STORIES){ if(s.lv!==lv){ lv=s.lv; h+=`<div class="lvh">${esc(LV_NAME[lv])}</div>` }
+    const done=!!S.done[s.id], now=nx&&nx.id===s.id;
+    h+=`<button class="shelf ${done?'done':''} ${now?'now':''}" ${done?`onclick="APP.reread('${s.id}')"`:'disabled'}><span>${done?'✅':(now?'📖':'🔒')}</span><span><b>${esc(s.title)}</b><br><span class="muted">${esc(s.jp)}</span></span></button>` }
+  h+=`<div class="lvh">${esc(LV_NAME['2'])}</div><div class="muted">🔒 準備中（レベル1+を読み終わるころに追加）</div></div>`;
+  return h;
 }
-APP.tv=(n,rev)=>tiredView(n,rev);
-APP.reduce=function(n,rev){
-  $('#red').innerHTML=`<div class="muted" style="margin-top:10px">新しい単語の数</div><div class="seg">${[5,10,15,20].map(k=>`<button class="${k===n?'on':''}" onclick="APP.tv(${k},${rev})">${k}語</button>`).join('')}</div>`;
-};
 
-/* ===== 今日のセッション ===== */
-APP.begin=function(mood,n,rev){
-  const t=today();
-  const newList=nextNew(n);
-  S.today={date:t, mood, n, phase: rev?'review':'check', review: rev?pickReview(REVIEW_N):[], phrev: rev?pickPh(PH_N):[], pi:0, ri:0, rRight:0, rWrong:[], newList, todo:[], round:0, used:{}};
-  S.days[t]=Object.assign(S.days[t]||{}, {mood, n, rev, answered:true});
-  save();
-  if(rev && !S.today.review.length){ S.today.phase=S.today.phrev.length?'phrase':'check' }
-  go();
+APP.begin=function(extra){
+  const st=nextStory(); if(!st){ toast('いまあるお話は全部読んだよ'); return home() }
+  const t=today(); const rev=extra?[]:pickReview(REVIEW_N);
+  S.today={date:t, sid:st.id, phase: rev.length?'review':'phonics', review:rev, ri:0, rRight:0, page:0, todo:[], round:0, extra:!!extra};
+  S.days[t]=Object.assign(S.days[t]||{}, {answered:true}); save(); go();
 };
-function go(){
-  const T=S.today;
+function go(){ try{ return go0() }catch(e){ console.error(e); recover() } }
+function recover(){ const T=S.today; if(T){ T.phase=T.phase==='quiz'?'quiz':'phonics'; T.phq=null; T.ph2=null; T.phStep=0; T.cur=null; if(T.phase==='quiz'){ T.ni=0 } } save();
+  render(`<header><h1>英検5級 えいごのお話</h1></header><div class="card"><div class="hello">ごめんね、うまく表示できなかったよ</div><div class="muted">新しい版になったため、とちゅうの画面を作り直しました。</div><button class="primary big" onclick="APP.go()">つづける</button><button class="big" onclick="APP.resetToday()">今日のお話を最初から</button></div>`) }
+APP.resetToday=function(){ S.today=null; save(); home() };
+function go0(){ const T=S.today;
   if(T.phase==='review') return reviewQ();
-  if(T.phase==='phrase') return phraseQ();
-  if(T.phase==='check') return checkView();
-  if(T.phase==='new') return newQ();
-  home();
-}
-function resumeView(){
-  const T=S.today;
-  const where={phrase:'熟語・構文の復習の途中',review:'復習の途中',check:'新しい単語の確認',new:'新しい単語の '+(T.round)+' 周目'}[T.phase]||'';
-  render(`<header><h1>英検5級 単語</h1><button class="ghost" onclick="APP.menu()">記録</button></header>
-  <div class="card"><div class="hello">おかえり！</div><div>今日は ${esc(where)} まで進んでいます。</div>
-  <button class="primary big" onclick="APP.go()">つづきから</button></div>${statsHtml()}`)
-}
+  if(T.phase==='phonics') return phonicsView();
+  if(T.phase==='story') return storyView();
+  if(T.phase==='quiz') return quizQ();
+  home() }
 APP.go=go; APP.home=home;
+function resumeView(){ const T=S.today; const st=SMAP[T.sid];
+  const where={review:'ふくしゅう',phonics:'音のれんしゅう',story:'お話（'+(T.page+1)+'ページ）',quiz:'ことばクイズ'}[T.phase]||'';
+  render(`<header><h1>英検5級 えいごのお話</h1><button class="ghost" onclick="APP.menu()">記録</button></header>
+  <div class="card"><div class="hello">おかえり！</div><div>「${esc(st.title)}」の ${esc(where)} のとちゅうです。</div><button class="primary big" onclick="APP.go()">つづきから</button></div>${partnerHtml()}${statsHtml()}`) }
 
-/* --- 復習（1回ずつ） --- */
-function reviewQ(){
-  const T=S.today; const w=T.review[T.ri]; const x=WMAP[w];
-  if(!x){ T.ri++; if(T.ri>=T.review.length){ T.phase=(T.phrev||[]).length?'phrase':'check'; save() } return go() }
-  if(!T.cur||T.cur.w!==w){ T.cur={w, opts:null}; save() }
-  if(T.cur.opts) return qView('① 復習', `${T.ri+1} / ${T.review.length}`, x, T.cur.opts, 'APP.revAns');
-  render(`<header><button class="ghost" onclick="APP.pause()">⏸</button><h1>① 復習</h1><span class="muted">${T.ri+1} / ${T.review.length}</span></header>
-  <div class="card">
-    <div class="row" style="align-items:flex-start">${spk(plain(x.s))}<div class="sent">${marked(x.s)}</div></div>
-    <div class="prompt">この文全体の意味、わかる？ 頭の中で訳してから押してね。</div>
-    <div id="rv"><div class="links"><button class="primary" onclick="APP.revKnow()">わかる</button><button onclick="APP.revChoice()">わからない（選択肢を出す）</button></div></div>
-  </div>`)
+/* --- 音のれんしゅう（フォニックス）
+   ①その日の文字：例とちがうことばを、絵だけ（スペルなし）で聞いて選ぶ
+   ②前に習った文字：ことばを聞いて、どの文字の音で始まるかを選ぶ --- */
+const hiFirst=w=>`<b><span class="fl">${esc(w[0])}</span>${esc(w.slice(1))}</b>`;
+function phonicsView(){ const T=S.today, st=SMAP[T.sid], ph=st.ph;
+  if(T.phStep===2) return phonics2();
+  if(!T.phq||!T.phq.em||T.phq.sid!==T.sid){ T.phq={opts:shuffle([ph[4],ph[3]]).map(o=>o[0]), ans:ph[4][0], em:Object.fromEntries([ph[3],ph[4]]), sid:T.sid}; save() }
+  const q=T.phq;
+  render(`<header><button class="ghost" onclick="APP.pause()">⏸</button><h1>音のれんしゅう</h1></header>
+  <div class="card clear"><div class="letter">${esc(ph[0])}</div><div class="muted">${esc(ph[1])}</div>
+  <div class="phw">${ph[2].map(([w,e])=>`<button class="phbtn" data-say="${esc(w)}"><span class="pe">${sceneFit(e,40,80)}</span>${hiFirst(w)}</button>`).join('')}</div>
+  <div class="muted">絵を押すと音が聞けるよ。最初の音に注目！</div></div>
+  <div class="card"><div style="font-weight:700">「${esc(ph[0])}」の音で始まるのはどっち？</div><div class="muted">🔊 を押して、2つのことばをよく聞いてね。</div>
+  <div class="pics two">${q.opts.map((w,k)=>`<div class="pcol"><button class="pic" onclick="APP.phAns(${k})"><span>${sceneFit(q.em[w],60,120)}</span><small id="sp${k}"></small></button><button class="spk" data-say="${esc(w)}">🔊</button></div>`).join('')}</div>
+  <button class="ghost" style="width:100%" onclick="APP.phPlay()">▶ 2つ続けて聞く</button></div>`);
+  setTimeout(()=>speakSeq(ph[2].map(([w])=>({t:w}))),300);
 }
-APP.revChoice=function(){ const T=S.today, x=WMAP[T.cur.w];
-  T.cur.opts=shuffle([x.m,...distractors(x, 2+Math.floor(Math.random()*3), null)]); save();
-  qView('① 復習', `${T.ri+1} / ${T.review.length}`, x, T.cur.opts, 'APP.revAns') };
-APP.revKnow=function(){ const x=WMAP[S.today.cur.w];
-  document.getElementById('rv').innerHTML=`<div class="trans"><div><b>${esc(x.w)}</b>＝${esc(x.m)}</div><div style="margin-top:4px">${esc(x.sj)}</div></div>
-  <div class="prompt" style="margin-top:10px">自分の訳と合ってた？</div>
-  <div class="links"><button onclick="APP.revSelf(1)">○ 合ってた</button><button onclick="APP.revSelf(0)">× ちがってた</button></div>` };
-APP.revSelf=function(ok){ const T=S.today, x=WMAP[T.cur.w]; const rv=document.getElementById('rv'); if(rv) rv.innerHTML='';
-  revRecord(x,!!ok);
-  feedback(x,!!ok,-1,[], T.ri+1<T.review.length?'次へ':'新しい単語へ', 'APP.revNext') };
-function revRecord(x,ok){ const T=S.today;
-  const l=S.learned[x.w]; if(l){ l.seen=(l.seen||0)+1; if(ok){ l.miss=Math.max(0,(l.miss||0)-0.5) } else { l.miss=(l.miss||0)+1 } }
-  if(ok) T.rRight++; else T.rWrong.push(x.w);
-  logA(x.w,ok,'r'); save() }
-APP.revAns=function(k){
-  const T=S.today; const x=WMAP[T.cur.w]; const ok=T.cur.opts[k]===x.m;
-  revRecord(x,ok);
-  feedback(x,ok,k,T.cur.opts, T.ri+1<T.review.length?'次へ':'新しい単語へ', 'APP.revNext');
-};
-APP.revNext=function(){ const T=S.today; T.ri++; if(T.ri>=T.review.length){ T.phase=(T.phrev||[]).length?'phrase':'check'; save(); return reviewDone() } save(); go() };
-function reviewDone(){
-  const T=S.today;
-  render(`<header><h1>① 復習おわり</h1></header>
-  <div class="card"><div class="verdict">${T.rRight} / ${T.review.length} 問 正解</div>
-  ${T.rWrong.length?`<div class="muted">まちがえた語は、次の日以降に出やすくなります。</div><ul class="list">${T.rWrong.map(w=>`<li>${spk(w,'sm')} <b>${esc(w)}</b> ${esc(WMAP[w].m)}</li>`).join('')}</ul>`:'<div>全問正解！すばらしい。</div>'}
-  <button class="primary big" onclick="APP.go()">${T.phase==='phrase'?'熟語・構文の復習へ':'② 新しい単語へ'}</button></div>`)
-}
-/* --- 熟語・構文の復習 --- */
-function phraseQ(){
-  const T=S.today; const w=(T.phrev||[])[T.pi]; const x=WMAP[w];
-  if(!x||!x.ph){ T.pi++; if(T.pi>=(T.phrev||[]).length){ T.phase='check' } save(); return go() }
-  render(`<header><button class="ghost" onclick="APP.pause()">⏸</button><h1>熟語・構文の復習</h1><span class="muted">${T.pi+1} / ${T.phrev.length}</span></header>
-  <div class="card"><div class="row" style="align-items:flex-start">${spk(plain(x.s))}<div class="sent">${markedPh(x.s,x.ph,false)}</div></div>
-  <div class="prompt">色の部分の意味、わかる？ 頭の中で答えてから「答えを見る」を押そう。</div>
-  <div id="phr"><button class="primary big" onclick="APP.phShow()">答えを見る</button></div></div>`)
-}
-APP.phShow=function(){ const T=S.today, x=WMAP[T.phrev[T.pi]];
-  document.getElementById('phr').innerHTML=`<div class="phbox">${phMeaning(x)}<div class="trans" style="margin-top:8px">${esc(x.sj)}</div></div>
-  <div class="links" style="margin-top:12px"><button onclick="APP.phRes(1)">覚えてた</button><button onclick="APP.phRes(0)">忘れてた</button></div>` };
-APP.phRes=function(ok){ const T=S.today, w=T.phrev[T.pi], p=S.phr[w];
-  if(p){ if(ok){ p.ok=(p.ok||0)+1; if(p.ok>=2) p.done=1 } else { p.ok=0; p.miss=(p.miss||0)+1 } p.d=today() }
-  logA(w,ok,'p'); T.pi++;
-  if(T.pi>=T.phrev.length){ T.phase='check'; save(); return render(`<header><h1>熟語・構文の復習おわり</h1></header><div class="card"><div>「覚えてた」が2回続いた熟語は卒業です。</div><button class="primary big" onclick="APP.go()">② 新しい単語へ</button></div>`) }
-  save(); go() };
+APP.phPlay=function(){ const q=S.today.phq; speakSeq(q.opts.map((w,k)=>({t:['One.','Two.'][k]+' '+w}))) };
+function phNextBtn(){ const T=S.today; return prevLetters().length ? `<button class="primary big" onclick="APP.ph2()">もう1問（前に習った音）</button>` : `<button class="primary big" onclick="APP.toStory()">お話を読む</button>` }
+APP.phAns=function(k){ const T=S.today, q=T.phq; const ok=q.opts[k]===q.ans;
+  document.querySelectorAll('.pics .pic').forEach((b,j)=>{ b.disabled=true; if(q.opts[j]===q.ans) b.classList.add('ok'); else if(j===k) b.classList.add('ng') });
+  q.opts.forEach((w,j)=>{ const e=document.getElementById('sp'+j); if(e) e.innerHTML=hiFirst(w) });
+  speak(q.opts[k]); logA('ph:'+SMAP[T.sid].ph[0],ok,'p');
+  const fb=document.createElement('div'); fb.innerHTML=`<div class="card"><div class="verdict ${ok?'ok':'ng'}">${ok?'○ そのとおり！':'△ おしい！'}</div>
+  <div><span class="fl">${esc(q.ans[0])}</span> の音で始まるのは <b>${hiFirst(q.ans)}</b> だよ。${spk(q.ans,'sm')}</div>${phNextBtn()}</div>`;
+  app.appendChild(fb); fb.scrollIntoView({behavior:'smooth'}) };
+function prevLetters(){ const T=S.today; return STORIES.filter(s=>S.done[s.id]&&s.id!==T.sid).map(s=>s.ph) }
+APP.ph2=function(){ const T=S.today; T.phStep=2; T.ph2=null; save(); go() };
+function phonics2(){ const T=S.today, cur=SMAP[T.sid].ph, prev=prevLetters();
+  if(!prev.length) return APP.toStory();
+  if(!T.ph2){ const ph=rnd(prev); const pool=[...ph[2],ph[4]].filter(([w])=>w!=='dad'); const [w,e]=rnd(pool);
+    const letters=[...new Set([ph[0],cur[0],...shuffle(prev.map(p=>p[0]))])].slice(0,3);
+    T.ph2={w,e,ans:ph[0],opts:shuffle(letters)}; save() }
+  const q=T.ph2;
+  render(`<header><button class="ghost" onclick="APP.pause()">⏸</button><h1>音のれんしゅう（ふくしゅう）</h1></header>
+  <div class="card clear"><div style="font-weight:700">聞いて、どの文字の音で始まるか選ぼう</div>
+  <div class="scene">${sceneFit(q.e,80,200)}</div><button class="primary" onclick="APP.ph2Play()">🔊 もう一度聞く</button>
+  <div class="letters">${q.opts.map((L,k)=>`<button class="lt" onclick="APP.ph2Ans(${k})">${esc(L)}</button>`).join('')}</div></div>`);
+  setTimeout(()=>speak(q.w),300) }
+APP.ph2Play=()=>speak(S.today.ph2.w);
+APP.ph2Ans=function(k){ const T=S.today, q=T.ph2; const ok=q.opts[k]===q.ans;
+  document.querySelectorAll('.letters .lt').forEach((b,j)=>{ b.disabled=true; if(q.opts[j]===q.ans) b.classList.add('ok'); else if(j===k) b.classList.add('ng') });
+  logA('ph:'+q.ans,ok,'p'); speak(q.w);
+  const fb=document.createElement('div'); fb.innerHTML=`<div class="card"><div class="verdict ${ok?'ok':'ng'}">${ok?'○ そのとおり！':'△ おしい！'}</div>
+  <div class="qword">${spk(q.w)}${hiFirst(q.w)}</div><div class="muted" style="text-align:center"><span class="fl">${esc(q.ans)}</span> の音で始まるよ。</div><button class="primary big" onclick="APP.toStory()">お話を読む</button></div>`;
+  app.appendChild(fb); fb.scrollIntoView({behavior:'smooth'}) };
+APP.toStory=function(){ const T=S.today; T.phase='story'; T.page=0; T.phStep=0; save(); go() };
 
-/* --- 新しい単語：知ってる語を外す --- */
-function checkView(){
-  const T=S.today;
-  if(!T.newList.length){ T.phase='done'; save(); return finishDay() }
-  return APP.startNew();  // 2026-12-03：「知ってる」チェックはなし。いきなり問題へ
-  const items=T.newList.map(w=>`<div class="checkitem ${isKnown(w)?'known':''}" id="ck-${w}">${spk(w,'sm')}<span class="cw">${esc(w)}</span><button class="tg" onclick="APP.tk('${w}')">${isKnown(w)?'知ってる ✓':'知ってる？'}</button></div>`).join('');
-  render(`<header><h1>② 新しい単語 ${T.newList.filter(w=>!isKnown(w)).length} 語</h1></header>
-  <div class="card">意味がすぐ言える単語だけ「知ってる」を押してね。その語は外して、次の単語と入れかえます。自信がなければ押さずにクイズへ。</div>
-  <div class="check">${items}</div>
-  <button class="primary big" onclick="APP.startNew()">クイズを始める</button>`)
+/* --- お話を読む：①自分で読んでみる（わからないことばは押すと聞ける）→ ②お手本を聞く → ③まねして音読（録音はやりたいときだけ） --- */
+function storyView(opt){ opt=opt||{}; const T=S.today||{}; const st=SMAP[opt.sid||T.sid]; const pg=opt.sid?(APP._rp||0):T.page; const p=st.pages[pg];
+  const last=pg===st.pages.length-1; const step=APP._pstep||0;
+  const toks=p[1].split(/(\s+)/).map(t=>{ if(/^\s+$/.test(t)) return ' '; const core=t.replace(/^[^A-Za-z']+|[^A-Za-z']+$/g,''); return core?`<span class="tok" data-say="${esc(core)}">${esc(t)}</span>`:esc(t) }).join('');
+  const steps=`<div class="steps"><span class="${step===0?'on':'ok'}">① 自分で読む</span><span class="${step===0?'':'ok'}">② お手本を聞く</span><span class="${step>=1?'on':''}">③ まねして読む</span></div>`;
+  const nextBtn = last?(opt.sid?`<button class="primary big" style="flex:2" onclick="APP.home()">おしまい</button>`:`<button class="primary big" style="flex:2" onclick="APP.storyEnd()">おしまい！ → ことばクイズ</button>`):`<button class="primary big" style="flex:2" onclick="APP.page(1)">つぎ ▶</button>`;
+  render(`<header><button class="ghost" onclick="${opt.sid?'APP.home()':'APP.pause()'}">${opt.sid?'← もどる':'⏸'}</button><h1>${esc(st.title)}</h1><span class="muted">${pg+1} / ${st.pages.length}</span></header>
+  <div class="card book"><div class="scene">${sceneFit(p[0],84,300)}</div>
+  <div class="line">${toks}</div>${steps}
+  ${step===0?`<div class="prompt" style="text-align:center">まず、自分で読んでみよう。読み方がわからないことばは、押すと聞けるよ。</div>
+    <button class="primary big" onclick="APP.model()">🔊 お手本を聞く</button>`
+  :`<div class="prompt" style="text-align:center">お手本をまねして、声に出して読もう。</div>
+    <div class="row" style="justify-content:center;gap:8px;flex-wrap:wrap"><button onclick="APP.readPage()">🔊 もう一度</button><button onclick="APP.readPage(true)">🐢 ゆっくり</button><button class="ghost" onclick="APP.hint()">🇯🇵 ヒント</button></div>
+    <div class="rec" id="rec"><button class="ghost" onclick="APP.recStart()">🎤 録音してみる（やりたいときだけ）</button></div>`}
+  <div id="hint" class="trans" style="display:none">${esc(p[2])}</div></div>
+  <div class="row" style="gap:10px">${pg>0?`<button class="big" style="flex:1" onclick="APP.page(-1)">◀ まえ</button>`:''}${step>=1?nextBtn:''}</div>`);
+  APP._curText=p[1]; APP._rsid=opt.sid||null;
 }
-APP.tk=function(w){
-  const T=S.today;
-  if(isKnown(w)) delete S.known[w];
-  else { S.known[w]=1; const add=nextNew(1,new Set(T.newList)); if(add.length) T.newList.push(add[0]) }  // 知ってる語のかわりに次の語を足す
-  save(); checkView();
-};
-APP.startNew=function(){ const T=S.today; T.newList=T.newList.filter(w=>!isKnown(w)); if(!T.newList.length){ T.phase='done'; save(); return finishDay() } T.todo=shuffle(T.newList); T.round=1; T.ni=0; T.wrong=[]; T.phase='new'; save(); go() };
+APP.model=function(){ APP._pstep=1; storyView(APP._rsid?{sid:APP._rsid}:{}); setTimeout(()=>speak(APP._curText),200) };
+APP.readPage=slow=>speak(APP._curText,slow);
+APP.hint=()=>{ const h=$('#hint'); if(h) h.style.display=h.style.display==='none'?'block':'none' };
+APP.page=function(d){ recStop(true); APP._pstep=0; if(APP._rsid){ APP._rp=(APP._rp||0)+d; return storyView({sid:APP._rsid}) } const T=S.today; T.page=Math.max(0,T.page+d); save(); go() };
+APP.reread=function(id){ APP._rp=0; APP._pstep=0; storyView({sid:id}) };
+APP.storyEnd=function(){ recStop(true); APP._pstep=0; const T=S.today, st=SMAP[T.sid]; T.phase='quiz'; T.todo=shuffle(st.words.map(w=>w[0])); T.round=1; T.ni=0; T.wrong=[]; save(); go() };
 
-/* --- 新しい単語：全部正解するまで周回 --- */
-function newQ(){
-  const T=S.today; const w=T.todo[T.ni]; const x=WMAP[w];
-  if(!T.cur||T.cur.w!==w||T.cur.k!==T.round+'-'+T.ni){
-    const used=new Set(T.used[w]||[]);
-    T.cur={w, k:T.round+'-'+T.ni, opts:shuffle([x.m,...distractors(x,T.round,used)]), guess:false}; save() }
-  if(T.cur.guess) return qView(`② 勘で答えて｜${T.round} 周目`, `${T.ni+1} / ${T.todo.length}`, x, T.cur.opts, 'APP.newAns', dotsHtml(),
-     {prompt:'わからなくてOK。勘で1つ選んでね。<br>（勘で当たっても、この単語はクリアにならず、次の周でもう一度出ます）'});
-  qView(`② 新しい単語｜${T.round} 周目`, `${T.ni+1} / ${T.todo.length}`, x, T.cur.opts, 'APP.newAns', dotsHtml(),
-     {prompt:'下線のことばの意味を選ぼう。わからなければ「わからない」を押してね。', unk:'APP.newUnk'});
-}
-function dotsHtml(){ const T=S.today; const left=new Set(T.todo.slice(T.ni)); return `<div class="dots">${T.newList.map(w=>`<i class="${left.has(w)?'':'ok'}"></i>`).join('')}</div>` }
-APP.newUnk=function(){ const T=S.today; T.cur.guess=true; save(); go() };
-APP.newAns=function(k){
-  const T=S.today; const x=WMAP[T.cur.w]; const hit=T.cur.opts[k]===x.m; const guess=!!T.cur.guess; const ok=hit&&!guess;
-  T.used[x.w]=(T.used[x.w]||[]).concat(T.cur.opts.filter(o=>o!==x.m));
-  if(!ok) T.wrong.push(x.w);
-  logA(x.w,ok,'n'); save();
-  const last=T.ni+1>=T.todo.length;
-  feedback(x,ok,k,T.cur.opts, last?(T.wrong.length?'次の周へ':'クリア！'):'次へ', 'APP.newNext', Math.min(T.round||1,3), guess?(hit?'△ 勘が当たった！（次の周でもう一度）':'× ざんねん（次の周でもう一度）'):'');
+/* --- 録音（やりたいときだけ。声は端末の中だけで、保存しない） --- */
+let REC=null, RECURL=null;
+APP.recStart=async function(){
+  const box=$('#rec');
+  if(!(navigator.mediaDevices&&navigator.mediaDevices.getUserMedia&&window.MediaRecorder)){ toast('この端末では録音できません'); return }
+  try{
+    const stream=await navigator.mediaDevices.getUserMedia({audio:true});
+    const chunks=[]; const mr=new MediaRecorder(stream); REC={mr,stream};
+    mr.ondataavailable=e=>{ if(e.data&&e.data.size) chunks.push(e.data) };
+    mr.onstop=()=>{ stream.getTracks().forEach(t=>t.stop()); if(REC&&REC.cancel){ REC=null; return }
+      if(RECURL) URL.revokeObjectURL(RECURL); RECURL=URL.createObjectURL(new Blob(chunks,{type:mr.mimeType||'audio/webm'})); REC=null;
+      const t=today(); S.days[t]=Object.assign(S.days[t]||{}, {rec:((S.days[t]||{}).rec||0)+1}); save();
+      const b=$('#rec'); if(b) b.innerHTML=`<div class="muted">録音できたよ。聞きくらべてみよう。</div><div class="row" style="justify-content:center;gap:8px;flex-wrap:wrap"><button onclick="APP.recPlay()">▶ 自分の声</button><button onclick="APP.readPage()">🔊 お手本</button><button class="ghost" onclick="APP.recStart()">🎤 もう一度</button></div>` };
+    mr.start(); setTimeout(()=>{ if(REC&&REC.mr===mr&&mr.state==='recording') mr.stop() },15000);
+    if(box) box.innerHTML=`<button class="recing" onclick="APP.recEnd()">⏺ 録音中… 読み終わったら押す</button>`;
+  }catch(e){ toast('マイクが使えませんでした（録音しなくても大丈夫だよ）') }
 };
-APP.newNext=function(){
-  const T=S.today; T.ni++;
-  if(T.ni<T.todo.length){ save(); return go() }
-  // 1周終わり
-  const mistakes=T.wrong.slice();
-  for(const w of T.newList){ if(!mistakes.includes(w) && T.todo.includes(w)){ /* 今周で正解 */ } }
-  if(T.round===1) T.firstWrong=mistakes.slice();
-  if(!mistakes.length){ T.phase='done'; save(); return finishDay() }
-  T.todo=shuffle(mistakes); T.wrong=[]; T.ni=0; T.round++; save();
-  render(`<header><h1>${T.round-1} 周目おわり</h1></header>
-  <div class="card"><div class="verdict">のこり ${mistakes.length} 語</div>
-  <div class="muted">まちがえた語と「わからない」を押した語だけ、もう一度。選択肢は前より似た意味の単語に変わるよ。</div>
-  <ul class="list">${mistakes.map(w=>`<li>${spk(w,'sm')} <b>${esc(w)}</b></li>`).join('')}</ul>
-  <button class="primary big" onclick="APP.go()">${T.round} 周目へ</button></div>`)
-};
-function finishDay(){
-  const T=S.today, t=today();
-  const fresh=T.newList||[];
-  for(const w of fresh){ if(!S.learned[w]) S.learned[w]={d:t, miss:0, seen:0}; const l=S.learned[w]; l.miss=(l.miss||0)+ (T.round>1 && (T.firstWrong||[]).includes(w)?1:0) }
-  const day=S.days[t]=Object.assign(S.days[t]||{}, {cleared:true, newN:((S.days[t]||{}).newN||0)+fresh.length});
-  let gained=0;
-  if(!day.pts){ const n=streakBefore(t)+1; gained=ptsFor(n); day.pts=gained; day.streak=n; S.pts+=gained }
-  T.phase='done'; save();
-  const ev=checkEvolution();
-  if(ev) return evolveView(ev, ()=>doneView(gained, fresh));
-  doneView(gained, fresh);
-}
-function doneView(gained, fresh){
-  const t=today(), d=S.days[t]||{};
-  const n=d.streak||streakNow();
-  render(`<header><h1>英検5級 単語</h1><button class="ghost" onclick="APP.menu()">記録</button></header>
-  <div class="card clear"><div class="em">🎉</div><div class="hello">今日はクリア！</div>
-  ${gained?`<div class="verdict ok">+${gained} pt</div>`:''}
-  <div class="muted">${n} 日つづけています ／ 合計 ${S.pts} pt</div>
-  ${fresh&&fresh.length?`<div style="margin-top:8px">今日覚えたことば：${fresh.length} 語</div>`:''}</div>
-  ${partnerHtml()}
-  ${ladderHtml()}
-  <div class="card"><div style="font-weight:700">もう少しやる？</div>
-  <div class="links"><button onclick="APP.more()">新しい単語をあと${DAILY}語</button><button ${reviewPool().length?'':'disabled'} onclick="APP.moreReview()">復習を${REVIEW_N}問</button></div></div>
-  ${statsHtml()}`)
-}
-function ladderHtml(){
-  const n=streakNow(); const base=Math.floor(Math.max(0,n-1)/14)*14; const tcl=(S.days[today()]||{}).cleared;
-  let cells='';
-  for(let i=1;i<=14;i++){ const k=base+i; cells+=`<div class="${k%7===0?'bonus':''} ${k<=n?'done':''} ${k===(tcl?n:n+1)?'today':''}">${k}日目<b>${ptsFor(k)}</b></div>` }
-  const nb=7-(n%7||7)+ (n%7===0?7:0);
-  return `<div class="card"><div style="font-weight:700">つづけるポイント</div><div class="muted">1・2日目 1pt、3日目から 2pt。7日ごとのボーナス日は 5pt→6pt→7pt…と増える。1日休むと1日目にもどる（ためたポイントは消えない）。</div><div class="ladder">${cells}</div></div>`
-}
-APP.more=function(){ APP.begin(S.today?S.today.mood:'genki', DAILY, false) };
-APP.moreReview=function(){ const t=today(); S.today={date:t,mood:'extra',n:0,phase:'review',review:pickReview(REVIEW_N),phrev:pickPh(PH_N),pi:0,ri:0,rRight:0,rWrong:[],newList:[],todo:[],round:0,used:{}}; save(); go() };
+APP.recEnd=function(){ if(REC&&REC.mr.state==='recording') REC.mr.stop() };
+function recStop(cancel){ if(REC){ REC.cancel=!!cancel; try{ REC.mr.state==='recording'&&REC.mr.stop() }catch(e){} } }
+APP.recPlay=function(){ if(!RECURL) return; try{ new Audio(RECURL).play() }catch(e){ toast('再生できませんでした') } };
 
-/* ===== 問題と答えの画面 ===== */
-function qView(title, prog, x, opts, fn, extra, o){
-  o=o||{};
-  render(`<header><button class="ghost" onclick="APP.pause()">⏸</button><h1>${esc(title)}</h1><span class="muted">${esc(prog)}</span></header>
-  ${extra||''}
-  <div class="card">
-    <div class="row" style="align-items:flex-start">${spk(plain(x.s))}<div class="sent">${marked(x.s)}</div></div>
-    <div class="prompt">${o.prompt||'下線のことばの意味を推測しよう。わからなくても、勘で1つ選んでね。'}</div>
-    <div class="opts">${opts.map((op,k)=>`<button onclick="${fn}(${k})">${esc(op)}</button>`).join('')}${o.unk?`<button class="unk" onclick="${o.unk}()">わからない</button>`:''}</div>
-  </div>`)
+/* --- 絵を選ぶクイズ（新しいことば・ふくしゅう共通） --- */
+function picOpts(w){ const x=WMAP[w]; const out=[x], es=new Set([x.e]); for(const y of shuffle(WORDS)){ if(out.length>=4) break; if(y.w===w||es.has(y.e)||y.m===x.m) continue; out.push(y); es.add(y.e) } return shuffle(out).map(y=>y.w) }
+function qScreen(title,prog,w,cur,fn,extra){
+  const x=WMAP[w]; const ss=sentenceOf(w);
+  render(`<header><button class="ghost" onclick="APP.pause()">⏸</button><h1>${esc(title)}</h1><span class="muted">${esc(prog)}</span></header>${extra||''}
+  <div class="card"><div class="qword">${spk(w)}<span>${esc(w)}</span></div>
+  ${ss?`<div class="ctx">${spk(ss.p[1],'sm')}<span>${esc(ss.p[1])}</span></div>`:''}
+  <div class="prompt">${cur.guess?'ヒント：<b>'+esc(x.m)+'</b>　→ 合う絵を選んでね（ヒントを見たので、次の周でもう一度出ます）':'聞いて、合う絵を選ぼう。'}</div>
+  <div class="pics">${cur.opts.map((o,k)=>`<button class="pic" onclick="${fn}(${k})"><span>${sceneFit(WMAP[o].e,56,130)}</span></button>`).join('')}</div>
+  ${cur.guess?'':`<button class="unk" onclick="APP.unk()">わからない（ヒントを見る）</button>`}</div>`);
+  setTimeout(()=>speak(w),250);
 }
-function feedback(x,ok,k,opts,label,fn,lv,vtext){
-  lv=lv||9;  // 1周目=1：意味と和訳だけ／2周目=2：＋英文・セットの形／3周目〜=3：＋仲間のことば／復習=9：全部＋熟語・セットの確認
-  document.querySelectorAll('.opts button').forEach((b,j)=>{ b.disabled=true; if(opts[j]===x.m) b.classList.add('ok'); else if(j===k) b.classList.add('ng') });
-  const say=x.w.replace(/～/g,'').trim();
+function fbCard(w,ok,k,cur,label,fn,vtext){
+  const x=WMAP[w]; const ss=sentenceOf(w);
+  document.querySelectorAll('.pics .pic').forEach((b,j)=>{ b.disabled=true; if(cur.opts[j]===w) b.classList.add('ok'); else if(j===k) b.classList.add('ng') });
+  const u=document.querySelector('.unk'); if(u) u.remove();
   const fb=document.createElement('div');
-  const sent = lv>=2 ? `<div class="trans"><div class="row" style="align-items:flex-start">${spk(plain(x.s),'sm')}<div class="sent" style="font-size:16px;margin:0">${lv>=9?markedPh(x.s,x.ph,true):marked(x.s)}</div></div><div style="margin-top:4px">${esc(x.sj)}</div></div>`
-                     : `<div class="trans">${esc(x.sj)}</div>`;
-  const setBox = (lv>=2 && x.st) ? `<div class="ety"><h3>セットで覚えよう</h3><div>${x.st.split('／').map(p=>{ const [a,b]=p.split('＝'); return `<div class="row" style="margin:3px 0">${b?spk(a.replace(/～/g,''),'sm'):''}<span><b>${esc(a)}</b>${b?' ＝ '+esc(b):''}</span></div>` }).join('')}</div></div>` : '';
-  const mates = WORDS.filter(y=>y.c===x.c && y.w!==x.w && (isLearned(y.w)||isKnown(y.w))).slice(0,4);
-  const pool = mates.length>=2 ? mates : WORDS.filter(y=>y.c===x.c && y.w!==x.w).slice(0,4);
-  const rel = lv>=3 && pool.length ? `<div class="rel"><h3>同じなかま（${esc(x.c)}）のことば</h3>${pool.map(y=>`<div class="relrow">${spk(y.w.replace(/～/g,''),'sm')}<span class="rw">${esc(y.w)}</span><span>${esc(y.m)}</span></div>`).join('')}</div>` : '';
-  fb.innerHTML=`<div class="card">
-    <div class="verdict ${ok?'ok':'ng'}">${vtext?esc(vtext):(ok?'○ 正解！':'× ざんねん')}</div>
-    <div class="word">${spk(say)}<span>${esc(x.w)}</span><span class="pos">${esc(x.p)}</span></div>
-    <div class="mean">${esc(x.m)}</div>
-    ${sent}
-    ${lv>=9?phBox(x):''}
-    ${setBox}
-    ${rel}
-    <button class="primary big" onclick="${fn}()">${esc(label)}</button>
-  </div>`;
+  fb.innerHTML=`<div class="card"><div class="verdict ${ok?'ok':'ng'}">${vtext||(ok?'○ 正解！':'× ざんねん')}</div>
+  <div class="word">${spk(w)}<span class="bigemo">${sceneFit(x.e,40,120)}</span><span>${esc(w)}</span></div><div class="mean">${esc(x.m)}</div>
+  ${ss?`<div class="trans"><div class="row" style="align-items:flex-start">${spk(ss.p[1],'sm')}<div><span class="scene sm">${sceneFit(ss.p[0],24,90)}</span> ${esc(ss.p[1])}<div class="muted">${esc(ss.p[2])}（${esc(ss.s.title)}）</div></div></div></div>`:''}
+  <button class="primary big" onclick="${fn}()">${esc(label)}</button></div>`;
   app.appendChild(fb); fb.scrollIntoView({behavior:'smooth',block:'start'});
-  speak(say);
 }
-APP.pause=function(){ save(); home() };
-function logA(w,ok,kind){ S.log.push([today(),w,ok?1:0,kind]); if(S.log.length>4000) S.log=S.log.slice(-4000) }
+APP.unk=function(){ const T=S.today; T.cur.guess=true; save(); go() };
 
-/* ===== 記録 ===== */
-/* --- ポイントをつかう --- */
+function quizQ(){ const T=S.today; const w=T.todo[T.ni];
+  if(!T.cur||T.cur.w!==w||T.cur.k!==T.round+'-'+T.ni){ T.cur={w,k:T.round+'-'+T.ni,opts:picOpts(w),guess:false}; save() }
+  const st=SMAP[T.sid]; const left=new Set(T.todo.slice(T.ni));
+  qScreen(`ことばクイズ｜${T.round} 周目`,`${T.ni+1} / ${T.todo.length}`,w,T.cur,'APP.qAns',`<div class="dots">${st.words.map(x=>`<i class="${left.has(x[0])?'':'ok'}"></i>`).join('')}</div>`) }
+APP.qAns=function(k){ const T=S.today, w=T.cur.w; const hit=T.cur.opts[k]===w, ok=hit&&!T.cur.guess;
+  if(!ok) T.wrong.push(w); logA(w,ok,'n'); save();
+  const last=T.ni+1>=T.todo.length;
+  fbCard(w,ok,k,T.cur, last?(T.wrong.length?'次の周へ':'クリア！'):'次へ','APP.qNext', T.cur.guess?(hit?'△ 正解！（ヒントを見たので次の周でもう一度）':'× ざんねん（次の周でもう一度）'):'');
+  speak(w) };
+APP.qNext=function(){ const T=S.today; T.ni++;
+  if(T.ni<T.todo.length){ save(); return go() }
+  if(T.round===1) T.firstWrong=T.wrong.slice();
+  if(!T.wrong.length) return finishDay();
+  T.todo=shuffle(T.wrong); T.wrong=[]; T.ni=0; T.round++; save();
+  render(`<header><h1>${T.round-1} 周目おわり</h1></header><div class="card"><div class="verdict">のこり ${T.todo.length} 語</div><div class="muted">まちがえたことばだけ、もう一度。</div>
+  <div class="minis">${T.todo.map(w=>`<span>${sceneFit(WMAP[w].e,20,50)} ${esc(w)}</span>`).join('')}</div><button class="primary big" onclick="APP.go()">${T.round} 周目へ</button></div>`) };
+
+function reviewQ(){ const T=S.today; const w=T.review[T.ri];
+  if(!w||!WMAP[w]){ T.phase='phonics'; save(); return go() }
+  if(!T.cur||T.cur.w!==w||T.cur.k!=='r'+T.ri){ T.cur={w,k:'r'+T.ri,opts:picOpts(w),guess:false}; save() }
+  qScreen('ふくしゅう',`${T.ri+1} / ${T.review.length}`,w,T.cur,'APP.rAns') }
+APP.rAns=function(k){ const T=S.today, w=T.cur.w; const hit=T.cur.opts[k]===w, ok=hit&&!T.cur.guess;
+  const l=S.learned[w]; if(l){ l.seen=(l.seen||0)+1; l.miss=ok?Math.max(0,(l.miss||0)-0.5):(l.miss||0)+1 } if(ok) T.rRight++;
+  logA(w,ok,'r'); save();
+  fbCard(w,ok,k,T.cur, T.ri+1<T.review.length?'次へ':'今日のお話へ','APP.rNext', T.cur.guess?(hit?'△ 正解！（また出やすくなります）':'× ざんねん'):'');
+  speak(w) };
+APP.rNext=function(){ const T=S.today; T.ri++; if(T.ri>=T.review.length){ T.phase='phonics'; save(); toast(`ふくしゅう ${T.rRight} / ${T.review.length} 正解`); return go() } save(); go() };
+
+function finishDay(){ const T=S.today, t=today(), st=SMAP[T.sid];
+  for(const [w] of st.words){ if(!S.learned[w]) S.learned[w]={d:t,miss:0,seen:0}; if((T.firstWrong||[]).includes(w)) S.learned[w].miss=(S.learned[w].miss||0)+1 }
+  S.done[st.id]=t;
+  const day=S.days[t]=Object.assign(S.days[t]||{}, {cleared:true}); day.stories=(day.stories||[]).concat(st.id);
+  let gained=0; if(!day.pts){ const n=streakBefore(t)+1; gained=ptsFor(n); day.pts=gained; day.streak=n; S.pts+=gained }
+  T.phase='done'; save();
+  const ev=checkEvolution(); if(ev) return evolveView(ev,()=>doneView(gained,st));
+  doneView(gained,st) }
+function doneView(gained,st){ const d=S.days[today()]||{}; const n=d.streak||streakNow(); const nx=nextStory();
+  render(`<header><h1>英検5級 えいごのお話</h1><button class="ghost" onclick="APP.menu()">記録</button></header>
+  <div class="card clear"><div class="em">🎉</div><div class="hello">今日はクリア！</div>${gained?`<div class="verdict ok">+${gained} pt</div>`:''}
+  <div class="muted">${n} 日つづけています ／ いま つかえるポイント ${S.pts} pt</div><button class="usepts" ${S.pts>0?'':'disabled'} onclick="APP.usePts()">ポイントをつかう</button>
+  ${st?`<div style="margin-top:8px">今日読んだお話：${esc(st.title)}</div>`:''}</div>
+  ${partnerHtml()}${ladderHtml()}
+  <div class="card"><div style="font-weight:700">もう少しやる？</div><div class="links">${st?`<button onclick="APP.reread('${st.id}')">お話をもう一度読む</button>`:''}${nx?`<button onclick="APP.begin(true)">つぎのお話も読む</button>`:''}</div></div>
+  ${shelfHtml()}`) }
+function ladderHtml(){ const n=streakNow(); const base=Math.floor(Math.max(0,n-1)/14)*14; const tcl=(S.days[today()]||{}).cleared; let c='';
+  for(let i=1;i<=14;i++){ const k=base+i; c+=`<div class="${k%7===0?'bonus':''} ${k<=n?'done':''} ${k===(tcl?n:n+1)?'today':''}">${k}日目<b>${ptsFor(k)}</b></div>` }
+  return `<div class="card"><div style="font-weight:700">つづけるポイント</div><div class="muted">1・2日目 1pt、3日目から 2pt。7日ごとのボーナス日は 5pt→6pt→7pt…と増える。1日休むと1日目にもどる（ためたポイントは消えない）。</div><div class="ladder">${c}</div></div>` }
+APP.pause=function(){ save(); home() };
+function logA(w,ok,kind){ S.log.push([today(),w,ok?1:0,kind]); if(S.log.length>3000) S.log=S.log.slice(-3000) }
+
+/* ===== ポイントをつかう ===== */
 APP.usePts=function(msg){
   render(`<header><button class="ghost" onclick="APP.home()">← もどる</button><h1>ポイントをつかう</h1></header>
-  <div class="card"><div class="hello">いくら引き出す？</div>
-  <div class="muted">いま ${S.pts} pt あります。</div>
+  <div class="card"><div class="hello">いくら引き出す？</div><div class="muted">いま ${S.pts} pt あります。</div>
   <div class="row" style="margin-top:10px"><input id="ptn" class="ptin" type="number" inputmode="numeric" min="1" max="${S.pts}" placeholder="0"><b style="font-size:20px">pt</b></div>
   ${msg?`<div class="verdict ng" style="font-size:15px;margin-top:6px">${esc(msg)}</div>`:''}
-  <div class="links" style="margin-top:12px"><button class="primary" onclick="APP.ptsOk()">引き出す</button><button onclick="APP.home()">やめる</button></div></div>
-  ${usedHtml()}`);
-  const i=document.getElementById('ptn'); if(i) i.focus();
-};
-APP.ptsOk=function(){
-  const v=(document.getElementById('ptn')||{}).value||'';
-  const n=Math.floor(Number(String(v).replace(/[^0-9]/g,'')));
-  if(!n||n<1) return APP.usePts('1以上の数を入れてね');
-  if(n>S.pts) return APP.usePts(`${S.pts} pt までしか引き出せないよ`);
-  render(`<header><h1>ポイントをつかう</h1></header>
-  <div class="card"><div class="hello">${n} pt 引き出します</div>
-  <div>のこりは ${S.pts} pt → <b>${S.pts-n} pt</b> になります。いい？</div>
-  <div class="links" style="margin-top:12px"><button class="primary" onclick="APP.ptsDo(${n})">引き出す</button><button onclick="APP.usePts()">もどる</button></div></div>`);
-};
-APP.ptsDo=function(n){
-  n=Math.floor(n); if(!(n>=1&&n<=S.pts)) return APP.usePts();
-  S.pts-=n; S.used=S.used||[]; S.used.push({d:today(),n,left:S.pts}); if(S.used.length>100) S.used=S.used.slice(-100); save();
-  render(`<header><h1>ポイントをつかう</h1></header>
-  <div class="card clear"><div class="em">🎁</div><div class="hello">${n} pt 引き出しました</div>
-  <div class="muted">のこり ${S.pts} pt</div>
-  <button class="primary big" onclick="APP.home()">もどる</button></div>`);
-};
+  <div class="links" style="margin-top:12px"><button class="primary" onclick="APP.ptsOk()">引き出す</button><button onclick="APP.home()">やめる</button></div></div>${usedHtml()}`);
+  const i=$('#ptn'); if(i) i.focus() };
+APP.ptsOk=function(){ const n=Math.floor(Number(String(($('#ptn')||{}).value||'').replace(/[^0-9]/g,'')));
+  if(!n||n<1) return APP.usePts('1以上の数を入れてね'); if(n>S.pts) return APP.usePts(`${S.pts} pt までしか引き出せないよ`);
+  render(`<header><h1>ポイントをつかう</h1></header><div class="card"><div class="hello">${n} pt 引き出します</div><div>のこりは ${S.pts} pt → <b>${S.pts-n} pt</b> になります。いい？</div>
+  <div class="links" style="margin-top:12px"><button class="primary" onclick="APP.ptsDo(${n})">引き出す</button><button onclick="APP.usePts()">もどる</button></div></div>`) };
+APP.ptsDo=function(n){ n=Math.floor(n); if(!(n>=1&&n<=S.pts)) return APP.usePts(); S.pts-=n; S.used=S.used||[]; S.used.push({d:today(),n,left:S.pts}); if(S.used.length>100) S.used=S.used.slice(-100); save();
+  render(`<header><h1>ポイントをつかう</h1></header><div class="card clear"><div class="em">🎁</div><div class="hello">${n} pt 引き出しました</div><div class="muted">のこり ${S.pts} pt</div><button class="primary big" onclick="APP.home()">もどる</button></div>`) };
 function usedHtml(){ const u=(S.used||[]).slice(-5).reverse(); if(!u.length) return '';
   return `<div class="card"><div style="font-weight:700">これまでに使ったポイント</div><ul class="list">${u.map(x=>`<li>${esc(x.d.slice(5).replace('-','/'))}　${x.n} pt（のこり ${x.left} pt）</li>`).join('')}</ul></div>` }
-APP.menu=function(){
-  render(`<header><button class="ghost" onclick="APP.home()">← もどる</button><h1>記録</h1></header>
-  ${statsHtml()}
-  ${ladderHtml()}
-  <div class="card"><div style="font-weight:700">記録を作る</div><div class="muted">コピーしてLINEなどで送ってね。</div>
-  <textarea id="rec" readonly>${esc(recordText())}</textarea><button class="primary" onclick="APP.copy()">コピー</button></div>
-  <div class="card"><div class="muted">バージョン：${esc(APP_VER)}</div></div>
-  <div class="card"><div style="font-weight:700">読み上げの確認</div><div class="muted" id="vinfo">音声を調べています…</div>
-  <div class="links"><button onclick="APP.vtest(false)">🔊 テスト（英語の声）</button><button onclick="APP.vtest(true)">🔊 テスト（声を指定しない）</button></div></div>
-  <div class="card"><div style="font-weight:700">別の端末に記録を移す</div><div class="muted">送った文章をそのまま貼って「読み込む」（EK5W: の部分だけ読み取ります）。</div>
-  <textarea id="imp" placeholder="ここに貼る"></textarea><button onclick="APP.imp()">読み込む</button></div>`);
-  voiceInfo(); setTimeout(voiceInfo,800);
-};
-function recordText(){
-  const L=[]; L.push('【英検5級 単語の記録】'+today());
-  L.push('直近7日の取り組み：'+days7()+'日／つづけて：'+streakNow()+'日／ポイント：'+S.pts+'pt');
-  const uu=(S.used||[]).slice(-5); if(uu.length) L.push('使ったポイント：'+uu.map(x=>x.d.slice(5)+' '+x.n+'pt').join('、'));
-  L.push('覚えた：'+Object.keys(S.learned).length+'語／知ってる：'+Object.keys(S.known).length+'語');
-  L.push('相棒：'+(monName()||'まだたまご')+'（'+EVO_NAME[stageOf(learnedCount())-1]+'）');
-  const last=[]; for(let i=6;i>=0;i--){ const d=addDays(today(),-i), x=S.days[d]; last.push(d.slice(5)+' '+(x?(x.cleared?'クリア':'途中')+(x.mood==='tired'?'(疲)':'')+(x.newN!=null?' 新'+x.newN:''):'－')) }
-  L.push('7日間：'+last.join(' / '));
-  const hard=Object.entries(S.learned).filter(([w,l])=>l.miss>0).sort((a,b)=>b[1].miss-a[1].miss).slice(0,12).map(([w])=>w);
-  L.push('まちがえやすい単語：'+(hard.join(', ')||'なし'));
-  const ph=Object.entries(S.phr||{}).filter(([w,p])=>!p.done&&WMAP[w]&&WMAP[w].ph).map(([w])=>WMAP[w].ph.k);
-  L.push('復習中の熟語・構文：'+(ph.length?ph.length+'個（'+ph.slice(0,8).join(' / ')+'）':'なし'));
-  L.push(''); L.push('記録の控え：EK5W:'+btoa(unescape(encodeURIComponent(JSON.stringify(Object.assign({},S,{log:S.log.slice(-800)}))))));
-  return L.join('\n');
-}
-APP.vtest=function(noVoice){ speakDevice('Hello! This is a test.',false,{noVoice}) };
-function voiceInfo(){
-  const el=document.getElementById('vinfo'); if(!el) return;
-  if(!('speechSynthesis' in window)){ el.textContent='このブラウザは読み上げに対応していません。'; return }
-  const vs=speechSynthesis.getVoices(); const en=vs.filter(v=>/^en/i.test(v.lang));
-  const v=pickVoice();
-  el.textContent=`音声の数：${vs.length}（英語 ${en.length}）／使う声：${v?v.name+'（'+v.lang+'）':'なし'}${TTS?'／Claudeの読み上げ：あり':''}`;
-}
-APP.copy=function(){ const t=$('#rec'); t.select(); try{ navigator.clipboard.writeText(t.value).then(()=>toast('コピーしました'),()=>{ document.execCommand('copy'); toast('コピーしました') }) }catch(e){ document.execCommand('copy'); toast('コピーしました') } };
-APP.imp=function(){ const m=$('#imp').value.match(/EK5W:([A-Za-z0-9+\/=]+)/); if(!m){ toast('EK5W: で始まる記録が見つかりません'); return } try{ S=Object.assign(blank(), JSON.parse(decodeURIComponent(escape(atob(m[1]))))); save(); toast('記録を読み込みました'); home() }catch(e){ toast('読み込めませんでした') } };
 
-window.__dbg=()=>({S,WMAP});
+/* ===== 記録 ===== */
+APP.menu=function(){
+  render(`<header><button class="ghost" onclick="APP.home()">← もどる</button><h1>記録</h1></header>${statsHtml()}${ladderHtml()}
+  <div class="card"><div style="font-weight:700">登場人物</div>${CAST.map(c=>`<div class="relrow"><span>${sceneFit(c[1],30,60)}</span><b>${esc(c[0])}</b><span class="muted">${esc(c[2])}</span></div>`).join('')}</div>
+  <div class="card"><div style="font-weight:700">記録を作る</div><div class="muted">コピーしてLINEなどで送ってね。</div><textarea id="rec" readonly>${esc(recordText())}</textarea><button class="primary" onclick="APP.copy()">コピー</button></div>
+  <div class="card"><div class="muted">バージョン：${esc(APP_VER)}</div><div class="muted" style="margin-top:6px">お話と登場人物はこのアプリのオリジナルです（Oxford Reading Tree の進め方を参考にしています）。英検®は公益財団法人 日本英語検定協会の登録商標です。このアプリは協会の承認を受けたものではありません。</div></div>
+  <div class="card"><div style="font-weight:700">読み上げの確認</div><div class="muted" id="vinfo">音声を調べています…</div><div class="links"><button onclick="APP.vtest(false)">🔊 テスト（英語の声）</button><button onclick="APP.vtest(true)">🔊 テスト（声を指定しない）</button></div></div>
+  <div class="card"><div style="font-weight:700">別の端末に記録を移す</div><div class="muted">送った文章をそのまま貼って「読み込む」（EK5S: の部分だけ読み取ります）。</div><textarea id="imp" placeholder="ここに貼る"></textarea><button onclick="APP.imp()">読み込む</button></div>`);
+  voiceInfo(); setTimeout(voiceInfo,800) };
+function recordText(){ const L=[]; L.push('【英検5級 えいごのお話の記録】'+today());
+  L.push('直近7日の取り組み：'+days7()+'日／つづけて：'+streakNow()+'日／いま つかえるポイント：'+S.pts+'pt（これまでにためた '+earned()+'pt）');
+  const uu=(S.used||[]).slice(-5); if(uu.length) L.push('使ったポイント：'+uu.map(x=>x.d.slice(5)+' '+x.n+'pt').join('、'));
+  L.push('読んだお話：'+Object.keys(S.done).length+'話（'+STORIES.filter(s=>S.done[s.id]).map(s=>s.title).join(' / ')+'）');
+  L.push('覚えたことば：'+learnedCount()+'語／相棒：'+(monName()||'まだたまご')+'（'+EVO_NAME[stageOf(learnedCount())-1]+'）');
+  const last=[]; for(let i=6;i>=0;i--){ const d=addDays(today(),-i), x=S.days[d]; last.push(d.slice(5)+' '+(x?(x.cleared?'クリア':'途中')+(x.rec?'・音読🎤':''):'－')) } L.push('7日間：'+last.join(' / '));
+  const hard=Object.entries(S.learned).filter(([w,l])=>l.miss>0&&WMAP[w]).sort((a,b)=>b[1].miss-a[1].miss).slice(0,10).map(([w])=>w); L.push('まちがえやすいことば：'+(hard.join(', ')||'なし'));
+  L.push(''); L.push('記録の控え：EK5S:'+btoa(unescape(encodeURIComponent(JSON.stringify(Object.assign({},S,{log:S.log.slice(-600)}))))));
+  return L.join('\n') }
+APP.vtest=function(noVoice){ speakSeqDevice([{t:'Hello! This is a test.'}],false,{noVoice}) };
+function voiceInfo(){ const el=$('#vinfo'); if(!el) return; if(!('speechSynthesis' in window)){ el.textContent='このブラウザは読み上げに対応していません。'; return }
+  const vs=speechSynthesis.getVoices(); const v=pickVoice(); el.textContent=`音声の数：${vs.length}（英語 ${vs.filter(v=>/^en/i.test(v.lang)).length}）／使う声：${v?v.name+'（'+v.lang+'）':'なし'}${TTS?'／Claudeの読み上げ：あり':''}` }
+APP.copy=function(){ const t=$('#rec'); t.select(); try{ navigator.clipboard.writeText(t.value).then(()=>toast('コピーしました'),()=>{ document.execCommand('copy'); toast('コピーしました') }) }catch(e){ document.execCommand('copy'); toast('コピーしました') } };
+APP.imp=function(){ const m=$('#imp').value.match(/EK5S:([A-Za-z0-9+\/=]+)/); if(!m){ toast('EK5S: で始まる記録が見つかりません'); return } try{ S=Object.assign(blank(), JSON.parse(decodeURIComponent(escape(atob(m[1]))))); save(); toast('記録を読み込みました'); home() }catch(e){ toast('読み込めませんでした') } };
+
+window.__dbg=()=>({S,WMAP,SMAP});
 home();
 
 }

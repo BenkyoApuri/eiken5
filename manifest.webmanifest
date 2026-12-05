@@ -1,12 +1,12 @@
 {
- "name": "英検5級 単語",
+ "name": "英検5級 えいごのお話",
  "short_name": "英検5級",
  "start_url": "./",
  "scope": "./",
  "display": "standalone",
  "orientation": "portrait",
  "background_color": "#f7f6f2",
- "theme_color": "#9db89a",
+ "theme_color": "#5f8f6b",
  "lang": "ja",
  "icons": [
   {
