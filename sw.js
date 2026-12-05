@@ -1,7 +1,7 @@
 // 英検5級 単語 — オフライン用
 // 問題を追加したら VERSION を変える。携帯はこの小さなファイルだけを確認し、
 // 変わっていたときだけアプリ本体を取り込み直す。
-const VERSION = 'eiken5-story-10-20261205j';
+const VERSION = 'eiken5-story-10-20261205k';
 const FILES = ['./', './index.html', './manifest.webmanifest', './icon-192.png', './icon-512.png'];
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(VERSION).then(c => c.addAll(FILES.map(u => new Request(u, {cache: 'reload'})))).then(() => self.skipWaiting()));

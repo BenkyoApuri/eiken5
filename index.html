@@ -137,6 +137,13 @@ button.primary{background:#5f8f6b;border-color:#5f8f6b}
 .steps span.on{background:var(--accent);color:#fff;font-weight:700}.steps span.ok{background:#dcebd9;color:#3d6b45}
 .rec{text-align:center;margin-top:8px}
 .recing{background:#fbeceb;border-color:var(--bad);color:var(--bad);font-weight:700;width:100%}
+.boost{display:inline-block;background:#fff1c9;color:#8a5a12;border-radius:999px;padding:1px 10px;font-size:13px;font-weight:700;margin-left:6px}
+.gift{background:#fff6e0;border:1px solid #f0d58a;border-radius:12px;padding:8px;margin-top:8px;font-weight:700}
+.items{font-size:20px;letter-spacing:2px;margin-top:4px}
+.items.big{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;letter-spacing:0;font-size:26px;margin:8px 0}
+.items.big span{text-align:center;background:#f6f1e6;border-radius:10px;padding:4px 0;line-height:1.2}
+.items.big span.not{color:#c9bfae}.items.big small{display:block;font-size:11px;color:var(--sub)}
+.streak{font-size:16px;margin:4px 0}.streak b{font-size:26px}
 </style>
 </head>
 <body>
@@ -454,7 +461,7 @@ document.addEventListener('click',e=>{ const b=e.target.closest('[data-say]'); i
 
 
 const KEY='eiken5_story_v1';
-const APP_VER='2026-12-05i（自分で読む→お手本→まねして音読・録音はやりたいときだけ）／2026-12-05f（お話で覚える形：Oxford Reading Tree の進め方を参考に。レベル1〜1+の10話、音のれんしゅう、絵を選ぶことばクイズ）';
+const APP_VER='2026-12-05k（ポイントは1話ごと・連続日数でけいけんち倍・アイテム）／2026-12-05i（自分で読む→お手本→まねして音読・録音はやりたいときだけ）／2026-12-05f（お話で覚える形：Oxford Reading Tree の進め方を参考に。レベル1〜1+の10話、音のれんしゅう、絵を選ぶことばクイズ）';
 const REVIEW_N=6;
 const LV_NAME={'1':'レベル1　はじめのことば','1+':'レベル1+　はじめての文','2':'レベル2　短いお話'};
 
@@ -470,7 +477,7 @@ function sentenceOf(w){ // そのことばが出てくるお話の文
 }
 
 /* ===== 記録 ===== */
-function blank(){ return {learned:{}, done:{}, days:{}, pts:0, today:null, log:[], mon:{stage:1,name:''}, used:[]} }
+function blank(){ return {learned:{}, done:{}, days:{}, pts:0, xp:0, items:{}, today:null, log:[], mon:{stage:1,name:''}, used:[]} }
 function load(){ try{ return Object.assign(blank(), JSON.parse(localStorage.getItem(KEY))||{}) }catch(e){ return blank() } }
 let S=load();
 function save(){ try{ localStorage.setItem(KEY, JSON.stringify(S)) }catch(e){} }
@@ -493,28 +500,35 @@ const app=$('#app');
 function render(h){ app.innerHTML=h; window.scrollTo(0,0) }
 const spk=(t,c)=>`<button class="spk ${c||''}" data-say="${esc(t)}" aria-label="読み上げ">🔊</button>`;
 
-/* ===== 相棒 ===== */
-const EVO=[0,10,25,45,70,100,140,190];
+/* ===== 相棒（けいけんちで進化）・れんぞくボーナス・アイテム =====
+   ポイント：お話を1話クリアするごとに 1pt（2話やれば 2pt）。
+   けいけんち：覚えたことば1語＝1。連続日数が長いほど倍になる（3日〜×1.5、7日〜×2、14日〜×3）→ 進化がはやくなる。
+   アイテム：連続日数がふしめ（3・5・7・10・14・21・30・45・60・100日）に届くともらえる。ためたものは休んでも消えない。 */
+const EVO=[0,10,30,60,100,150,220,300];
 const EVO_NAME=['たまご','生まれたて','子ども','成長期','一人前','おしゃれ','かがやく','最終進化'];
+const ITEMS=[[3,'🌰','どんぐり'],[5,'🍓','森のいちご'],[7,'🧣','あかいマフラー'],[10,'🍄','きのこのおうち'],[14,'🏮','ランタン'],[21,'📚','ちいさな本'],[30,'⭐','ほしのかけら'],[45,'🌙','つきのかけら'],[60,'🌈','にじのかけら'],[100,'👑','森のかんむり']];
+function mult(n){ return n>=14?3:n>=7?2:n>=3?1.5:1 }
 function learnedCount(){ return Object.keys(S.learned).filter(w=>WMAP[w]).length }
+function xpNow(){ return Math.floor(S.xp||0) }
 function stageOf(n){ let s=1; for(let i=0;i<EVO.length;i++) if(n>=EVO[i]) s=i+1; return s }
 function monName(){ return (S.mon&&S.mon.name)||'' }
 function partnerHtml(){
-  const n=learnedCount(), s=stageOf(n), nx=EVO[s], prev=EVO[s-1];
+  const n=xpNow(), s=stageOf(n), nx=EVO[s], prev=EVO[s-1];
   const pct=nx?Math.round((n-prev)/(nx-prev)*100):100;
   const title=s===1?'たまご':esc(monName()||'相棒')+`<span class="muted">（${EVO_NAME[s-1]}）</span>`;
-  const next=nx?(s===1?`あと <b>${nx-n}</b> 語で生まれるよ`:`次の進化まで あと <b>${nx-n}</b> 語`):'さいごまで進化した！';
-  return `<div class="card partner"><div class="pm">${mon(s)}</div><div class="pi"><div class="pt">${title}</div><div>${next}</div><div class="bar"><i style="width:${pct}%"></i></div><div class="muted">覚えたことば ${n} 語</div></div></div>`;
+  const next=nx?(s===1?`あと <b>${nx-n}</b> けいけんちで生まれるよ`:`次の進化まで あと <b>${nx-n}</b> けいけんち`):'さいごまで進化した！';
+  const its=ITEMS.filter(x=>S.items&&S.items[x[2]]).map(x=>x[1]).join('');
+  return `<div class="card partner"><div class="pm">${mon(s)}</div><div class="pi"><div class="pt">${title}</div><div>${next}</div><div class="bar"><i style="width:${pct}%"></i></div><div class="muted">けいけんち ${n}／覚えたことば ${learnedCount()} 語</div>${its?`<div class="items">${its}</div>`:''}</div></div>`;
 }
-function checkEvolution(){ const s=stageOf(learnedCount()); S.mon=S.mon||{stage:1,name:''}; if(s>S.mon.stage){ const from=S.mon.stage; S.mon.stage=s; save(); return {from,to:s} } return null }
+function checkEvolution(){ const s=stageOf(xpNow()); S.mon=S.mon||{stage:1,name:''}; if(s>S.mon.stage){ const from=S.mon.stage; S.mon.stage=s; save(); return {from,to:s} } return null }
 function evolveView(ev,after){
   APP._after=after;
   if(ev.from===1 && !monName()){
     return render(`<header><h1>たまごがかえった！</h1></header><div class="card clear"><div class="evo">${mon(2)}</div>
-    <div class="hello">生まれたよ！</div><div>覚えたことばが ${EVO[1]} 語になって、たまごがかえりました。名前をつけてあげてね。</div>
+    <div class="hello">生まれたよ！</div><div>けいけんちが ${EVO[1]} をこえて、たまごがかえりました。名前をつけてあげてね。</div>
     <input id="mname" maxlength="10" placeholder="名前（10文字まで）" class="namein"><button class="primary big" onclick="APP.setName()">この名前にする</button></div>`) }
   render(`<header><h1>進化した！</h1></header><div class="card clear"><div class="evo row" style="justify-content:center"><div style="width:35%;opacity:.6">${mon(ev.from)}</div><div style="font-size:30px">→</div><div style="width:55%">${mon(ev.to)}</div></div>
-  <div class="hello">${esc(monName())} が「${EVO_NAME[ev.to-1]}」に進化した！</div><div>覚えたことばが ${EVO[ev.to-1]} 語をこえたよ。</div>
+  <div class="hello">${esc(monName())} が「${EVO_NAME[ev.to-1]}」に進化した！</div><div>けいけんちが ${EVO[ev.to-1]} をこえたよ。</div>
   <button class="primary big" onclick="APP._afterGo()">やったね！</button></div>`);
 }
 APP.setName=function(){ const v=($('#mname').value||'').trim(); if(!v){ toast('名前を入れてね'); return } S.mon.name=v.slice(0,10); save(); toast(v+' がなかまになった！'); (APP._after||home)() };
@@ -529,7 +543,7 @@ const CHEERS=['今日はどんなお話かな？','声に出してまねして�
 function home(){
   const t=today(), d=S.days[t];
   if(S.today && S.today.date===t && S.today.phase!=='done') return resumeView();
-  if(d && d.cleared) return doneView(0);
+  if(d && d.cleared) return doneView({});
   const st=nextStory(); const rev=reviewPool().length>0;
   render(`<header><h1>英検5級 えいごのお話</h1><button class="ghost" onclick="APP.menu()">記録</button></header>
   <div class="cheer">${esc(rnd(CHEERS))}</div>
@@ -537,7 +551,7 @@ function home(){
   <div class="plan">${rev?`<span class="pill">① ふくしゅう ${Math.min(REVIEW_N,reviewPool().length)} 語</span>`:''}<span class="pill">${rev?'②':'①'} 音のれんしゅう「${esc(st.ph[0])}」</span><span class="pill">${rev?'③':'②'} お話を読む</span><span class="pill">${rev?'④':'③'} ことばクイズ ${st.words.length} 語</span></div>
   <div class="muted" style="margin-top:6px">🎧 音が出るようにしておいてね。</div>
   <button class="primary big" onclick="APP.begin()">はじめる</button></div>`:`<div class="card"><div class="hello">いまあるお話は全部読んだよ！</div><div>つぎのお話は準備中。前のお話を読み返そう。</div></div>`}
-  ${partnerHtml()}${statsHtml()}${shelfHtml()}`)
+  ${partnerHtml()}${statsHtml()}${streakHtml()}${shelfHtml()}`)
 }
 function statsHtml(){
   return `<div class="stats"><div class="stat"><span class="muted">読んだお話</span><b>${Object.keys(S.done).length} 話</b><span class="muted">覚えたことば ${learnedCount()} 語</span></div>
@@ -723,24 +737,34 @@ APP.rAns=function(k){ const T=S.today, w=T.cur.w; const hit=T.cur.opts[k]===w, o
 APP.rNext=function(){ const T=S.today; T.ri++; if(T.ri>=T.review.length){ T.phase='phonics'; save(); toast(`ふくしゅう ${T.rRight} / ${T.review.length} 正解`); return go() } save(); go() };
 
 function finishDay(){ const T=S.today, t=today(), st=SMAP[T.sid];
-  for(const [w] of st.words){ if(!S.learned[w]) S.learned[w]={d:t,miss:0,seen:0}; if((T.firstWrong||[]).includes(w)) S.learned[w].miss=(S.learned[w].miss||0)+1 }
-  S.done[st.id]=t;
+  let fresh=0;
+  for(const [w] of st.words){ if(!S.learned[w]){ S.learned[w]={d:t,miss:0,seen:0}; fresh++ } if((T.firstWrong||[]).includes(w)) S.learned[w].miss=(S.learned[w].miss||0)+1 }
+  const first=!S.done[st.id]; S.done[st.id]=t;
   const day=S.days[t]=Object.assign(S.days[t]||{}, {cleared:true}); day.stories=(day.stories||[]).concat(st.id);
-  let gained=0; if(!day.pts){ const n=streakBefore(t)+1; gained=ptsFor(n); day.pts=gained; day.streak=n; S.pts+=gained }
+  const n=streakBefore(t)+1; day.streak=n;
+  const gained=first?1:0; S.pts+=gained; day.pts=(day.pts||0)+gained;              // 1話クリアで 1pt
+  const m=mult(n), xp=Math.round(fresh*m*10)/10; S.xp=(S.xp||0)+xp; day.xp=(day.xp||0)+xp; // けいけんち（連続ボーナスつき）
+  S.items=S.items||{}; const got=ITEMS.filter(x=>n>=x[0] && !S.items[x[2]]); got.forEach(x=>S.items[x[2]]=t);
   T.phase='done'; save();
-  const ev=checkEvolution(); if(ev) return evolveView(ev,()=>doneView(gained,st));
-  doneView(gained,st) }
-function doneView(gained,st){ const d=S.days[today()]||{}; const n=d.streak||streakNow(); const nx=nextStory();
+  const info={gained,st,xp,m,fresh,got,n};
+  const ev=checkEvolution(); if(ev) return evolveView(ev,()=>doneView(info));
+  doneView(info) }
+function doneView(info){ info=info||{}; const st=info.st; const n=streakNow(); const nx=nextStory();
   render(`<header><h1>英検5級 えいごのお話</h1><button class="ghost" onclick="APP.menu()">記録</button></header>
-  <div class="card clear"><div class="em">🎉</div><div class="hello">今日はクリア！</div>${gained?`<div class="verdict ok">+${gained} pt</div>`:''}
-  <div class="muted">${n} 日つづけています ／ いま つかえるポイント ${S.pts} pt</div><button class="usepts" ${S.pts>0?'':'disabled'} onclick="APP.usePts()">ポイントをつかう</button>
-  ${st?`<div style="margin-top:8px">今日読んだお話：${esc(st.title)}</div>`:''}</div>
-  ${partnerHtml()}${ladderHtml()}
-  <div class="card"><div style="font-weight:700">もう少しやる？</div><div class="links">${st?`<button onclick="APP.reread('${st.id}')">お話をもう一度読む</button>`:''}${nx?`<button onclick="APP.begin(true)">つぎのお話も読む</button>`:''}</div></div>
+  <div class="card clear"><div class="em">🎉</div><div class="hello">${st?esc(st.title)+' クリア！':'今日はクリア！'}</div>
+  ${info.gained?`<div class="verdict ok">+${info.gained} pt</div>`:''}
+  ${info.st?`<div>けいけんち <b>+${info.xp}</b>${info.m>1?`<span class="boost">れんぞく${info.n}日ボーナス ×${info.m}</span>`:''}</div>`:''}
+  ${(info.got||[]).map(x=>`<div class="gift">🎁 れんぞく${x[0]}日！ アイテム「${x[1]} ${esc(x[2])}」をもらった！</div>`).join('')}
+  <div class="muted" style="margin-top:6px">いま つかえるポイント ${S.pts} pt</div><button class="usepts" ${S.pts>0?'':'disabled'} onclick="APP.usePts()">ポイントをつかう</button></div>
+  ${nx?`<div class="card"><div style="font-weight:700">どんどん進もう！</div><div class="muted">つぎのお話：${esc(nx.title)}（1話クリアで +1pt）</div><button class="primary big" onclick="APP.begin(true)">つぎのお話を読む</button>${st?`<button class="big" onclick="APP.reread('${st.id}')">いまのお話をもう一度読む</button>`:''}</div>`:''}
+  ${partnerHtml()}${streakHtml()}
   ${shelfHtml()}`) }
-function ladderHtml(){ const n=streakNow(); const base=Math.floor(Math.max(0,n-1)/14)*14; const tcl=(S.days[today()]||{}).cleared; let c='';
-  for(let i=1;i<=14;i++){ const k=base+i; c+=`<div class="${k%7===0?'bonus':''} ${k<=n?'done':''} ${k===(tcl?n:n+1)?'today':''}">${k}日目<b>${ptsFor(k)}</b></div>` }
-  return `<div class="card"><div style="font-weight:700">つづけるポイント</div><div class="muted">1・2日目 1pt、3日目から 2pt。7日ごとのボーナス日は 5pt→6pt→7pt…と増える。1日休むと1日目にもどる（ためたポイントは消えない）。</div><div class="ladder">${c}</div></div>` }
+function streakHtml(){ const n=streakNow(); const m=mult(n); const nextM=n<3?[3,1.5]:n<7?[7,2]:n<14?[14,3]:null; const ni=ITEMS.find(x=>!(S.items&&S.items[x[2]]));
+  return `<div class="card"><div style="font-weight:700">れんぞくボーナス</div>
+  <div class="streak"><b>${n}</b> 日つづけてるよ　<span class="boost">けいけんち ×${m}</span></div>
+  <div class="muted">${nextM?`あと ${nextM[0]-n} 日つづけると けいけんち ×${nextM[1]}（進化がはやくなる）`:'さいこうのボーナス中！'}${ni?`／あと ${Math.max(0,ni[0]-n)} 日でアイテム「${ni[1]} ${esc(ni[2])}」`:''}</div>
+  <div class="items big">${ITEMS.map(x=>`<span class="${S.items&&S.items[x[2]]?'have':'not'}" title="${esc(x[2])}">${S.items&&S.items[x[2]]?x[1]:'？'}<small>${x[0]}日</small></span>`).join('')}</div>
+  <div class="muted">ポイントはお話1話ごとに 1pt。1日休むと連続はもどるけど、ためたポイント・けいけんち・アイテムは消えないよ。</div></div>` }
 APP.pause=function(){ save(); home() };
 function logA(w,ok,kind){ S.log.push([today(),w,ok?1:0,kind]); if(S.log.length>3000) S.log=S.log.slice(-3000) }
 
@@ -763,7 +787,7 @@ function usedHtml(){ const u=(S.used||[]).slice(-5).reverse(); if(!u.length) ret
 
 /* ===== 記録 ===== */
 APP.menu=function(){
-  render(`<header><button class="ghost" onclick="APP.home()">← もどる</button><h1>記録</h1></header>${statsHtml()}${ladderHtml()}
+  render(`<header><button class="ghost" onclick="APP.home()">← もどる</button><h1>記録</h1></header>${statsHtml()}${streakHtml()}
   <div class="card"><div style="font-weight:700">登場人物</div>${CAST.map(c=>`<div class="relrow"><span>${sceneFit(c[1],30,60)}</span><b>${esc(c[0])}</b><span class="muted">${esc(c[2])}</span></div>`).join('')}</div>
   <div class="card"><div style="font-weight:700">記録を作る</div><div class="muted">コピーしてLINEなどで送ってね。</div><textarea id="rec" readonly>${esc(recordText())}</textarea><button class="primary" onclick="APP.copy()">コピー</button></div>
   <div class="card"><div class="muted">バージョン：${esc(APP_VER)}</div><div class="muted" style="margin-top:6px">お話と登場人物はこのアプリのオリジナルです（Oxford Reading Tree の進め方を参考にしています）。英検®は公益財団法人 日本英語検定協会の登録商標です。このアプリは協会の承認を受けたものではありません。</div></div>
@@ -774,8 +798,8 @@ function recordText(){ const L=[]; L.push('【英検5級 えいごのお話の�
   L.push('直近7日の取り組み：'+days7()+'日／つづけて：'+streakNow()+'日／いま つかえるポイント：'+S.pts+'pt（これまでにためた '+earned()+'pt）');
   const uu=(S.used||[]).slice(-5); if(uu.length) L.push('使ったポイント：'+uu.map(x=>x.d.slice(5)+' '+x.n+'pt').join('、'));
   L.push('読んだお話：'+Object.keys(S.done).length+'話（'+STORIES.filter(s=>S.done[s.id]).map(s=>s.title).join(' / ')+'）');
-  L.push('覚えたことば：'+learnedCount()+'語／相棒：'+(monName()||'まだたまご')+'（'+EVO_NAME[stageOf(learnedCount())-1]+'）');
-  const last=[]; for(let i=6;i>=0;i--){ const d=addDays(today(),-i), x=S.days[d]; last.push(d.slice(5)+' '+(x?(x.cleared?'クリア':'途中')+(x.rec?'・音読🎤':''):'－')) } L.push('7日間：'+last.join(' / '));
+  L.push('覚えたことば：'+learnedCount()+'語／けいけんち：'+xpNow()+'／アイテム：'+(ITEMS.filter(x=>S.items&&S.items[x[2]]).map(x=>x[1]).join('')||'なし')+'／相棒：'+(monName()||'まだたまご')+'（'+EVO_NAME[stageOf(learnedCount())-1]+'）');
+  const last=[]; for(let i=6;i>=0;i--){ const d=addDays(today(),-i), x=S.days[d]; last.push(d.slice(5)+' '+(x?(x.cleared?'クリア'+((x.stories||[]).length>1?(x.stories.length+'話'):''):'途中')+(x.rec?'・音読🎤':''):'－')) } L.push('7日間：'+last.join(' / '));
   const hard=Object.entries(S.learned).filter(([w,l])=>l.miss>0&&WMAP[w]).sort((a,b)=>b[1].miss-a[1].miss).slice(0,10).map(([w])=>w); L.push('まちがえやすいことば：'+(hard.join(', ')||'なし'));
   L.push(''); L.push('記録の控え：EK5S:'+btoa(unescape(encodeURIComponent(JSON.stringify(Object.assign({},S,{log:S.log.slice(-600)}))))));
   return L.join('\n') }
