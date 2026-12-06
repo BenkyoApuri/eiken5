@@ -144,6 +144,21 @@ button.primary{background:#5f8f6b;border-color:#5f8f6b}
 .items.big span{text-align:center;background:#f6f1e6;border-radius:10px;padding:4px 0;line-height:1.2}
 .items.big span.not{color:#c9bfae}.items.big small{display:block;font-size:11px;color:var(--sub)}
 .streak{font-size:16px;margin:4px 0}.streak b{font-size:26px}
+
+.gradeh{font-weight:800;color:#3f6b4c;margin-top:16px;font-size:16px;border-bottom:2px solid #cfe3d3;padding-bottom:2px}
+.soon{margin:4px 0 0 4px}
+.goal{margin-top:10px;padding:8px 10px;border-radius:10px;background:#fff6dc;color:#8a6a1e;font-weight:700;font-size:14px}
+
+.pace .road{display:flex;flex-wrap:wrap;align-items:center;gap:2px;margin:8px 0 4px}
+.pace .road span{display:inline-flex;flex-direction:column;align-items:center;padding:4px 6px;border-radius:8px;background:#f1efe9;font-size:13px;font-weight:700;color:#8b8478}
+.pace .road span small{font-weight:400;font-size:10px}
+.pace .road span.now{background:#5f8f6b;color:#fff}
+.pace .road span.ok{background:#fff1c9;color:#8a6a1e}
+.pace .road i{color:#bbb;font-style:normal}
+
+.pic.wm{flex-direction:column;gap:2px;padding:10px 6px;min-height:84px;font-size:18px}
+.pic.wm .pm{font-size:18px;font-weight:700;color:#3d3a35;line-height:1.35;text-align:center}
+.pe2{opacity:.85}
 </style>
 </head>
 <body>
@@ -157,6 +172,16 @@ button.primary{background:#5f8f6b;border-color:#5f8f6b}
 const CAST = [
  ['Pip','{pip}','ピップ（主人公のハリネズミ）'],['Mom','{mom}','ピップのお母さん'],['Dad','{dad}','ピップのお父さん'],
  ['Lily','{lily}','ピップの妹'],['Rosie','🐰','ウサギのロージー（ピップの友だち）'],['Ben','🐻','クマのベン（ピップの友だち）'],['Rex','🐶','ピップの家のイヌ']
+];
+// 級とレベル。[レベル, 名前, 予定のお話の数]。ready：その級のお話が全部そろったら true にする（そろうまで「クリア」は出ない）
+// due：はじめた日から何か月目までにクリアするか（2年で2級をめざす目安）
+const GRADES=[
+ {g:'5',name:'英検5級',due:1,ready:false,levels:[
+  ['1','レベル1　はじめのことば',3],['1+','レベル1+　はじめての文',7],['2','レベル2　短いお話',12],['3','レベル3　会話のお話',10],['4','レベル4　5級しあげ',5]]},
+ {g:'4',name:'英検4級',due:5,ready:false,levels:[]},
+ {g:'3',name:'英検3級',due:10,ready:false,levels:[]},
+ {g:'p2',name:'英検準2級',due:16,ready:false,levels:[]},
+ {g:'2',name:'英検2級',due:24,ready:false,levels:[]}
 ];
 const STORIES = [
 {id:'s01',lv:'1',title:"Pip's Family",jp:'ピップの家族',
@@ -186,7 +211,7 @@ const STORIES = [
  ph:['s','歯のすきまから「スー」',[['school','🏫'],['sun','☀️'],['six','6️⃣']],['map','🗺️'],['sock','🧦']],
  pages:[
   ['🏫','This is my school.','これはわたしの学校です。'],
-  ['🧑‍🏫','This is my teacher, Ms. Owl.','これはわたしの先生、フクロウ先生です。'],
+  ['🦉🏫','This is my teacher, Ms. Owl.','これはわたしの先生、フクロウ先生です。'],
   ['{pip}🐰🐻','We are students.','わたしたちは生徒です。'],
   ['🐰','This is my friend, Rosie.','これはわたしの友だちのロージーです。'],
   ['📚','This is the library.','これは図書館です。'],
@@ -207,70 +232,247 @@ const STORIES = [
 {id:'s05',lv:'1+',title:"Let's Play!",jp:'遊ぼう！',
  ph:['p','くちびるを閉じてから息で「プッ」',[['play','⚽'],['park','🌳'],['piano','🎹']],['ball','🏀'],['pig','🐷']],
  pages:[
-  ['⚽','"Let\'s play soccer," says Pip.','「サッカーをしよう」とピップが言いました。'],
-  ['🎾','"Let\'s play tennis," says Rosie.','「テニスをしよう」とロージーが言いました。'],
-  ['⚾','"Let\'s play baseball," says Ben.','「野球をしよう」とベンが言いました。'],
-  ['🏀','"Let\'s play basketball," says Lily.','「バスケットボールをしよう」とリリーが言いました。'],
-  ['🌧️','Oh no! It\'s raining.','あれれ！雨がふってきました。'],
-  ['🏠','They go home.','みんなは家に帰ります。'],
-  ['🎹😄','"Let\'s play the piano!"','「ピアノをひこう！」']],
- words:[['play soccer','⚽','サッカーをする'],['play tennis','🎾','テニスをする'],['play baseball','⚾','野球をする'],['play basketball','🏀','バスケットボールをする'],['play the piano','🎹','ピアノをひく'],['go home','🏠','家に帰る']]},
+  ['{pip}⚽','"Let\'s play soccer," says Pip.','「サッカーをしよう」とピップが言いました。'],
+  ['🐰🎾','"Let\'s play tennis," says Rosie.','「テニスをしよう」とロージーが言いました。'],
+  ['🐻⚾','"Let\'s play baseball," says Ben.','「野球をしよう」とベンが言いました。'],
+  ['{lily}🏀','"Let\'s play basketball," says Lily.','「バスケットボールをしよう」とリリーが言いました。'],
+  ['🌧️{pip}{lily}🐰🐻','Oh no! It\'s raining.','あれれ！雨がふってきました。'],
+  ['🏠{pip}{lily}','They go home.','みんなは家に帰ります。'],
+  ['{pip}{lily}🎹😄','"Let\'s play the piano!"','「ピアノをひこう！」']],
+ words:[['play soccer','⚽','サッカーをする'],['play tennis','🎾','テニスをする'],['play baseball','⚾','野球をする'],['play basketball','🏀','バスケットボールをする'],['play the piano','🎹','ピアノをひく'],['go home','🏠🚶','家に帰る']]},
 {id:'s06',lv:'1+',title:"Pip's Day",jp:'ピップの1日',
  ph:['g','のどのおくで「グッ」',[['go','🚶'],['get up','⏰'],['guitar','🎸']],['bed','🛏️'],['goat','🐐']],
  pages:[
-  ['⏰{pip}','I get up.','ぼくは起きます。'],
-  ['🍞','I have breakfast.','ぼくは朝ごはんを食べます。'],
-  ['🏫','I go to school.','ぼくは学校へ行きます。'],
-  ['✏️','I study.','ぼくは勉強します。'],
-  ['🏠','I go home.','ぼくは家に帰ります。'],
-  ['📺','I watch TV.','ぼくはテレビを見ます。'],
-  ['🛁','I take a bath.','ぼくはおふろに入ります。'],
-  ['🛏️{pip}🐶','I go to bed. Good night! ... Rex, this is MY bed!','ぼくは寝ます。おやすみ！…レックス、これはぼくのベッドだよ！']],
- words:[['get up','⏰','起きる'],['have breakfast','🍞','朝ごはんを食べる'],['go to school','🏫','学校へ行く'],['study','✏️','勉強する'],['watch TV','📺','テレビを見る'],['take a bath','🛁','おふろに入る'],['go to bed','🛏️','寝る']]},
-{id:'s07',lv:'1+',title:'Look!',jp:'見て！',
+  ['🕖{pip}🧼','Pip gets up at seven. He washes his face.','ピップは7時に起きます。顔を洗います。'],
+  ['{dad}{mom}{pip}{lily}🍞🥛','He has breakfast with his family. "Good morning, Dad!"','家族と朝ごはんを食べます。「おはよう、お父さん！」'],
+  ['','After breakfast, he brushes his teeth.','朝ごはんのあと、歯をみがきます。'],
+  ['{pip}{lily}🎒🏫','He goes to school with Lily. They walk together.','リリーといっしょに学校へ行きます。2人で歩いて行きます。'],
+  ['🏫➗🔤','At school, he studies math and English.','学校では算数と英語を勉強します。'],
+  ['🕓{pip}🏠','He comes home at four. "I\'m home!"','4時に帰ってきます。「ただいま！」'],
+  ['{pip}📓📺','He does his homework. Then he watches TV.','宿題をします。それからテレビを見ます。'],
+  ['🕗{pip}🛁','At eight, he takes a bath.','8時に、おふろに入ります。'],
+  ['🕘{mom}{pip}🛏️','At nine, he goes to bed. "Good night, Mom."','9時に寝ます。「おやすみ、お母さん。」'],
+  ['🛏️🐶{pip}😠','But Rex is in his bed! "Rex, this is MY bed!"','でも、ベッドにレックスが！「レックス、これはぼくのベッドだよ！」']],
+ words:[['get up','⏰','起きる'],['wash','🧼','洗う'],['have breakfast','🥞','朝ごはんを食べる'],['Good morning.','🌅','おはよう'],['brush','🪥','（歯を）みがく、ブラシをかける'],['go to school','🎒','学校へ行く'],['study','📝','勉強する'],['math','➗','算数、数学'],['English','🔤','英語'],['come home','🚪🙋','家に帰ってくる（ただいま）'],['do my homework','📓','宿題をする'],['watch TV','📺','テレビを見る'],['take a bath','🛁','おふろに入る'],['go to bed','🛏️','寝る']]},
+{id:'s07',lv:'1+',title:'A Picnic',jp:'ピクニック',
  ph:['l','舌の先を上の歯の裏につけて「ル」',[['look','👀'],['lunch','🍱'],['library','📚']],['rain','🌧️'],['lemon','🍋']],
  pages:[
-  ['🌳🌳','Pip and Lily go to the park.','ピップとリリーは公園へ行きます。'],
-  ['🌳','"Look at the tree!"','「木を見て！」'],
-  ['🐦','"Look at the bird!"','「鳥を見て！」'],
-  ['🐶','"Look at the dog!"','「イヌを見て！」'],
-  ['🐱','"Look at the cat!"','「ネコを見て！」'],
-  ['{dad}💤','"Look at Dad!"','「お父さんを見て！」'],
-  ['{dad}😴','Dad is sleeping. Shhh!','お父さんは寝ています。シーッ！']],
- words:[['look at','👀','～を見る'],['park','🌳','公園'],['tree','🌲','木'],['bird','🐦','鳥'],['sleep','😴','眠る'],['dog','🐶','イヌ']]},
+  ['☀️{dad}{mom}{pip}{lily}🧺','It\'s a sunny Saturday. The family goes on a picnic in the park.','晴れた土曜日。家族で公園へピクニックに行きます。'],
+  ['🌲🐦','"Look at that tall tree! There is a bird in it."','「あの高い木を見て！鳥がいるよ。」'],
+  ['{dad}{mom}{pip}{lily}🏞️','They sit near the river. The water is very clean.','川のそばにすわります。水がとてもきれいです。'],
+  ['{mom}🥪🍙','Mom has sandwiches and rice balls. "Let\'s eat!"','お母さんはサンドイッチとおにぎりを持ってきました。「食べましょう！」'],
+  ['🍓🍓🍓','They have strawberries, too. "Yummy!"','いちごもあります。「おいしい！」'],
+  ['{pip}{lily}⛰️','"Look at the mountain, Lily! It\'s so high."','「リリー、あの山を見て！すごく高いよ。」'],
+  ['{pip}{dad}⚾🧤','After lunch, Pip and Dad play catch.','お昼のあと、ピップとお父さんはキャッチボールをします。'],
+  ['{dad}😪','Then Dad lies down. "I\'m sleepy."','それからお父さんは横になります。「ねむいなあ。」'],
+  ['{dad}😴🐦','Dad is sleeping. A bird sits on his head! Shhh!','お父さんは寝ています。頭の上に鳥がとまっています！シーッ！']],
+ words:[['picnic','🧺','ピクニック'],['park','🌳','公園'],['look at','👀','～を見る'],['tall','🦒','（背が）高い'],['tree','🌲','木'],['bird','🐦','鳥'],['river','🛶','川'],['sandwich','🥪','サンドイッチ'],['strawberry','🍓','いちご'],['mountain','⛰️','山'],['catch','🧤','つかまえる、捕る'],['sleepy','😪','ねむい'],['sleep','😴','眠る']]},
 {id:'s08',lv:'1+',title:'What Time Is It?',jp:'いま何時？',
  ph:['t','舌の先を上の歯ぐきにつけて「トゥッ」',[['time','⏰'],['ten','🔟'],['TV','📺']],['dog','🐶'],['tiger','🐯']],
  pages:[
-  ['⏰7️⃣','It\'s seven o\'clock. Get up, Pip!','7時よ。起きなさい、ピップ！'],
-  ['⏰8️⃣','It\'s eight o\'clock. Go to school!','8時よ。学校へ行きなさい！'],
-  ['⏰🍱','It\'s twelve o\'clock. It\'s lunch time!','12時。お昼ごはんの時間！'],
-  ['⏰⚽','It\'s three o\'clock. Let\'s play soccer!','3時。サッカーをしよう！'],
-  ['⏰🍛','It\'s six o\'clock. It\'s dinner time!','6時。夕ごはんの時間！'],
-  ['⏰🛏️','It\'s nine o\'clock. Go to bed, Pip!','9時よ。寝なさい、ピップ！'],
-  ['{pip}🎮','"Just five minutes, Mom!"','「あと5分だけ、お母さん！」']],
- words:[['time','⏰','時間、時刻'],['seven','7️⃣','7'],['eight','8️⃣','8'],['nine','9️⃣','9'],['three','3️⃣','3'],['six','6️⃣','6']]},
+  ['🕖{mom}{pip}🛏️','"It\'s seven o\'clock. Get up, Pip!" says Mom.','「7時よ。起きなさい、ピップ！」とお母さん。'],
+  ['🕗{mom}{pip}🎒💨','"It\'s eight o\'clock now! Hurry, Pip!"','「もう8時よ！いそいで、ピップ！」'],
+  ['🕛🍱{pip}🐻','At twelve, it\'s lunch time. Pip eats with Ben.','12時はお昼ごはんの時間。ピップはベンと食べます。'],
+  ['🕒{pip}⚽','At three, school is over. "Let\'s play soccer!"','3時に学校が終わります。「サッカーしよう！」'],
+  ['🕓{pip}📓','At four, Pip does his homework.','4時にピップは宿題をします。'],
+  ['🕕{pip}{mom}🍛','"What time is it, Mom?" "It\'s six. It\'s dinner time!"','「お母さん、いま何時？」「6時。夕ごはんの時間よ！」'],
+  ['🕖{dad}{mom}{pip}{lily}📺','At seven, they watch TV together.','7時にみんなでテレビを見ます。'],
+  ['🕘{mom}{pip}🛏️','"It\'s nine o\'clock. Go to bed, Pip!"','「9時よ。寝なさい、ピップ！」'],
+  ['{pip}🎮🖐️','"Just five more minutes, Mom! Please!"','「あと5分だけ、お母さん！おねがい！」'],
+  ['{mom}😠{pip}🛏️','"No, Pip! Go to bed now!"','「だめよ、ピップ！いますぐ寝なさい！」']],
+ words:[['time','⏳','時間、時刻'],['What time is it?','⌚❓','いま何時ですか'],["o'clock",'🕗','～時（ちょうど）'],['three','3️⃣','3'],['four','4️⃣','4'],['five','5️⃣','5'],['six','6️⃣','6'],['seven','7️⃣','7'],['eight','8️⃣','8'],['nine','9️⃣','9'],['twelve','1️⃣2️⃣','12'],['minute','⏱️','（時間の）分'],['now','👉⏰','いま']]},
 {id:'s09',lv:'1+',title:"Rosie's Birthday",jp:'ロージーの誕生日',
  ph:['k','のどのおくで息を出して「クッ」',[['cake','🎂'],['cat','🐱'],['kitchen','🍳']],['gift','🎁'],['kite','🪁']],
  pages:[
-  ['🐰🎂','It\'s Rosie\'s birthday.','今日はロージーの誕生日です。'],
-  ['🍳{pip}','Pip and Mom are in the kitchen.','ピップとお母さんは台所にいます。'],
-  ['🎂','They make a cake.','2人はケーキを作ります。'],
-  ['🐻🎁','Ben has a present.','ベンはプレゼントを持っています。'],
-  ['🚪🐰','"Come in, Rosie!"','「入って、ロージー！」'],
-  ['🎉','"Happy birthday!"','「誕生日おめでとう！」'],
-  ['🎂🐶','Oh no! Where is the cake? ... Rex!','あれれ！ケーキはどこ？…レックス！']],
- words:[['birthday','🎂','誕生日'],['kitchen','🍳','台所'],['make a cake','🧁','ケーキを作る'],['come in','🚪','中に入る'],['Happy birthday!','🎉','誕生日おめでとう']]},
+  ['🐰🎂🔟','Today is Rosie\'s birthday. She is ten years old.','今日はロージーの誕生日。10才になります。'],
+  ['{pip}{mom}🍳🎂','Pip and Mom are in the kitchen. They make a big cake.','ピップとお母さんは台所にいます。大きなケーキを作ります。'],
+  ['{mom}{pip}🍓🎂','"Put strawberries on the cake, Pip." "OK!"','「ケーキにいちごをのせてね、ピップ。」「はーい！」'],
+  ['🐻🎁👜','Ben buys a present for Rosie. It\'s a new bag.','ベンはロージーにプレゼントを買います。新しいかばんです。'],
+  ['🔔🚪🐰','Ding-dong! "Come in, Rosie!" "Hello, everyone!"','ピンポーン！「入って、ロージー！」「みんな、こんにちは！」'],
+  ['🐻🎁🐰','"Here you are, Rosie. Happy birthday!" "Thank you, Ben!"','「はい、どうぞ、ロージー。誕生日おめでとう！」「ありがとう、ベン！」'],
+  ['🐰🐻{pip}{mom}🎶','Everyone sings a birthday song.','みんなで誕生日の歌を歌います。'],
+  ['🐰🐻{pip}🎲','Then they play games. It\'s a lot of fun.','それからゲームをします。とても楽しいです。'],
+  ['{pip}🐰🐻🍽️❓','"Now let\'s eat the cake!" But where is the cake?','「さあ、ケーキを食べよう！」でも、ケーキはどこ？'],
+  ['🐶🎂','Oh no! ... Rex!','あれれ！…レックス！']],
+ words:[['birthday','🎂','誕生日'],['kitchen','🍳','台所'],['make a cake','🧁','ケーキを作る'],['ten','🔟','10'],['present','🎁','プレゼント'],['come in','🚪','中に入る'],['everyone','👨‍👩‍👧‍👦','みんな'],['Here you are.','🤲','はい、どうぞ'],['Thank you.','🙏','ありがとう'],['Happy birthday!','🎉','誕生日おめでとう'],['song','🎶','歌'],['game','🎲','ゲーム、試合'],['fun','🎠','楽しいこと']]},
 {id:'s10',lv:'1+',title:'A Rainy Sunday',jp:'雨の日曜日',
  ph:['r','くちびるを丸めて舌をどこにもつけずに「ゥル」',[['rain','🌧️'],['read','📖'],['red','🔴']],['lion','🦁'],['rabbit','🐰']],
  pages:[
-  ['📅','It\'s Sunday.','日曜日です。'],
-  ['☁️','It\'s cloudy.','くもっています。'],
-  ['🌧️','It\'s raining.','雨がふっています。'],
-  ['📖{pip}','Pip reads a book.','ピップは本を読みます。'],
-  ['🎧{lily}','Lily listens to music.','リリーは音楽を聞きます。'],
-  ['🎸{dad}','Dad plays the guitar.','お父さんはギターをひきます。'],
-  ['☀️🌈','It\'s sunny now! "Let\'s go to the park!"','晴れてきた！「公園へ行こう！」']],
- words:[['Sunday','📅','日曜日'],['cloudy','☁️','くもった'],['sunny','☀️','晴れた'],['read','📖','読む'],['listen to','🎧','～を聞く'],['play the guitar','🎸','ギターをひく']]}
+  ['🌅☁️☁️','It\'s Sunday. It\'s cloudy in the morning.','日曜日。朝はくもっています。'],
+  ['🌧️🌧️{pip}{lily}','In the afternoon, it\'s raining hard. "We can\'t go to the park."','午後は雨がざあざあ。「公園に行けないね。」'],
+  ['{pip}📕🦕','Pip reads a book about dinosaurs.','ピップは恐竜の本を読みます。'],
+  ['{lily}🎧🎵','Lily listens to music. She sings, too.','リリーは音楽を聞きます。いっしょに歌います。'],
+  ['{dad}🎸🛋️','Dad plays the guitar in the living room.','お父さんは居間でギターをひきます。'],
+  ['{mom}🍛','Mom cooks curry in the kitchen. It smells good.','お母さんは台所でカレーを作ります。いいにおい。'],
+  ['{lily}🖍️🐶','Then Lily draws a picture of Rex.','それからリリーはレックスの絵をかきます。'],
+  ['{pip}☂️{mom}','"Mom, can I go out with my umbrella?" "No, not now."','「お母さん、かさを持って外に出ていい？」「いまはだめよ。」'],
+  ['☀️🌈','Then the rain stops. It\'s sunny! "Look! A rainbow!"','すると雨がやみました。晴れてきた！「見て！にじ！」'],
+  ['{pip}{lily}🌈🌳','"Let\'s go to the park!" Pip and Lily run outside.','「公園に行こう！」ピップとリリーは外へかけ出します。']],
+ words:[['Sunday','📅','日曜日'],['cloudy','☁️','くもった'],['morning','🌄','朝、午前'],['afternoon','🌇','午後'],['rain','🌧️','雨、雨がふる'],['read','🤓📖','読む'],['listen to','🎧','～を聞く'],['play the guitar','🎸','ギターをひく'],['cook','🧑‍🍳','料理する'],['draw','🖍️','（線で）かく'],['umbrella','☂️','かさ'],['stop','🛑','止まる、やめる'],['sunny','☀️','晴れた']]},
+
+/* ===== レベル2　短いお話（1ページ2文くらい。I like / I can / Do you ～? / How about ～? などの形が出てくる） ===== */
+{id:'s11',lv:'2',title:'Breakfast Time',jp:'朝ごはんの時間',
+ ph:['m','くちびるを閉じて、鼻から「ム」',[['milk','🥛'],['Mom','{mom}'],['monkey','🐵']],['nose','👃'],['moon','🌙']],
+ pages:[
+  ['{pip}🛏️😫','Pip wakes up. He is very hungry.','ピップは目をさまします。おなかがぺこぺこです。'],
+  ['{mom}🍞🍞{pip}','"Do you want bread, Pip?" "Yes, please. Two pieces!"','「パンはどう、ピップ？」「うん、ちょうだい。2まい！」'],
+  ['{mom}🍳{pip}','"Do you want an egg, too?" "Yes, please!"','「たまごもいる？」「うん、ちょうだい！」'],
+  ['{mom}🍚{pip}🙅','"How about rice?" "No, thank you. Bread is OK."','「ごはんはどう？」「ううん、いらない。パンでいいよ。」'],
+  ['🥛🧃{pip}','"Milk or juice?" "Milk, please."','「牛乳とジュース、どっち？」「牛乳をちょうだい。」'],
+  ['{pip}🍞🍳🥛','Pip eats bread and an egg. He drinks milk.','ピップはパンとたまごを食べます。牛乳を飲みます。'],
+  ['{lily}🧃🍎🍚','Lily drinks apple juice. She eats rice.','リリーはりんごジュースを飲みます。ごはんを食べます。'],
+  ['{dad}☕📰','Dad drinks coffee. He reads the newspaper.','お父さんはコーヒーを飲みます。新聞を読みます。'],
+  ['{pip}🍪❓','"Thank you, Mom. Can I have a cookie, too?"','「ありがとう、お母さん。クッキーも食べていい？」'],
+  ['{mom}😮🍪','"Pip! Cookies are not for breakfast!"','「ピップ！クッキーは朝ごはんじゃないわよ！」']],
+ words:[['wake up','👀🛏️','目をさます'],['hungry','😫','おなかがすいた'],['bread','🥖','パン'],['egg','🥚','たまご'],['Yes, please.','🙆','はい、お願いします'],['How about ～?','💭','～はどうですか'],['No, thank you.','🙅','いいえ、けっこうです'],['rice','🍚','ごはん、米'],['milk','🥛','牛乳'],['juice','🧃','ジュース'],['eat','🥢','食べる'],['drink','🥤','飲む'],['coffee','☕','コーヒー'],['newspaper','📰','新聞']]},
+{id:'s12',lv:'2',title:"Ben's Garden",jp:'ベンの庭',
+ ph:['n','舌の先を上の歯ぐきにつけて、鼻から「ン」',[['nose','👃'],['nine','9️⃣'],['nurse','🧑‍⚕️']],['map','🗺️'],['nut','🥜']],
+ pages:[
+  ['🏠🐻🌷','This is Ben\'s garden. It\'s behind his house.','これはベンの庭です。家のうしろにあります。'],
+  ['🌹🌻🌷','Ben has a lot of flowers. They are red, yellow and pink.','ベンは花をたくさん育てています。赤、黄色、ピンクの花です。'],
+  ['🍅🍅','He has tomatoes, too. They are big and red.','トマトもあります。大きくて赤いです。'],
+  ['🐻🥬🥦','Ben likes vegetables. "Green vegetables are good for you!"','ベンは野菜が好きです。「緑の野菜は体にいいんだよ！」'],
+  ['🌞🥀','Today the sun is very hot. The flowers need water.','今日は太陽がとても暑い。花には水が必要です。'],
+  ['🐻💧🌷','Ben waters the flowers every day.','ベンは毎日、花に水をやります。'],
+  ['{pip}{lily}🐻','Pip and Lily come. "Can we help you, Ben?" "Sure!"','ピップとリリーが来ました。「ベン、手伝おうか？」「うん、ぜひ！」'],
+  ['{lily}💧🍅','Lily waters the tomatoes. "Water, water, water!"','リリーはトマトに水をやります。「お水、お水、お水！」'],
+  ['{pip}💦😆🐻','Oh no! Pip is very wet! "Now you are a flower, too!" says Ben.','あれれ！ピップがびしょびしょ！「きみも花になっちゃったね！」とベン。']],
+ words:[['garden','🏡','庭'],['house','🏘️','家'],['flower','🌷','花'],['a lot of','🌻🌻🌻','たくさんの'],['red','🟥','赤い'],['yellow','🟨','黄色い'],['green','🟩','緑の'],['tomato','🍅','トマト'],['vegetable','🥬','野菜'],['sun','🌞','太陽'],['water','💧','水；水をやる'],['help','🤝','手伝う、助ける'],['Sure.','👌','もちろん、いいよ'],['every day','📆','毎日']]},
+{id:'s13',lv:'2',title:'At the Zoo',jp:'動物園で',
+ ph:['z','歯を合わせて「ズー」とふるわせる',[['zebra','🦓'],['zero','0️⃣'],['zip','🤐']],['sun','☀️'],['zoo','🏞️']],
+ pages:[
+  ['🦒🦓{dad}{pip}{lily}📷','The family goes to the zoo. Dad has his new camera.','家族で動物園へ行きます。お父さんは新しいカメラを持っています。'],
+  ['🦁{dad}📷','"Look! A lion!" The lion is very big. Dad takes a picture.','「見て！ライオン！」ライオンはとても大きい。お父さんは写真をとります。'],
+  ['🐘','"Look at the elephant!" It has a long nose.','「ゾウを見て！」ゾウは長い鼻をしています。'],
+  ['🐒🐒🍌','The monkeys are eating bananas. They are so funny.','サルたちはバナナを食べています。とてもおもしろい。'],
+  ['{lily}🐼','"I like pandas," says Lily. "They are black and white. They are cute."','「わたし、パンダが好き」とリリー。「白と黒で、かわいいもん。」'],
+  ['{dad}{pip}🦁🐘🐒🐼','"Which animal do you like, Pip?"','「ピップはどの動物が好き？」'],
+  ['{pip}🐒','"I like monkeys! They can jump very high."','「サル！すごく高くジャンプできるんだもん。」'],
+  ['🐒🧢{dad}😮','Oh no! A monkey takes Dad\'s cap!','あれれ！サルがお父さんのぼうしを取った！'],
+  ['🐒📷{dad}😮','And another monkey has Dad\'s camera! Click! "Nice picture!"','別のサルはお父さんのカメラを！パシャ！「いい写真だね！」']],
+ words:[['zoo','🏞️','動物園'],['camera','📸','カメラ'],['take a picture','📷','写真をとる'],['animal','🐾','動物'],['lion','🦁','ライオン'],['elephant','🐘','ゾウ'],['long','📏','長い'],['banana','🍌','バナナ'],['monkey','🐒','サル'],['panda','🐼','パンダ'],['cute','🥰','かわいい'],['Which ～?','🤔','どの～、どちらの～'],['cap','🧢','（つばのある）ぼうし']]},
+{id:'s14',lv:'2',title:'The Body Song',jp:'からだの歌',
+ ph:['h','口をあけて、息を「ハッ」とはく',[['hand','✋'],['hat','🎩'],['house','🏠']],['arm','💪'],['happy','😊']],
+ pages:[
+  ['{lily}{pip}🎵','"Let\'s sing the body song!" says Lily. "Stand up, Pip!"','「からだの歌を歌おう！」とリリー。「立って、お兄ちゃん！」'],
+  ['{lily}👆💇','Touch your head. Touch your hair.','頭をさわって。かみの毛をさわって。'],
+  ['{pip}👁️🙂','Touch your eyes. Touch your face.','目をさわって。顔をさわって。'],
+  ['🦷😁','Show your teeth. Smile, smile!','歯を見せて。にっこり、にっこり！'],
+  ['{pip}{lily}👏','Clap your hands. One, two, three!','手をたたいて。1、2、3！'],
+  ['💪🦵','Wave your arms. Shake your legs.','うでをふって。足をふって。'],
+  ['{pip}{lily}💺','Now sit down. The song is over.','さあ、すわって。歌はおしまい。'],
+  ['{dad}🎵🦵','"Again! Again!" Dad sings and shakes his legs, too.','「もう1回！」お父さんも歌って足をふります。'],
+  ['{dad}💫','Oops! Dad falls down! "Ouch!"','おっと！お父さんがころんだ！「いたたた！」']],
+ words:[['stand up','🧍','立ち上がる'],['head','👤','頭'],['hair','💇','かみの毛'],['eye','👁️','目'],['face','🙂','顔'],['tooth','🦷','歯'],['hand','✋','手'],['arm','💪','うで'],['leg','🦵','足（太ももから下）'],['sit down','💺','すわる'],['sing','🎤','歌う']]},
+{id:'s15',lv:'2',title:'I Can Swim!',jp:'泳げるよ！',
+ ph:['j','舌を上につけて「ヂュ」',[['juice','🧃'],['jacket','🧥'],['jam','🍯']],['yo-yo','🪀'],['jeans','👖']],
+ pages:[
+  ['☀️🐰🐻{pip}🛟','Rosie, Ben and Pip are at the pool. It\'s a hot day.','ロージーとベンとピップはプールにいます。暑い日です。'],
+  ['🐰⤴️','"I can jump high," says Rosie. Jump, jump!','「わたし、高くとべるよ」とロージー。ピョン、ピョン！'],
+  ['🐻🏃💨','"I can run very fast," says Ben.','「ぼくはとても速く走れるよ」とベン。'],
+  ['🐰💃','Rosie can dance, too. She dances well.','ロージーはおどることもできます。じょうずにおどります。'],
+  ['{pip}😟🌊','"Can you swim, Pip?" "No, I can\'t. The water is deep."','「ピップは泳げる？」「ううん、泳げない。水が深いもん。」'],
+  ['🐰🐻🏊{pip}','"Don\'t worry. Let\'s swim together!" "OK. I can try."','「心配しないで。いっしょに泳ごう！」「わかった。やってみる。」'],
+  ['{pip}🏊','Pip kicks his legs. He moves his arms.','ピップは足をけります。うでを動かします。'],
+  ['{pip}🏊🐟😄','"Look! I can swim! I can swim like a fish!"','「見て！泳げた！魚みたいに泳げるよ！」'],
+  ['🐶🏊🐰🐻{pip}','"Woof!" Rex jumps in, too. Everyone enjoys the pool.','「ワン！」レックスもとびこみます。みんなでプールを楽しみます。']],
+ words:[['pool','🛟','プール'],['jump','🤸','とぶ、ジャンプする'],['run','🏃','走る'],['fast','💨','速く'],['dance','💃','おどる'],['well','👍','じょうずに'],['swim','🏊','泳ぐ'],["Don't ～.",'🚫','～しないで'],['together','👫','いっしょに'],['try','🎯','やってみる'],['fish','🐟','魚'],['enjoy','😆','楽しむ'],['I can ～.','🙌','わたしは～できる']]},
+{id:'s16',lv:'2',title:"Pip's Week",jp:'ピップの1週間',
+ ph:['w','くちびるを丸めて前に出し「ウッ」',[['water','💧'],['window','🪟'],['watch','⌚']],['violin','🎻'],['wolf','🐺']],
+ pages:[
+  ['{pip}🏫📝','On Monday, Pip goes to school. He has a math test.','月曜日、ピップは学校へ。算数のテストがあります。'],
+  ['{pip}🐻🏊','On Tuesday, he goes swimming. He swims with Ben.','火曜日は泳ぎに行きます。ベンといっしょに泳ぎます。'],
+  ['{pip}🎹','On Wednesday, he practices the piano.','水曜日はピアノの練習をします。'],
+  ['{pip}📚🦁','On Thursday, he goes to the library. He likes books about animals.','木曜日は図書館へ。動物の本が好きです。'],
+  ['{pip}🐻⚽','On Friday, he plays soccer with Ben after school.','金曜日は放課後にベンとサッカーをします。'],
+  ['{pip}{mom}🛍️','On Saturday, he goes shopping with Mom.','土曜日はお母さんと買い物に行きます。'],
+  ['{pip}🛏️😴','On Sunday ... Pip sleeps and sleeps. He loves weekends.','日曜日…ピップはずっと寝ています。週末が大好きです。'],
+  ['{lily}⏰{pip}🛏️','"Pip! Get up! It\'s Monday! The new week starts!"','「お兄ちゃん！起きて！月曜日だよ！新しい1週間が始まるよ！」'],
+  ['{pip}😱','"Oh no! Not again!"','「うそー！またー！」']],
+ words:[['Monday','📅月','月曜日'],['Tuesday','📅火','火曜日'],['Wednesday','📅水','水曜日'],['Thursday','📅木','木曜日'],['Friday','📅金','金曜日'],['Saturday','📅土','土曜日'],['week','🗓️7','週、1週間'],['weekend','🛋️','週末'],['test','💯','テスト'],['practice','🔁','練習する'],['after school','🏫🕒','放課後'],['go swimming','🩱','泳ぎに行く'],['go shopping','🛍️','買い物に行く']]},
+
+/* ----- レベル2 後半：1ページ2文・1話12〜14語 ----- */
+{id:'s17',lv:'2',title:'Where Is Rex?',jp:'レックスはどこ？',
+ ph:['y','舌を上あごに近づけて「ィヤ」',[['yellow','🟡'],['yo-yo','🪀'],['yes','🙆']],['jam','🍯'],['yarn','🧶']],
+ pages:[
+  ['{pip}🔎🐶❓','Pip can\'t find Rex. "Where is Rex?"','ピップはレックスが見つかりません。「レックスはどこ？」'],
+  ['{pip}🛏️','Pip goes to his bedroom. Rex isn\'t under the bed.','ピップは寝室へ行きます。ベッドの下にはいません。'],
+  ['{pip}🖥️','Is he near the computer? No, he isn\'t.','コンピューターのそば？ いいえ、いません。'],
+  ['{pip}📦🧸','Pip opens a big box on the floor. Only toys!','ゆかの上の大きな箱をあけます。おもちゃだけ！'],
+  ['{pip}🚪🪟','He looks behind the door. He looks out of the window, too.','ドアのうしろを見ます。窓の外も見ます。'],
+  ['🧱🕕','The clock on the wall says six. It\'s dinner time.','かべの時計は6時。夕ごはんの時間です。'],
+  ['{mom}🍽️🍽️','Mom puts the plates on the table. "Pip, come and help me!"','お母さんがテーブルにお皿を並べます。「ピップ、手伝って！」'],
+  ['{dad}📱👵','Dad calls Grandma on the phone. "Is Rex at your house?" "No, he isn\'t."','お父さんがおばあちゃんに電話します。「レックスはそっちにいる？」「いないよ。」'],
+  ['🐶🍖{dad}😮','Then they hear a sound in the kitchen. Rex is eating Dad\'s dinner!','すると台所で物音が。レックスがお父さんの夕ごはんを食べています！']],
+ words:[['bedroom','🛌','寝室'],['computer','🖥️','コンピューター'],['box','📦','箱'],['door','🚪🔑','ドア'],['window','🪟','窓'],['clock','🕰️','（置き）時計'],['wall','🧱','かべ'],['plate','🍽️','お皿'],['phone','📱','電話'],['find','🔎','見つける'],['open','📂','開ける'],['call','📞','電話する、呼ぶ']]},
+{id:'s18',lv:'2',title:"Lily's New Dress",jp:'リリーの新しいワンピース',
+ ph:['v','上の歯で下くちびるを軽くかんで「ヴ」',[['violin','🎻'],['vest','🦺'],['van','🚐']],['bus','🚌'],['volcano','🌋']],
+ pages:[
+  ['{mom}{lily}🏬','Mom and Lily go to a clothes store. Lily wants a new dress.','お母さんとリリーは服のお店へ。リリーは新しいワンピースがほしいのです。'],
+  ['{lily}👗','"Look at this blue dress! Blue is my favorite color."','「この青いワンピースを見て！青はいちばん好きな色なの。」'],
+  ['🏷️💵2️⃣0️⃣','"How much is it?" "It\'s twenty dollars."','「いくらですか？」「20ドルです。」'],
+  ['{mom}🧥','Mom tries on a brown jacket. "It\'s too big for me."','お母さんは茶色の上着を着てみます。「わたしには大きすぎるわ。」'],
+  ['👕👔','They buy a blue T-shirt for Pip and a shirt for Dad.','ピップに青いTシャツ、お父さんにシャツを買います。'],
+  ['{lily}👟','Lily needs new shoes, too. "These white shoes are nice!"','リリーはくつも必要です。「この白いくつ、すてき！」'],
+  ['{lily}👗👟💃','At home, Lily puts on her new dress and shoes. She dances and dances.','家でリリーは新しいワンピースとくつをはいて、くるくるおどります。'],
+  ['{pip}👕😮','Pip puts on his new T-shirt. "Mom, it\'s too small!"','ピップも新しいTシャツを着ます。「お母さん、小さすぎるよ！」'],
+  ['{mom}{lily}👕😄','"Oh, sorry! That T-shirt is for Lily!"','「あら、ごめん！そのTシャツはリリーのだったわ！」']],
+ words:[['store','🏬','お店'],['dress','👗','ワンピース、ドレス'],['favorite','💖','いちばん好きな'],['color','🎨','色'],['How much ～?','🏷️','～はいくらですか'],['dollar','💵','ドル（お金）'],['jacket','🧥','上着'],['white','⬜','白い'],['buy','🛒','買う'],['T-shirt','👕','Tシャツ'],['shirt','👔','シャツ'],['shoes','👟','くつ'],['brown','🟫','茶色の'],['small','🤏','小さい']]},
+{id:'s19',lv:'2',title:'Four Seasons',jp:'4つの季節',
+ ph:['a','口を横に大きく開けて「ア」と「エ」の間の音',[['apple','🍎'],['ant','🐜'],['alligator','🐊']],['egg','🥚'],['astronaut','🧑‍🚀']],
+ pages:[
+  ['🌸🌷','In spring, it\'s warm. The flowers are beautiful.','春は暖かいです。花がきれいです。'],
+  ['{pip}{lily}🪁🌬️','Pip and Lily fly a kite in the park. It\'s windy today.','ピップとリリーは公園でたこをあげます。今日は風が強いです。'],
+  ['☀️🏖️{dad}{mom}{pip}{lily}','In summer, it\'s very hot. The family goes to the beach.','夏はとても暑いです。家族で浜辺へ行きます。'],
+  ['{dad}🌊{pip}{lily}🏖️','Dad swims in the sea. Pip and Lily play in the sand.','お父さんは海で泳ぎます。ピップとリリーは砂で遊びます。'],
+  ['🍁🍂','In fall, it\'s cool. The leaves are red and yellow.','秋はすずしいです。葉っぱが赤や黄色になります。'],
+  ['🌧️{pip}📕','"How is the weather?" "It\'s rainy." Pip reads books at home.','「天気はどう？」「雨だよ。」ピップは家で本を読みます。'],
+  ['❄️⛄{pip}{lily}','In winter, it\'s cold and snowy. They make a snowman.','冬は寒くて雪がふります。みんなで雪だるまを作ります。'],
+  ['{dad}❓🌸☀️🍁⛄','"What\'s your favorite season?" asks Dad.','「いちばん好きな季節は何？」とお父さん。'],
+  ['{lily}🌸{pip}⛄','"Spring!" says Lily. "Winter!" says Pip. "I like snowballs!"','「春！」とリリー。「冬！」とピップ。「雪合戦が好き！」'],
+  ['{dad}💥❄️','Splat! A snowball hits Dad\'s face.','ベシャッ！雪玉がお父さんの顔に当たりました。']],
+ words:[['spring','🌸','春'],['summer','🌻','夏'],['beach','🏖️','浜辺、海辺'],['fall','🍁','秋'],['winter','⛄','冬'],['hot','🥵','暑い、熱い'],['cold','🥶','寒い、冷たい'],['windy','🌬️','風が強い'],['rainy','☔','雨の'],['snowy','❄️','雪の'],['sea','🌊','海'],['beautiful','✨','美しい、きれいな'],['weather','🌦️','天気']]},
+{id:'s20',lv:'2',title:"Grandma's Birthday",jp:'おばあちゃんの誕生日',
+ ph:['e','口を少し横に開けて短く「エ」',[['egg','🥚'],['elephant','🐘'],['end','🔚']],['ant','🐜'],['envelope','✉️']],
+ pages:[
+  ['👵👴🏠🏞️','Pip\'s grandmother and grandfather live near the river.','ピップのおばあちゃんとおじいちゃんは川の近くに住んでいます。'],
+  ['👵🎂7️⃣0️⃣','Today is Grandma\'s birthday. She is seventy years old.','今日はおばあちゃんの誕生日。70才になります。'],
+  ['{pip}👴7️⃣2️⃣','"How old are you, Grandpa?" "I\'m seventy-two!"','「おじいちゃんは何才？」「72才だよ！」'],
+  ['{lily}🖌️🖼️👵','Lily paints a picture of Grandma. It\'s very cute.','リリーはおばあちゃんの絵をかきます。とてもかわいい絵です。'],
+  ['{pip}✍️💌','Pip writes a letter. "Dear Grandma, I love you."','ピップは手紙を書きます。「大好きなおばあちゃんへ」'],
+  ['{mom}🍪','Mom makes cookies. They are delicious.','お母さんはクッキーを作ります。とてもおいしいです。'],
+  ['{dad}🎈🎈🎈😩','Dad blows up balloons. "Ten, twenty, thirty ... sixty! I\'m tired."','お父さんは風船をふくらませます。「10、20、30…60！つかれた。」'],
+  ['🥳👵🖼️💌🍪','At the party, they give Grandma the picture, the letter and the cookies.','パーティーで、絵と手紙とクッキーをおばあちゃんにあげます。'],
+  ['👵😊','"Thank you! You are all very kind."','「ありがとう！みんな本当にやさしいね。」'],
+  ['👵🎈🎈🎈⬆️','Grandma holds sixty balloons ... and she goes up, up, up!','おばあちゃんが60この風船を持つと…上へ、上へ、上へ！']],
+ words:[['grandmother','👵','祖母、おばあさん'],['grandfather','👴','祖父、おじいさん'],['How old ～?','🎂❓','～は何才ですか'],['thirty','3️⃣0️⃣','30'],['sixty','6️⃣0️⃣','60'],['seventy','7️⃣0️⃣','70'],['paint','🖌️','（絵の具で）かく'],['picture','🖼️','絵、写真'],['write','✍️','書く'],['cookie','🍪','クッキー'],['delicious','😋','とてもおいしい'],['party','🥳','パーティー'],['kind','🫶','やさしい、親切な'],['tired','🥱','つかれた']]},
+{id:'s21',lv:'2',title:"Pip's Year",jp:'ピップの1年',
+ ph:['i','口を少し開けて短く「イ」',[['insect','🐞'],['ink','🖋️'],['inch','📏']],['eagle','🦅'],['igloo','🛖']],
+ pages:[
+  ['❄️{pip}⛄','January and February are cold. Pip plays in the snow.','1月と2月は寒いです。ピップは雪で遊びます。'],
+  ['🎓🌸🎒','In March, Pip\'s school year ends. In April, a new school year starts.','3月に学年が終わります。4月に新しい学年が始まります。'],
+  ['🎏🌧️','In May, the wind is nice. In June, it\'s often rainy.','5月は風が気持ちいい。6月はよく雨がふります。'],
+  ['🏖️🍉{pip}🏊','July and August are summer vacation! Pip swims every day.','7月と8月は夏休み！ピップは毎日泳ぎます。'],
+  ['🍇🎑','In September and October, they eat grapes and look at the moon.','9月と10月は、ぶどうを食べて、お月見をします。'],
+  ['🍂🎅🎄','November is cool. In December, Santa comes!','11月はすずしい。12月にはサンタが来ます！'],
+  ['{dad}🗓️','"There are twelve months in a year. What\'s your favorite month?"','「1年には12か月ある。いちばん好きな月は？」'],
+  ['{lily}🎂','"June! My birthday is in June," says Lily.','「6月！わたしの誕生日は6月だもん」とリリー。'],
+  ['{pip}🎄🎁','"December! I love presents!" says Pip.','「12月！プレゼントが大好き！」とピップ。'],
+  ['🐶🎁','Rex loves December, too. He eats the paper of all the presents!','レックスも12月が大好き。プレゼントの紙をぜんぶ食べちゃうのです！']],
+ words:[['January','🗓️1月','1月'],['February','🗓️2月','2月'],['March','🗓️3月','3月'],['April','🗓️4月','4月'],['May','🗓️5月','5月'],['June','🗓️6月','6月'],['July','🗓️7月','7月'],['August','🗓️8月','8月'],['September','🗓️9月','9月'],['October','🗓️10月','10月'],['November','🗓️11月','11月'],['December','🗓️12月','12月']]},
+{id:'s22',lv:'2',title:'In Town',jp:'町で',
+ ph:['o','口をたてに大きく開けて「ア」に近い「オ」',[['octopus','🐙'],['ox','🐂'],['olive','🫒']],['up','⬆️'],['otter','🦦']],
+ pages:[
+  ['☀️{dad}{pip}🚲🚲','Pip and Dad go to town by bike. It\'s a sunny day.','ピップとお父さんは自転車で町へ行きます。晴れた日です。'],
+  ['{dad}🏤✉️','First, they go to the post office. Dad sends a letter to Grandma.','まず郵便局へ。お父さんはおばあちゃんに手紙を送ります。'],
+  ['{pip}{dad}🏥','"What\'s that big building?" "That\'s the hospital."','「あの大きな建物は何？」「あれは病院だよ。」'],
+  ['{dad}{pip}🚉🚆','Next, they walk to the station. A long train comes.','次に駅まで歩きます。長い電車がやって来ます。'],
+  ['🏪🍞🥛','They buy bread and milk at the supermarket.','スーパーでパンと牛乳を買います。'],
+  ['{pip}📚🏬','Pip wants a new book. They go to the bookstore.','ピップは新しい本がほしい。本屋さんへ行きます。'],
+  ['{pip}{dad}🍝','They have lunch at a restaurant. Pip eats spaghetti.','レストランでお昼ごはん。ピップはスパゲッティを食べます。'],
+  ['{pip}{dad}😮❓','After lunch ... where are their bikes?','お昼のあと…自転車はどこ？'],
+  ['🐻🚴','Ben is riding Pip\'s bike! "Sorry, Pip! Your bike is so fast!"','ベンがピップの自転車に乗っています！「ごめんね、ピップ！きみの自転車、すごく速いね！」']],
+ words:[['bike','🚲','自転車'],['post office','🏤','郵便局'],['hospital','🏥','病院'],['building','🏢','建物、ビル'],['station','🚉','駅'],['train','🚆','電車'],['walk','🚶','歩く'],['supermarket','🏪','スーパーマーケット'],['bookstore','📚🏬','本屋'],['restaurant','🍴','レストラン'],['ride','🚴','乗る'],['sorry','🙇','ごめんなさい、すまなく思う']]}
 ];
 
 // ハリネズミ一家の絵（それぞれ見分けられるように）
@@ -461,9 +663,11 @@ document.addEventListener('click',e=>{ const b=e.target.closest('[data-say]'); i
 
 
 const KEY='eiken5_story_v1';
-const APP_VER='2026-12-05k（ポイントは1話ごと・連続日数でけいけんち倍・アイテム）／2026-12-05i（自分で読む→お手本→まねして音読・録音はやりたいときだけ）／2026-12-05f（お話で覚える形：Oxford Reading Tree の進め方を参考に。レベル1〜1+の10話、音のれんしゅう、絵を選ぶことばクイズ）';
+const APP_VER='2026-12-06r（brushes his teeth のページの絵をなしに）／2026-12-06q（お話の絵を文に合わせて見直し：時刻の時計・登場人物・色）／2026-12-06p（ことばクイズは日本語の意味で選ぶ（絵は小さく補助）・絵の見直し）／2026-12-06o（s06から1ページ2文・1話12〜14語に書きかえ）／2026-12-06n（ペースの表示をなくした）／2026-12-06m（1話12〜14語に・レベル2を12話に・2年で2級のペース表示）／2026-12-05l（レベル2のお話6話・級ごとの本だな・5級クリア画面）／2026-12-05k（ポイントは1話ごと・連続日数でけいけんち倍・アイテム）／2026-12-05i（自分で読む→お手本→まねして音読・録音はやりたいときだけ）／2026-12-05f（お話で覚える形：Oxford Reading Tree の進め方を参考に。レベル1〜1+の10話、音のれんしゅう、絵を選ぶことばクイズ）';
 const REVIEW_N=6;
-const LV_NAME={'1':'レベル1　はじめのことば','1+':'レベル1+　はじめての文','2':'レベル2　短いお話'};
+for(const s of STORIES) s.g=s.g||'5';
+const LV_NAME={}; for(const G of GRADES) for(const [k,n] of G.levels) LV_NAME[k]=n;
+const GMAP=Object.fromEntries(GRADES.map(G=>[G.g,G]));
 
 /* ===== ことばの一覧（お話から） ===== */
 const WORDS=[]; const WMAP={};
@@ -477,7 +681,7 @@ function sentenceOf(w){ // そのことばが出てくるお話の文
 }
 
 /* ===== 記録 ===== */
-function blank(){ return {learned:{}, done:{}, days:{}, pts:0, xp:0, items:{}, today:null, log:[], mon:{stage:1,name:''}, used:[]} }
+function blank(){ return {learned:{}, done:{}, days:{}, pts:0, xp:0, items:{}, today:null, log:[], mon:{stage:1,name:''}, used:[], cleared:{}, start:null} }
 function load(){ try{ return Object.assign(blank(), JSON.parse(localStorage.getItem(KEY))||{}) }catch(e){ return blank() } }
 let S=load();
 function save(){ try{ localStorage.setItem(KEY, JSON.stringify(S)) }catch(e){} }
@@ -517,7 +721,7 @@ function partnerHtml(){
   const pct=nx?Math.round((n-prev)/(nx-prev)*100):100;
   const title=s===1?'たまご':esc(monName()||'相棒')+`<span class="muted">（${EVO_NAME[s-1]}）</span>`;
   const next=nx?(s===1?`あと <b>${nx-n}</b> けいけんちで生まれるよ`:`次の進化まで あと <b>${nx-n}</b> けいけんち`):'さいごまで進化した！';
-  const its=ITEMS.filter(x=>S.items&&S.items[x[2]]).map(x=>x[1]).join('');
+  const its=GRADES.filter(G=>S.cleared&&S.cleared[G.g]).map(()=>'🎓').join('')+ITEMS.filter(x=>S.items&&S.items[x[2]]).map(x=>x[1]).join('');
   return `<div class="card partner"><div class="pm">${mon(s)}</div><div class="pi"><div class="pt">${title}</div><div>${next}</div><div class="bar"><i style="width:${pct}%"></i></div><div class="muted">けいけんち ${n}／覚えたことば ${learnedCount()} 語</div>${its?`<div class="items">${its}</div>`:''}</div></div>`;
 }
 function checkEvolution(){ const s=stageOf(xpNow()); S.mon=S.mon||{stage:1,name:''}; if(s>S.mon.stage){ const from=S.mon.stage; S.mon.stage=s; save(); return {from,to:s} } return null }
@@ -550,22 +754,58 @@ function home(){
   ${st?`<div class="card"><div class="muted">${esc(LV_NAME[st.lv])}</div><div class="hello">今日のお話：${esc(st.title)}</div><div class="muted">${esc(st.jp)}</div>
   <div class="plan">${rev?`<span class="pill">① ふくしゅう ${Math.min(REVIEW_N,reviewPool().length)} 語</span>`:''}<span class="pill">${rev?'②':'①'} 音のれんしゅう「${esc(st.ph[0])}」</span><span class="pill">${rev?'③':'②'} お話を読む</span><span class="pill">${rev?'④':'③'} ことばクイズ ${st.words.length} 語</span></div>
   <div class="muted" style="margin-top:6px">🎧 音が出るようにしておいてね。</div>
-  <button class="primary big" onclick="APP.begin()">はじめる</button></div>`:`<div class="card"><div class="hello">いまあるお話は全部読んだよ！</div><div>つぎのお話は準備中。前のお話を読み返そう。</div></div>`}
+  <button class="primary big" onclick="APP.begin()">はじめる</button></div>`:`<div class="card">${clearBadges()||''}<div class="hello">いまあるお話は全部読んだよ！</div><div>つぎのお話は準備中。前のお話を読み返そう。</div></div>`}
   ${partnerHtml()}${statsHtml()}${streakHtml()}${shelfHtml()}`)
 }
+/* ===== 2年で2級のペース ===== */
+function startDate(){ if(S.start) return S.start; const ds=Object.values(S.done).filter(Boolean).sort(); return ds[0]||today() }
+function addMonths(d,m){ const x=new Date(d+'T00:00:00'); x.setMonth(x.getMonth()+m); return ymd(x) }
+function daysBetween(a,b){ return Math.round((new Date(b+'T00:00:00')-new Date(a+'T00:00:00'))/86400000) }
+const jdate=d=>{ const [y,m,dd]=d.split('-').map(Number); return y+'年'+m+'月'+dd+'日' };
+function paceHtml(){
+  const st=startDate(), t=today(), G=GRADES.find(G=>!(S.cleared&&S.cleared[G.g])); if(!G) return '';
+  const total=G.levels.reduce((a,l)=>a+l[2],0), done=STORIES.filter(s=>s.g===G.g&&S.done[s.id]).length, left=Math.max(0,total-done);
+  const due=addMonths(st,G.due), dl=daysBetween(t,due);
+  const todayN=((S.days[t]||{}).stories||[]).length;
+  let line;
+  if(!total) line=`${esc(G.name)}のお話は準備中。`;
+  else if(dl<=0) line=`目標の日はすぎたけど、あと ${left} 話！ 1日2話で取りもどそう。`;
+  else { const per=left/dl, goal=Math.max(1,Math.ceil(per)); line=`あと <b>${left}</b> 話・のこり ${dl} 日 → <b>1日 ${goal} 話</b>${per<0.8?'（いいペース！先へ進もう）':''}`; }
+  const g2=GRADES[GRADES.length-1];
+  return `<div class="card pace"><div style="font-weight:700">🎯 ${esc(G.name)}クリアの目標：${jdate(due)}</div>
+  <div class="muted">${line}</div>
+  <div class="muted">今日読んだお話：<b>${todayN}</b> 話</div>
+  <div class="road">${GRADES.map(x=>`<span class="${S.cleared&&S.cleared[x.g]?'ok':(x===G?'now':'')}">${esc(x.name.replace('英検',''))}<small>${jdate(addMonths(st,x.due)).replace(/^\d+年/,'')}</small></span>`).join('<i>›</i>')}</div>
+  <div class="muted" style="font-size:12px">ゴール：${esc(g2.name)}（${jdate(addMonths(st,g2.due))}まで）</div></div>` }
+function clearBadges(){ return GRADES.filter(G=>S.cleared&&S.cleared[G.g]).map(G=>`<div class="gift">🏆 ${esc(G.name)}レベル クリア！（${esc(S.cleared[G.g])}）</div>`).join('') }
 function statsHtml(){
   return `<div class="stats"><div class="stat"><span class="muted">読んだお話</span><b>${Object.keys(S.done).length} 話</b><span class="muted">覚えたことば ${learnedCount()} 語</span></div>
   <div class="stat"><span class="muted">つづけて</span><b>${streakNow()} 日</b><span class="muted" style="display:block">いま つかえる <b style="display:inline;font-size:15px">${S.pts}</b> pt</span><button class="usepts" ${S.pts>0?'':'disabled'} onclick="APP.usePts()">ポイントをつかう</button><span class="muted" style="display:block">これまでにためた ${earned()} pt</span></div></div>`
 }
 function shelfHtml(){
   const nx=nextStory();
-  let h='<div class="card"><div style="font-weight:700">お話の本だな</div><div class="muted">読んだお話は、押すともう一度読めるよ。</div>'; let lv='';
-  for(const s of STORIES){ if(s.lv!==lv){ lv=s.lv; h+=`<div class="lvh">${esc(LV_NAME[lv])}</div>` }
-    const done=!!S.done[s.id], now=nx&&nx.id===s.id;
-    h+=`<button class="shelf ${done?'done':''} ${now?'now':''}" ${done?`onclick="APP.reread('${s.id}')"`:'disabled'}><span>${done?'✅':(now?'📖':'🔒')}</span><span><b>${esc(s.title)}</b><br><span class="muted">${esc(s.jp)}</span></span></button>` }
-  h+=`<div class="lvh">${esc(LV_NAME['2'])}</div><div class="muted">🔒 準備中（レベル1+を読み終わるころに追加）</div></div>`;
-  return h;
+  let h='<div class="card"><div style="font-weight:700">お話の本だな</div><div class="muted">読んだお話は、押すともう一度読めるよ。</div>';
+  GRADES.forEach((G,gi)=>{ const gs=STORIES.filter(s=>s.g===G.g);
+    h+=`<div class="gradeh">${S.cleared&&S.cleared[G.g]?'🏆 ':''}${esc(G.name)}</div>`;
+    if(!gs.length){ h+=`<div class="muted">🔒 ${gi?esc(GRADES[gi-1].name)+'をクリアしたら':''}ここにお話が入ります（準備中）</div>`; return }
+    for(const [k,name,plan] of G.levels){ const ls=gs.filter(s=>s.lv===k);
+      h+=`<div class="lvh">${esc(name)}</div>`;
+      for(const s of ls){ const done=!!S.done[s.id], now=nx&&nx.id===s.id;
+        h+=`<button class="shelf ${done?'done':''} ${now?'now':''}" ${done?`onclick="APP.reread('${s.id}')"`:'disabled'}><span>${done?'✅':(now?'📖':'🔒')}</span><span><b>${esc(s.title)}</b><br><span class="muted">${esc(s.jp)}</span></span></button>` }
+      if(ls.length<plan) h+=`<div class="muted soon">🔒 あと ${plan-ls.length} 話（準備中）</div>` }
+    h+=`<div class="goal">🏁 ${esc(G.name)}レベル クリア</div>` });
+  return h+'</div>';
 }
+// その級のお話を全部読み終わったか（お話がそろっている級だけ）
+function gradeDone(g){ const G=GMAP[g]; const gs=STORIES.filter(s=>s.g===g); return !!(G&&G.ready&&gs.length&&gs.every(s=>S.done[s.id])) }
+function nextGrade(g){ const i=GRADES.findIndex(G=>G.g===g); return GRADES[i+1] }
+function gradeClearView(g,then){ const G=GMAP[g], N=nextGrade(g);
+  render(`<div class="card clear"><div class="em">🏆</div><div class="hello">${esc(G.name)}レベル クリア！</div>
+  <div>${esc(G.name)}のお話を ${STORIES.filter(s=>s.g===g).length} 話ぜんぶ読んだよ。覚えたことば ${learnedCount()} 語！</div>
+  <div class="gift">🎁 とくべつアイテム「🎓 ${esc(G.name)}のメダル」をもらった！</div>
+  ${N?`<div class="muted" style="margin-top:8px">つぎは ${esc(N.name)}！ ${STORIES.some(s=>s.g===N.g)?'新しいお話が待ってるよ。':'お話を準備中です。'}</div>`:''}
+  <button class="primary big" onclick="APP._afterGo()">やったね！</button></div>`);
+  APP._after=then }
 
 APP.begin=function(extra){
   const st=nextStory(); if(!st){ toast('いまあるお話は全部読んだよ'); return home() }
@@ -592,14 +832,14 @@ function resumeView(){ const T=S.today; const st=SMAP[T.sid];
 /* --- 音のれんしゅう（フォニックス）
    ①その日の文字：例とちがうことばを、絵だけ（スペルなし）で聞いて選ぶ
    ②前に習った文字：ことばを聞いて、どの文字の音で始まるかを選ぶ --- */
-const hiFirst=w=>`<b><span class="fl">${esc(w[0])}</span>${esc(w.slice(1))}</b>`;
+const hiFirst=(w,n)=>{ n=n||1; return `<b><span class="fl">${esc(w.slice(0,n))}</span>${esc(w.slice(n))}</b>` };
 function phonicsView(){ const T=S.today, st=SMAP[T.sid], ph=st.ph;
   if(T.phStep===2) return phonics2();
   if(!T.phq||!T.phq.em||T.phq.sid!==T.sid){ T.phq={opts:shuffle([ph[4],ph[3]]).map(o=>o[0]), ans:ph[4][0], em:Object.fromEntries([ph[3],ph[4]]), sid:T.sid}; save() }
   const q=T.phq;
   render(`<header><button class="ghost" onclick="APP.pause()">⏸</button><h1>音のれんしゅう</h1></header>
   <div class="card clear"><div class="letter">${esc(ph[0])}</div><div class="muted">${esc(ph[1])}</div>
-  <div class="phw">${ph[2].map(([w,e])=>`<button class="phbtn" data-say="${esc(w)}"><span class="pe">${sceneFit(e,40,80)}</span>${hiFirst(w)}</button>`).join('')}</div>
+  <div class="phw">${ph[2].map(([w,e])=>`<button class="phbtn" data-say="${esc(w)}"><span class="pe">${sceneFit(e,40,80)}</span>${hiFirst(w,ph[0].length)}</button>`).join('')}</div>
   <div class="muted">絵を押すと音が聞けるよ。最初の音に注目！</div></div>
   <div class="card"><div style="font-weight:700">「${esc(ph[0])}」の音で始まるのはどっち？</div><div class="muted">🔊 を押して、2つのことばをよく聞いてね。</div>
   <div class="pics two">${q.opts.map((w,k)=>`<div class="pcol"><button class="pic" onclick="APP.phAns(${k})"><span>${sceneFit(q.em[w],60,120)}</span><small id="sp${k}"></small></button><button class="spk" data-say="${esc(w)}">🔊</button></div>`).join('')}</div>
@@ -644,7 +884,7 @@ function storyView(opt){ opt=opt||{}; const T=S.today||{}; const st=SMAP[opt.sid
   const steps=`<div class="steps"><span class="${step===0?'on':'ok'}">① 自分で読む</span><span class="${step===0?'':'ok'}">② お手本を聞く</span><span class="${step>=1?'on':''}">③ まねして読む</span></div>`;
   const nextBtn = last?(opt.sid?`<button class="primary big" style="flex:2" onclick="APP.home()">おしまい</button>`:`<button class="primary big" style="flex:2" onclick="APP.storyEnd()">おしまい！ → ことばクイズ</button>`):`<button class="primary big" style="flex:2" onclick="APP.page(1)">つぎ ▶</button>`;
   render(`<header><button class="ghost" onclick="${opt.sid?'APP.home()':'APP.pause()'}">${opt.sid?'← もどる':'⏸'}</button><h1>${esc(st.title)}</h1><span class="muted">${pg+1} / ${st.pages.length}</span></header>
-  <div class="card book"><div class="scene">${sceneFit(p[0],84,300)}</div>
+  <div class="card book">${p[0]?`<div class="scene">${sceneFit(p[0],84,300)}</div>`:''}
   <div class="line">${toks}</div>${steps}
   ${step===0?`<div class="prompt" style="text-align:center">まず、自分で読んでみよう。読み方がわからないことばは、押すと聞けるよ。</div>
     <button class="primary big" onclick="APP.model()">🔊 お手本を聞く</button>`
@@ -684,15 +924,19 @@ function recStop(cancel){ if(REC){ REC.cancel=!!cancel; try{ REC.mr.state==='rec
 APP.recPlay=function(){ if(!RECURL) return; try{ new Audio(RECURL).play() }catch(e){ toast('再生できませんでした') } };
 
 /* --- 絵を選ぶクイズ（新しいことば・ふくしゅう共通） --- */
-function picOpts(w){ const x=WMAP[w]; const out=[x], es=new Set([x.e]); for(const y of shuffle(WORDS)){ if(out.length>=4) break; if(y.w===w||es.has(y.e)||y.m===x.m) continue; out.push(y); es.add(y.e) } return shuffle(out).map(y=>y.w) }
+// 意味が近くてまぎらわしい組は、同じ問題の選択肢にいっしょに出さない
+const SIM=[['go to bed','sleep','sleepy','bedroom'],['look at','watch TV','read','see'],['paint','draw','write','picture'],['picture','take a picture','camera'],['get up','wake up','Good morning.'],['go home','come home','come in'],['house','garden','family'],['eat','have breakfast','breakfast','lunch','dinner','delicious','hungry'],['drink','juice','milk','coffee'],['store','supermarket','bookstore','buy','go shopping'],['sing','song','music'],['swim','go swimming','pool'],['run','fast','walk'],['study','do my homework','school','go to school','test'],['tired','sleepy'],['present','Happy birthday!','birthday','party'],['play the piano','practice'],['time','What time is it?',"o'clock",'clock','minute','now'],['rain','rainy','umbrella'],['sun','sunny','hot'],['cold','winter','snowy'],['bike','ride'],['phone','call'],['Thank you.','Yes, please.','Sure.','Here you are.'],['No, thank you.','sorry'],['make a cake','cook','kitchen','cookie'],['picnic','park'],['week','weekend']];
+const SIMG={}; SIM.forEach((g,i)=>g.forEach(w=>(SIMG[w]=SIMG[w]||new Set()).add(i)));
+const near=(a,b)=>{ const A=SIMG[a],B=SIMG[b]; if(!A||!B) return false; for(const i of A) if(B.has(i)) return true; return false };
+function picOpts(w){ const x=WMAP[w]; const out=[x], es=new Set([x.e]), ms=new Set([x.m]); for(const y of shuffle(WORDS)){ if(out.length>=4) break; if(y.w===w||es.has(y.e)||ms.has(y.m)||out.some(o=>near(o.w,y.w))) continue; out.push(y); es.add(y.e); ms.add(y.m) } return shuffle(out).map(y=>y.w) }
 function qScreen(title,prog,w,cur,fn,extra){
   const x=WMAP[w]; const ss=sentenceOf(w);
   render(`<header><button class="ghost" onclick="APP.pause()">⏸</button><h1>${esc(title)}</h1><span class="muted">${esc(prog)}</span></header>${extra||''}
   <div class="card"><div class="qword">${spk(w)}<span>${esc(w)}</span></div>
   ${ss?`<div class="ctx">${spk(ss.p[1],'sm')}<span>${esc(ss.p[1])}</span></div>`:''}
-  <div class="prompt">${cur.guess?'ヒント：<b>'+esc(x.m)+'</b>　→ 合う絵を選んでね（ヒントを見たので、次の周でもう一度出ます）':'聞いて、合う絵を選ぼう。'}</div>
-  <div class="pics">${cur.opts.map((o,k)=>`<button class="pic" onclick="${fn}(${k})"><span>${sceneFit(WMAP[o].e,56,130)}</span></button>`).join('')}</div>
-  ${cur.guess?'':`<button class="unk" onclick="APP.unk()">わからない（ヒントを見る）</button>`}</div>`);
+  <div class="prompt">${cur.guess?'答えは <b>'+esc(x.m)+'</b>　→ 選んでね（次の周でもう一度出ます）':'聞いて、意味の合うものを選ぼう。'}</div>
+  <div class="pics">${cur.opts.map((o,k)=>`<button class="pic wm" onclick="${fn}(${k})"><span class="pm">${esc(WMAP[o].m)}</span><span class="pe2">${sceneFit(WMAP[o].e,22,70)}</span></button>`).join('')}</div>
+  ${cur.guess?'':`<button class="unk" onclick="APP.unk()">わからない（答えを見る）</button>`}</div>`);
   setTimeout(()=>speak(w),250);
 }
 function fbCard(w,ok,k,cur,label,fn,vtext){
@@ -701,8 +945,8 @@ function fbCard(w,ok,k,cur,label,fn,vtext){
   const u=document.querySelector('.unk'); if(u) u.remove();
   const fb=document.createElement('div');
   fb.innerHTML=`<div class="card"><div class="verdict ${ok?'ok':'ng'}">${vtext||(ok?'○ 正解！':'× ざんねん')}</div>
-  <div class="word">${spk(w)}<span class="bigemo">${sceneFit(x.e,40,120)}</span><span>${esc(w)}</span></div><div class="mean">${esc(x.m)}</div>
-  ${ss?`<div class="trans"><div class="row" style="align-items:flex-start">${spk(ss.p[1],'sm')}<div><span class="scene sm">${sceneFit(ss.p[0],24,90)}</span> ${esc(ss.p[1])}<div class="muted">${esc(ss.p[2])}（${esc(ss.s.title)}）</div></div></div></div>`:''}
+  <div class="word">${spk(w)}<span>${esc(w)}</span></div><div class="mean">${esc(x.m)} <span class="pe2">${sceneFit(x.e,22,70)}</span></div>
+  ${ss?`<div class="trans"><div class="row" style="align-items:flex-start">${spk(ss.p[1],'sm')}<div>${ss.p[0]?`<span class="scene sm">${sceneFit(ss.p[0],24,90)}</span> `:''}${esc(ss.p[1])}<div class="muted">${esc(ss.p[2])}（${esc(ss.s.title)}）</div></div></div></div>`:''}
   <button class="primary big" onclick="${fn}()">${esc(label)}</button></div>`;
   app.appendChild(fb); fb.scrollIntoView({behavior:'smooth',block:'start'});
 }
@@ -739,6 +983,7 @@ APP.rNext=function(){ const T=S.today; T.ri++; if(T.ri>=T.review.length){ T.phas
 function finishDay(){ const T=S.today, t=today(), st=SMAP[T.sid];
   let fresh=0;
   for(const [w] of st.words){ if(!S.learned[w]){ S.learned[w]={d:t,miss:0,seen:0}; fresh++ } if((T.firstWrong||[]).includes(w)) S.learned[w].miss=(S.learned[w].miss||0)+1 }
+  if(!S.start) S.start=startDate();
   const first=!S.done[st.id]; S.done[st.id]=t;
   const day=S.days[t]=Object.assign(S.days[t]||{}, {cleared:true}); day.stories=(day.stories||[]).concat(st.id);
   const n=streakBefore(t)+1; day.streak=n;
@@ -746,9 +991,12 @@ function finishDay(){ const T=S.today, t=today(), st=SMAP[T.sid];
   const m=mult(n), xp=Math.round(fresh*m*10)/10; S.xp=(S.xp||0)+xp; day.xp=(day.xp||0)+xp; // けいけんち（連続ボーナスつき）
   S.items=S.items||{}; const got=ITEMS.filter(x=>n>=x[0] && !S.items[x[2]]); got.forEach(x=>S.items[x[2]]=t);
   T.phase='done'; save();
-  const info={gained,st,xp,m,fresh,got,n};
-  const ev=checkEvolution(); if(ev) return evolveView(ev,()=>doneView(info));
-  doneView(info) }
+  S.cleared=S.cleared||{}; const gc=(first && gradeDone(st.g) && !S.cleared[st.g]) ? st.g : null;
+  if(gc){ S.cleared[gc]=t; S.items[GMAP[gc].name+'のメダル']=t } save();
+  const info={gained,st,xp,m,fresh,got,n,gc};
+  const after=()=> gc ? gradeClearView(gc,()=>doneView(info)) : doneView(info);
+  const ev=checkEvolution(); if(ev) return evolveView(ev,after);
+  after() }
 function doneView(info){ info=info||{}; const st=info.st; const n=streakNow(); const nx=nextStory();
   render(`<header><h1>英検5級 えいごのお話</h1><button class="ghost" onclick="APP.menu()">記録</button></header>
   <div class="card clear"><div class="em">🎉</div><div class="hello">${st?esc(st.title)+' クリア！':'今日はクリア！'}</div>
@@ -809,7 +1057,7 @@ function voiceInfo(){ const el=$('#vinfo'); if(!el) return; if(!('speechSynthesi
 APP.copy=function(){ const t=$('#rec'); t.select(); try{ navigator.clipboard.writeText(t.value).then(()=>toast('コピーしました'),()=>{ document.execCommand('copy'); toast('コピーしました') }) }catch(e){ document.execCommand('copy'); toast('コピーしました') } };
 APP.imp=function(){ const m=$('#imp').value.match(/EK5S:([A-Za-z0-9+\/=]+)/); if(!m){ toast('EK5S: で始まる記録が見つかりません'); return } try{ S=Object.assign(blank(), JSON.parse(decodeURIComponent(escape(atob(m[1]))))); save(); toast('記録を読み込みました'); home() }catch(e){ toast('読み込めませんでした') } };
 
-window.__dbg=()=>({S,WMAP,SMAP});
+window.__dbg=()=>({S,WMAP,SMAP,GRADES});
 home();
 
 }
